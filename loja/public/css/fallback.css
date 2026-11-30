@@ -2275,21 +2275,26 @@ main .container {
     object-fit: contain;
   }
   .hero__card {
-    padding: 1rem var(--page-gutter) 4rem;
+    padding: .9rem var(--page-gutter) 3.25rem;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
   }
-  .hero__title {
-    font-size: clamp(1.45rem, 7vw, 2rem);
+  #hero .hero__eyebrow {
+    margin-bottom: .5rem;
+    font-size: .65rem;
+  }
+  #hero .hero__title {
+    font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+    line-height: 1.2;
     letter-spacing: -.02em;
-    margin-bottom: .75rem;
+    margin-bottom: .55rem;
     overflow-wrap: break-word;
   }
-  .hero__desc {
-    font-size: .92rem;
-    margin-bottom: 1.25rem;
-    line-height: 1.6;
+  #hero .hero__desc {
+    font-size: clamp(.84rem, 3.5vw, .94rem);
+    margin-bottom: 1rem;
+    line-height: 1.5;
     max-width: 100%;
     overflow-wrap: break-word;
   }
@@ -2308,6 +2313,9 @@ main .container {
     box-sizing: border-box;
     text-align: center;
     justify-content: center;
+    min-height: 44px;
+    padding: .55rem 1rem;
+    font-size: .86rem;
   }
   .hero__arrow { display: none; }
 
@@ -2688,9 +2696,6 @@ main .container {
   }
   .equipment-grid {
     grid-template-columns: 1fr;
-  }
-  .hero__title {
-    font-size: 1.4rem;
   }
   .plan-price {
     font-size: 2.1rem;
