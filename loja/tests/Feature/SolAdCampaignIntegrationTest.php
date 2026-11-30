@@ -35,7 +35,8 @@ class SolAdCampaignIntegrationTest extends TestCase
             ->get(route('admin.ads.create'))
             ->assertOk()
             ->assertSee('value="'.AdCampaign::SOL_PORTAL_PLACEMENT.'"', false)
-            ->assertSee('Portal WiFi / SOL');
+            ->assertSee('Portal WiFi / SOL')
+            ->assertSee('data-url="'.url('/').'#planos-familiares"', false);
     }
 
     public function test_sol_campaign_requires_a_frequency_period_and_limit(): void
@@ -55,6 +56,22 @@ class SolAdCampaignIntegrationTest extends TestCase
                 'active' => true,
             ])
             ->assertSessionHasErrors(['frequency_period', 'frequency_limit']);
+    }
+
+    public function test_campaign_without_bonus_requires_a_destination_for_saber_mais(): void
+    {
+        config(['services.sg.admin_token' => 'test-admin-token']);
+        Storage::fake('public');
+
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), [
+                'campaign_type' => 'own',
+                'title' => 'Planos familiares',
+                'image' => UploadedFile::fake()->image('familia.jpg'),
+                'button_text' => 'Saber mais',
+                'placement' => 'home_banner',
+            ])
+            ->assertSessionHasErrors(['destination_url']);
     }
 
     public function test_active_sol_campaign_is_rendered_with_local_image_and_safe_links(): void
@@ -98,10 +115,8 @@ class SolAdCampaignIntegrationTest extends TestCase
         $response->assertSee('#f7b500', false);
         $response->assertSee('@media (max-width: 420px)', false);
         $response->assertSee('@media (max-width: 430px) and (max-height: 680px)', false);
-        $response->assertSee('@media (min-width: 421px) and (max-width: 820px)', false);
-        $response->assertSee('.campaign { display: grid;', false);
-        $response->assertSee('.campaign__media { height: 64px;', false);
-        $response->assertSee('grid-template-columns: minmax(0, 1fr) 76px', false);
+        $response->assertSee('aspect-ratio: 16 / 9', false);
+        $response->assertSee('.campaign { display: flex; flex-direction: column;', false);
         $response->assertDontSee('animation: ad-button-glow', false);
         $response->assertSee('animation: none !important', false);
         $response->assertSee('prefers-reduced-motion', false);

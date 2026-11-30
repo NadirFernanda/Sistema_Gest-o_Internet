@@ -113,12 +113,14 @@
     .campaign-section__heading { margin: 0 0 8px; }
     .campaign-section__heading h2 { margin: 0; color: #526071; font-size: .69rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
     .campaign-section__heading h2::before { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--brand); content: ""; vertical-align: 1px; }
-    .campaign { display: grid; grid-template-columns: minmax(0, 1fr) 156px; gap: 16px; align-items: center; margin: 0; padding: 16px; border-left: 4px solid #0876d9; background: #f7faff; }
+    .campaign { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 0; padding: 16px; border-left: 4px solid #0876d9; background: #f7faff; }
     .campaign__media {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       min-width: 0;
-      height: 112px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 360px;
       place-items: center;
       overflow: hidden;
       border: 1px solid #dce7f5;
@@ -127,7 +129,7 @@
     }
 
     .campaign__media img { display: block; width: 100%; max-width: 100%; min-width: 0; height: 100%; object-fit: contain; }
-    .campaign__content { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; order: -1; }
+    .campaign__content { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; }
     .campaign__label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 5px; color: #805b0d; font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
     .campaign__advertiser { color: #526071; font-weight: 700; letter-spacing: .02em; }
     .campaign__title { margin: 0; color: #071955; font-size: clamp(1.08rem, 2.4vw, 1.4rem); font-weight: 800; line-height: 1.18; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -196,8 +198,7 @@
       .brand__mark { width: 36px; height: 36px; flex-basis: 36px; }
       .brand__name { font-size: 1rem; }
       .brand__tagline { font-size: .65rem; }
-      .campaign { grid-template-columns: minmax(0, 1fr) 76px; gap: 10px; padding: 11px; }
-      .campaign__media { height: 76px; }
+      .campaign { gap: 10px; padding: 11px; }
       .campaign__title { font-size: 1.04rem; }
       .campaign__description { font-size: .73rem; }
       .campaign__actions { width: 100%; gap: 6px 10px; margin-top: 8px; }
@@ -219,8 +220,7 @@
       .plans-heading h1 { font-size: 1.8rem; }
       .plans-heading p { font-size: .69rem; }
       .campaign-section { margin-bottom: 13px; }
-      .campaign { grid-template-columns: minmax(0, 1fr) 64px; gap: 8px; padding: 9px; }
-      .campaign__media { height: 64px; }
+      .campaign { gap: 8px; padding: 9px; }
       .campaign__label { gap: 5px; margin-bottom: 4px; font-size: .58rem; }
       .campaign__title { font-size: 1rem; line-height: 1.15; }
       .campaign__description { margin-top: 6px; font-size: .75rem; line-height: 1.35; }
@@ -238,10 +238,6 @@
       .plan__button { min-height: 38px; }
       .more-options { min-height: 40px; margin-top: 8px; }
       .page-note { margin-top: 6px; font-size: .62rem; }
-    }
-
-    @media (min-width: 421px) and (max-width: 820px) and (min-height: 681px) and (max-height: 820px) {
-      .campaign__media { height: 112px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

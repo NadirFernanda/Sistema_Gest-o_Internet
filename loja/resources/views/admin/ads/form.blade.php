@@ -45,7 +45,7 @@
         <p class="ads-help" style="margin-top:.5rem">Ao confirmar o pagamento de um plano elegível, o cliente recebe também um segundo código WiFi do plano de bónus. É necessário ter códigos desse plano em stock.</p>
       </div>
       <div class="ads-field ads-full"><span class="ads-label">Imagem {{ $campaign->exists ? '(opcional para manter a actual)' : '*' }}</span><div class="ads-file-picker"><input class="ads-file-native" id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="image_file_name image_help"><label class="ads-file-button" for="image">Escolher ficheiro</label><span class="ads-file-name" id="image_file_name" aria-live="polite">{{ $campaign->exists ? 'Imagem actual: ' . basename($campaign->image_path) : 'Nenhum ficheiro seleccionado' }}</span></div><small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB.</small></div>
-      <div class="ads-field ads-full" id="destination_field"><label class="ads-label" for="destination_url">Link de destino <span id="destination_required" hidden>*</span></label><input class="ads-control" id="destination_url" name="destination_url" type="url" maxlength="2048" value="{{ old('destination_url', $campaign->destination_url) }}"><small class="ads-sub" id="destination_help">Opcional. Se ficar vazio, o botão abrirá a página inicial da AngolaWiFi.</small></div>
+      <div class="ads-field ads-full" id="destination_field"><label class="ads-label" for="destination_url">Link de destino <span id="destination_required" hidden>*</span></label><input class="ads-control" id="destination_url" name="destination_url" type="url" maxlength="2048" value="{{ old('destination_url', $campaign->destination_url) }}"><small class="ads-sub" id="destination_help">Indique a página relacionada com esta campanha.</small><div style="margin-top:.5rem"><button class="ads-btn ads-muted" type="button" id="family_destination" data-url="{{ url('/').'#planos-familiares' }}">Usar secção Planos Familiares</button></div></div>
       <div class="ads-field"><label class="ads-label" for="button_text">Texto do botão *</label><input class="ads-control" id="button_text" name="button_text" maxlength="40" required value="{{ old('button_text', $campaign->button_text ?: 'Saber mais') }}"></div>
       <div class="ads-field"><label class="ads-label" for="starts_at">Início da campanha</label><input class="ads-control" id="starts_at" name="starts_at" type="datetime-local" value="{{ old('starts_at', $campaign->starts_at?->format('Y-m-d\TH:i')) }}"></div>
       <div class="ads-field"><label class="ads-label" for="ends_at">Fim da campanha</label><input class="ads-control" id="ends_at" name="ends_at" type="datetime-local" value="{{ old('ends_at', $campaign->ends_at?->format('Y-m-d\TH:i')) }}"></div>
@@ -73,6 +73,11 @@
     var destination = document.getElementById('destination_url');
     var destinationRequired = document.getElementById('destination_required');
     var destinationHelp = document.getElementById('destination_help');
+    document.getElementById('family_destination').addEventListener('click', function () {
+      destination.value = this.dataset.url;
+      destination.dispatchEvent(new Event('input', { bubbles: true }));
+      destination.focus();
+    });
     var frequencyPeriod = document.getElementById('frequency_period');
     var frequencyLimit = document.getElementById('frequency_limit');
     var frequencyLimitField = document.getElementById('frequency_limit_field');
@@ -268,13 +273,11 @@
       bonusPlan.disabled = !showBonus;
       customSelects.find(function (custom) { return custom.select === bonusPlan; }).sync();
       purchasePlans.forEach(function (plan) { plan.disabled = !showBonus; });
-      destination.required = isSponsored;
-      destinationRequired.hidden = !isSponsored;
-      destinationHelp.textContent = isSponsored
-        ? 'Obrigatório para anúncios de empresas externas.'
-        : (showBonus
-          ? 'Opcional. Se ficar vazio, o botão abrirá o checkout do primeiro plano elegível.'
-          : 'Opcional. Se ficar vazio, o botão abrirá a página inicial da AngolaWiFi.');
+      destination.required = !showBonus;
+      destinationRequired.hidden = showBonus;
+      destinationHelp.textContent = showBonus
+        ? 'Opcional. Se ficar vazio, o botão abrirá o checkout do primeiro plano elegível.'
+        : 'Obrigatório. Escolha a página relacionada com esta campanha ou use o atalho abaixo.';
       updateDescriptionSuggestion();
       frequencyPeriod.dispatchEvent(new Event('change'));
     }

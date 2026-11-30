@@ -53,7 +53,7 @@
       .sponsored-ad__label{display:block;margin-bottom:.5rem;color:#64748b;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
       .sponsored-ad__link{position:relative;display:flex;align-items:stretch;gap:0;overflow:hidden;border:2px solid #f7b500;border-radius:16px;background:linear-gradient(160deg,#0f172a 0%,#1e293b 100%);text-decoration:none;color:#f1f5f9;box-shadow:0 20px 50px rgba(2,6,23,.3),0 6px 20px rgba(2,6,23,.18);animation:ad-gold-pulse 1.1s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
       .sponsored-ad__link:hover{transform:translateY(-4px);border-color:#f7b500;box-shadow:0 22px 54px rgba(2,6,23,.36),0 0 24px rgba(247,181,0,.22)}
-      .sponsored-ad__image{display:block;flex:0 0 38%;width:38%;min-height:220px;max-height:270px;object-fit:cover;background:#1e293b}
+      .sponsored-ad__image{display:block;flex:0 0 48%;width:48%;min-height:260px;max-height:360px;object-fit:contain;background:#fff}
       .sponsored-ad__content{position:relative;display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:.65rem;padding:clamp(1.25rem,3vw,2.25rem)}
       .sponsored-ad__eyebrow{color:#f7b500;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
       .sponsored-ad__content strong{max-width:100%;font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
@@ -69,7 +69,7 @@
       .sponsored-popup__close{position:absolute;top:.65rem;right:.65rem;z-index:2;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(15,23,42,.88);color:#f1f5f9;font-size:1.65rem;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(2,6,23,.25)}
       .sponsored-popup__close:hover{background:#fffbeb;border-color:#f7b500}
       .sponsored-popup__link{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:linear-gradient(160deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9;text-decoration:none}
-      .sponsored-popup__image{display:block;width:100%;max-height:340px;object-fit:cover;background:#1e293b}
+      .sponsored-popup__image{display:block;width:100%;max-height:340px;object-fit:contain;background:#fff}
       .sponsored-popup__content{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;padding:1.25rem}
       .sponsored-popup__content strong{max-width:100%;padding-right:2rem;font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
       .sponsored-popup__content>span:not(.sponsored-ad__button){color:#cbd5e1;line-height:1.55}
@@ -77,7 +77,7 @@
       @keyframes ad-fade-in{from{opacity:0}to{opacity:1}}
       @keyframes ad-popup-in{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
       @keyframes ad-gold-pulse{0%,100%{border-color:#f7b500;box-shadow:0 20px 50px rgba(2,6,23,.3),0 0 8px rgba(247,181,0,.2)}50%{border-color:#fff0a6;box-shadow:0 20px 50px rgba(2,6,23,.3),0 0 34px rgba(247,181,0,.8)}}
-      @media(max-width:600px){.sponsored-ad__link{flex-direction:column}.sponsored-ad__image{flex:auto;width:100%;min-height:0;max-height:220px;aspect-ratio:16/9}.sponsored-ad__content{padding:1rem}.sponsored-ad__content .sponsored-ad__button,.sponsored-popup__content .sponsored-ad__button{align-self:stretch;box-sizing:border-box;justify-content:center;width:100%;padding:.75rem 1.15rem;border-radius:8px;font-size:.93rem;text-align:center}.sponsored-popup__dialog{padding:.75rem;border-radius:14px}.sponsored-popup__image{max-height:38vh}.sponsored-popup__content{padding:1rem}}
+      @media(max-width:600px){.sponsored-ad__link{flex-direction:column}.sponsored-ad__image{flex:auto;width:100%;min-height:0;max-height:none;aspect-ratio:16/9}.sponsored-ad__content{padding:1rem}.sponsored-ad__content .sponsored-ad__button,.sponsored-popup__content .sponsored-ad__button{align-self:stretch;box-sizing:border-box;justify-content:center;width:100%;padding:.75rem 1.15rem;border-radius:8px;font-size:.93rem;text-align:center}.sponsored-popup__dialog{padding:.75rem;border-radius:14px}.sponsored-popup__image{max-height:38vh}.sponsored-popup__content{padding:1rem}}
       @media(prefers-reduced-motion:reduce){.sponsored-ad,.sponsored-popup__backdrop,.sponsored-popup__dialog,.sponsored-ad__link{animation:none!important}.sponsored-ad__link,.sponsored-ad__button{transition:none!important}}
     </style>
   @endPushOnce
