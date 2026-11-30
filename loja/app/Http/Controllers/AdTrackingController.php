@@ -99,7 +99,7 @@ class AdTrackingController extends Controller
 
         $ad->increment('clicks_count');
 
-        return redirect()->away($ad->destination_url);
+        return redirect()->away($ad->clickDestinationUrl());
     }
 
     public function solClick(int $campaign, string $nonce): RedirectResponse
@@ -115,7 +115,7 @@ class AdTrackingController extends Controller
             }
         }
 
-        return redirect()->away($ad->destination_url)->header('Cache-Control', 'no-store, private');
+        return redirect()->away($ad->clickDestinationUrl())->header('Cache-Control', 'no-store, private');
     }
 
     private function incrementImpression(AdCampaign $ad): bool

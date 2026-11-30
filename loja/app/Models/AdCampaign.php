@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class AdCampaign extends Model
 {
@@ -29,6 +30,19 @@ class AdCampaign extends Model
         'week' => 'Semana',
         'month' => 'Mês',
     ];
+
+    public function clickDestinationUrl(): string
+    {
+        // Older family campaigns were saved with the site homepage as their destination.
+        if ($this->placement === self::SOL_PORTAL_PLACEMENT
+            && $this->campaign_type === 'own'
+            && str_contains(Str::lower(Str::ascii($this->title)), 'famil')
+            && rtrim($this->destination_url, '/') === rtrim(url('/'), '/')) {
+            return url('/').'#planos-familiares';
+        }
+
+        return $this->destination_url;
+    }
 
     protected $fillable = [
         'campaign_type',

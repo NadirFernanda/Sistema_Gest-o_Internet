@@ -36,7 +36,8 @@ class SolAdCampaignIntegrationTest extends TestCase
             ->assertOk()
             ->assertSee('value="'.AdCampaign::SOL_PORTAL_PLACEMENT.'"', false)
             ->assertSee('Portal WiFi / SOL')
-            ->assertSee('data-url="'.url('/').'#planos-familiares"', false);
+            ->assertSee('data-destination-url="'.url('/').'#planos-familiares"', false)
+            ->assertSee('data-destination-url="'.route('reseller.apply').'"', false);
     }
 
     public function test_sol_campaign_requires_a_frequency_period_and_limit(): void
@@ -306,6 +307,34 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->get($clickUrl)->assertRedirect('https://advertiser.example/offer');
 
         $this->assertSame(1, (int) $campaign->fresh()->clicks_count);
+    }
+
+    public function test_family_campaign_with_old_homepage_destination_opens_family_plans_only(): void
+    {
+        config(['cache.stores.sol_ads.driver' => 'array']);
+        Cache::store('sol_ads')->flush();
+
+        $family = $this->createCampaign([
+            'campaign_type' => 'own',
+            'title' => 'AngolaWiFi — Planos família',
+            'destination_url' => url('/'),
+        ]);
+        $reseller = $this->createCampaign([
+            'campaign_type' => 'own',
+            'title' => 'Agente revendedor',
+            'destination_url' => route('reseller.apply'),
+        ]);
+
+        $this->get($this->signedUrl('ads.sol-click', $family, str_repeat('e', 64)))
+            ->assertRedirect(url('/').'#planos-familiares');
+        $this->get($this->signedUrl('ads.sol-click', $reseller, str_repeat('f', 64)))
+            ->assertRedirect(route('reseller.apply'));
+
+        $migration = require database_path('migrations/2026_11_30_000001_correct_sol_family_campaign_destination.php');
+        $migration->up();
+
+        $this->assertSame(url('/').'#planos-familiares', $family->fresh()->destination_url);
+        $this->assertSame(route('reseller.apply'), $reseller->fresh()->destination_url);
     }
 
     public function test_prune_command_removes_only_expired_sol_tracking_keys_from_database_cache(): void
