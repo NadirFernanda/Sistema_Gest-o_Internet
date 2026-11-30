@@ -87,6 +87,7 @@
     <div class="hero__track" id="heroTrack">
       @foreach($heroSlides as $slide)
       <div class="hero__slide" @if($loop->first) style="background-image:url('{{ $slide->image_url }}')" @else data-bg="{{ $slide->image_url }}" @endif>
+        <img class="hero__mobile-image" src="{{ $slide->image_url }}" alt="" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif>
         <div class="hero__card">
           @if($slide->eyebrow)
           <span class="hero__eyebrow">

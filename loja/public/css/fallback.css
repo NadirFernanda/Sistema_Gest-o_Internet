@@ -640,6 +640,7 @@ main .container {
   align-items: center;
   position: relative;
 }
+.hero__mobile-image { display: none; }
 /* Dark overlay for text legibility */
 .hero__slide::before {
   content: '';
@@ -2247,8 +2248,8 @@ main .container {
 
   /* ── 4. Hero carousel ── */
   #hero {
-    height: 480px;
-    min-height: 380px;
+    height: auto;
+    min-height: 0;
     /* A classe .hero aplica display:flex que quebra o carousel em mobile.
        O id #hero tem maior especificidade e sobrepõe-a. */
     display: block !important;
@@ -2259,14 +2260,22 @@ main .container {
   .hero__slide {
     width: 100%;
     min-width: 0;
+    height: auto;
     overflow: hidden;
-    /* Alinhar ao topo para que o padding-top do card controle a posição */
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 82px;
+    background-image: none !important;
+  }
+  .hero__slide::before { display: none; }
+  .hero__mobile-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
   .hero__card {
-    /* padding-top = altura do header fixo (82px) + folga visual (1rem).
-       Garante que o conteúdo começa sempre abaixo do header. */
-    padding: calc(82px + 1rem) var(--page-gutter) 2.25rem;
+    padding: 1rem var(--page-gutter) 4rem;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;

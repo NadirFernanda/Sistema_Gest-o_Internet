@@ -46,7 +46,12 @@ class HeroSlideAdminTest extends TestCase
         $admin->get(route('admin.hero-slides.edit', $slide))->assertOk()->assertSee('Título novo');
         Storage::disk('public')->assertExists($slide->image_path);
         $this->get(route('hero-slides.image', $slide))->assertOk()->assertHeader('content-type', 'image/jpeg');
-        $this->get('/')->assertOk()->assertSee('Destaque novo')->assertSee('Descrição nova')->assertSee(route('hero-slides.image', $slide));
+        $this->get('/')->assertOk()
+            ->assertSee('Destaque novo')
+            ->assertSee('Descrição nova')
+            ->assertSee('class="hero__mobile-image"', false)
+            ->assertSee('object-fit: contain', false)
+            ->assertSee(route('hero-slides.image', $slide));
 
         $oldImage = $slide->image_path;
         $admin->put(route('admin.hero-slides.update', $slide), [
