@@ -21,7 +21,11 @@ Route::get('/', function () {
 // Rotas protegidas por auth
 
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->group(function () {
+    Route::post('/sites/selecionar', [\App\Http\Controllers\SiteSelectionController::class, 'select'])->name('sites.select');
+    Route::get('/sites/{site}/relatorio', [\App\Http\Controllers\SiteReportController::class, 'show'])->name('relatorios.site');
+    Route::get('/sites/{site}/relatorio/pdf', [\App\Http\Controllers\SiteReportController::class, 'pdf'])->name('relatorios.site.pdf');
+    Route::get('/sites/{site}/relatorio/excel', [\App\Http\Controllers\SiteReportController::class, 'excel'])->name('relatorios.site.excel');
     Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes');
     Route::get('/clientes/export/excel', [\App\Http\Controllers\ClienteController::class, 'exportExcel'])->name('clientes.export.excel');
@@ -67,9 +71,9 @@ Route::middleware('auth')->group(function () {
     // Only users with the 'Administrador' role can access the planos create/store web routes
     Route::post('/planos', [\App\Http\Controllers\PlanoController::class, 'storeWeb'])
         ->name('planos.store')
-        ->middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador');
+        ->middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador|Sócio');
     // Show the create form for planos on a separate page
-    Route::get('/planos/create', [\App\Http\Controllers\PlanoController::class, 'createWeb'])->name('planos.create')->middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador');
+    Route::get('/planos/create', [\App\Http\Controllers\PlanoController::class, 'createWeb'])->name('planos.create')->middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador|Sócio');
     // JSON endpoint used by the plan form to load/search clients dynamically (always fresh)
     Route::get('/clientes-search-json', [\App\Http\Controllers\ClienteController::class, 'searchJson'])->name('clientes.search.json');
     // JSON endpoint: list active plans for a specific client (used by cobrança form)
@@ -105,6 +109,10 @@ Route::middleware('auth')->group(function () {
     Route::post('password/change', [PasswordController::class, 'update'])->name('password.update');
 
     // User management (admin)
+    Route::middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador')->group(function () {
+        Route::get('/admin/clientes-sem-site', [\App\Http\Controllers\AdminUnassignedClientController::class, 'index'])->name('admin.clientes.sem-site');
+        Route::post('/admin/clientes-sem-site/{cliente}', [\App\Http\Controllers\AdminUnassignedClientController::class, 'assign'])->name('admin.clientes.atribuir-site');
+    });
     Route::get('/admin/users/create', [\App\Http\Controllers\UserController::class, 'create'])
         ->name('admin.users.create')
         ->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':users.create');
@@ -175,7 +183,7 @@ Route::middleware('auth')->group(function () {
     }
 
     // MikroTik admin panel (Administrador only)
-    Route::middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador')
+    Route::middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador|Sócio')
         ->prefix('mikrotik')->name('mikrotik.')->group(function () {
             Route::get('/',                        [\App\Http\Controllers\MikroTikAdminController::class, 'index'])->name('index');
             Route::post('/run-sync',               [\App\Http\Controllers\MikroTikAdminController::class, 'runSync'])->name('run-sync');
@@ -240,7 +248,7 @@ Route::get('/files/download/{encoded}', [\App\Http\Controllers\FileDownloadContr
     ->name('files.download');
 
 // Rotas de Estoque de Equipamentos
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->group(function () {
     Route::get('/estoque-equipamentos', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'index'])->name('estoque_equipamentos.index');
     Route::get('/estoque-equipamentos/create', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'create'])->name('estoque_equipamentos.create');
     Route::post('/estoque-equipamentos', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'store'])->name('estoque_equipamentos.store');
@@ -288,7 +296,7 @@ Route::middleware('auth')->group(function () {
 // These replace the /api/* calls from main.js so the API_CLIENTES_TOKEN does not
 // need to be embedded in the HTML source.
 // ──────────────────────────────────────────────────────────────────────────────
-Route::middleware('auth')->prefix('internal')->name('internal.')->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->prefix('internal')->name('internal.')->group(function () {
     Route::get('/alertas', [\App\Http\Controllers\ClienteController::class, 'listarAlertas'])->name('alertas');
     Route::post('/alertas/disparar', [\App\Http\Controllers\ClienteController::class, 'dispararAlertas'])->name('alertas.disparar');
     Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes');

@@ -9,7 +9,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('ticket_mensagens');
         Schema::dropIfExists('ticket_replies');
-        \Illuminate\Support\Facades\DB::statement('DROP TABLE IF EXISTS tickets CASCADE');
+        Schema::dropIfExists('tickets');
     }
 
     public function down(): void {}

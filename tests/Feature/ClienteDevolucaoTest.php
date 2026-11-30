@@ -40,7 +40,11 @@ class ClienteDevolucaoTest extends TestCase
 
     public function test_register_devolucao_restores_stock()
     {
-        $cliente = Cliente::create(["bi" => "67890", "nome" => "Cliente 2", "email" => "cliente2@example.com", "contato" => "+244900000001"]);
+        $site = \App\Models\MikroTikSite::create([
+            'nome' => 'Site Teste', 'host' => '127.0.0.1', 'password' => 'teste',
+            'port' => 8728, 'username' => 'admin', 'default_profile' => 'default',
+        ]);
+        $cliente = Cliente::create(["bi" => "67890", "nome" => "Cliente 2", "email" => "cliente2@example.com", "contato" => "+244900000001", "mikrotik_site_id" => $site->id]);
         $estoque = EstoqueEquipamento::create(['nome' => 'Router Y', 'quantidade' => 2]);
         $v = ClienteEquipamento::create([
             'cliente_id' => $cliente->id,

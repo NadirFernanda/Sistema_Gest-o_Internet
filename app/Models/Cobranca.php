@@ -7,7 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cobranca extends Model
 {
-    use HasFactory;
+    use HasFactory, \App\Models\Concerns\ScopesCurrentSite;
+
+    protected static function restrictToPartner($query, array $siteIds): void
+    {
+        $query->whereHas('cliente', fn ($client) => $client->whereIn('clientes.mikrotik_site_id', $siteIds));
+    }
 
     protected $fillable = [
         'cliente_id',

@@ -101,7 +101,7 @@
             <div class="alertas-toolbar-actions" style="flex-shrink:0;">
                 <button id="btnLimparFiltros" class="btn btn-ghost" style="height:40px;white-space:nowrap;">Limpar</button>
                 <a href="{{ route('plan-templates.index') }}" id="manageTemplatesBtn" class="btn btn-cta">Planos</a>
-                @if(auth()->user() && auth()->user()->hasRole('Administrador'))
+                @if(auth()->user() && (auth()->user()->hasRole('Administrador') || auth()->user()->isSocio()))
                     <a href="{{ route('planos.create') }}" class="btn btn-cta">Cadastrar</a>
                 @endif
                 <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>

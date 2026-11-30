@@ -357,12 +357,14 @@
                 </style>
                 <h3 style="margin-top:24px;">Equipamentos Instalados</h3>
                     <div style="display:flex;gap:8px;align-items:center;justify-content:center;width:100%;">
+                    @unless(auth()->user()->isSocio())
                     <a href="{{ route('cliente_equipamento.create', $cliente->id) }}" class="btn btn-cta">Vincular Equipamento do Estoque</a>
                         <form action="{{ route('cliente.solicitar_devolucao', $cliente->id) }}" method="POST" style="display:inline-block;margin:0;">
                             @csrf
                             <input type="hidden" name="prazo_dias" value="7">
                             <button type="submit" class="btn btn-cta" onclick="return confirm('Confirmar solicitação de devolução para todos os equipamentos emprestados deste cliente?')">Solicitar Devolução</button>
                         </form>
+                    @endunless
                 </div>
                 @php
                     $hasEquip = (isset($cliente->equipamentos) && $cliente->equipamentos->count());

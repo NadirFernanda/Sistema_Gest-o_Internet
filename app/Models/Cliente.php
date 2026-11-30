@@ -9,7 +9,12 @@ use Illuminate\Notifications\Notifiable;
 
 class Cliente extends Model
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, \App\Models\Concerns\ScopesCurrentSite;
+
+    protected static function restrictToPartner($query, array $siteIds): void
+    {
+        $query->whereIn('clientes.mikrotik_site_id', $siteIds);
+    }
     protected $fillable = [
         'mikrotik_site_id',
         'bi',

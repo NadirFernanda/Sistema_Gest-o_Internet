@@ -443,7 +443,8 @@ class ClienteController extends Controller
             });
         }
         $clientes = $query->orderBy('nome')->get();
-        $filename = 'clientes_' . now()->format('Ymd_His') . '.xlsx';
+        $sitePart = 'site_'.$request->user()->activeSiteId().'_';
+        $filename = 'clientes_' . $sitePart . now()->format('Ymd_His') . '.xlsx';
         return Excel::download(new ClientesExport($clientes), $filename);
     }
 
@@ -465,7 +466,8 @@ class ClienteController extends Controller
         $clientes = $query->with('planos')->orderBy('nome')->get();
         $pdf = Pdf::loadView('clientes.lista_pdf', compact('clientes'))
                   ->setPaper('a4', 'landscape');
-        $filename = 'clientes_' . now()->format('Ymd_His') . '.pdf';
+        $sitePart = 'site_'.$request->user()->activeSiteId().'_';
+        $filename = 'clientes_' . $sitePart . now()->format('Ymd_His') . '.pdf';
         return $pdf->download($filename);
     }
 

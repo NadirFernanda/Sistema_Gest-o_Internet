@@ -95,6 +95,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // target selects on create user form (or all selects inside .form-group.full-width)
-    const selects = document.querySelectorAll('form#create-user-form select');
+    const selects = document.querySelectorAll('form#create-user-form select:not([multiple])');
     selects.forEach(function (s) { createCustomSelect(s); });
 });

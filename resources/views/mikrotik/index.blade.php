@@ -168,16 +168,12 @@
         {{-- Dropdown pesquisável de sites --}}
         <div class="site-picker" id="sitePicker">
             <input type="text" class="site-picker__input" id="sitePickerInput" readonly
-                placeholder="— Todos os sites —"
+                placeholder="— Selecionar site —"
                 value="{{ $selectedSite ? $selectedSite->nome : '' }}"
                 autocomplete="off">
             <div class="site-picker__dropdown" id="siteDropdown">
                 <input type="text" class="site-picker__search" id="siteSearch" placeholder="Pesquisar site…">
                 <div class="site-picker__list" id="siteList">
-                    <div class="site-picker__item {{ !$selectedSiteId ? 'active' : '' }}" data-id="" data-name="Todos os sites">
-                        <span class="dot dot-on" style="background:#aaa;"></span>
-                        <span class="s-name">Todos os sites</span>
-                    </div>
                     @foreach($sites as $site)
                     <div class="site-picker__item {{ $selectedSiteId == $site->id ? 'active' : '' }}"
                         data-id="{{ $site->id }}"
@@ -201,11 +197,18 @@
 
     {{-- ── Linha 3: botões de acção ── --}}
     <div class="alertas-toolbar-actions" style="max-width:1100px; margin:0 auto 8px; display:flex; gap:8px; align-items:center; flex-wrap:nowrap;">
-        <button onclick="runSync(this)" class="btn btn-ghost" style="white-space:nowrap;">▶ Sync agora</button>
-        <a href="{{ route('mikrotik.export-pdf', request()->only(['site_id','search','estado'])) }}" class="btn btn-ghost" style="white-space:nowrap;">⬇ PDF</a>
-        <a href="{{ route('mikrotik.export-excel', request()->only(['site_id','search','estado'])) }}" class="btn btn-ghost" style="white-space:nowrap;">⬇ Excel</a>
+        @unless(auth()->user()->isSocio())
+        <button onclick="runSync(this)" class="btn btn-ghost" style="white-space:nowrap;">▶ Sincronizar pendentes</button>
+        @endunless
+        @if($selectedSite)
+        <a href="{{ route('mikrotik.export-pdf', ['site_id' => $selectedSiteId, 'search' => $search, 'estado' => $estadoFiltro]) }}" class="btn btn-ghost" style="white-space:nowrap;">⬇ PDF</a>
+        <a href="{{ route('mikrotik.export-excel', ['site_id' => $selectedSiteId, 'search' => $search, 'estado' => $estadoFiltro]) }}" class="btn btn-ghost" style="white-space:nowrap;">⬇ Excel</a>
+        <a href="{{ route('relatorios.site', $selectedSite) }}" class="btn btn-ghost" style="white-space:nowrap;">Relatório do site</a>
+        @endif
+        @unless(auth()->user()->isSocio())
         <a href="{{ route('mikrotik.diagnostico') }}" class="btn btn-ghost" style="white-space:nowrap;color:#e05a4f;" title="Clientes com problemas de username PPPoE">&#9888; Diagnóstico</a>
         <a href="{{ route('mikrotik.sites.create') }}" class="btn btn-cta" style="white-space:nowrap;">+ Novo Site</a>
+        @endunless
         <a href="{{ route('dashboard') }}" class="btn btn-ghost" style="white-space:nowrap;">Painel</a>
     </div>
 
@@ -370,9 +373,6 @@
 const csrfToken  = document.querySelector('meta[name="csrf-token"]')?.content || '';
 const siteRoutes = @json($siteRoutes);
 let currentSiteId = {{ $selectedSiteId ? (int)$selectedSiteId : 'null' }};
-
-// Limpar o site_id do URL após carregar — refresh volta ao estado limpo
-if (currentSiteId) history.replaceState(null, '', window.location.pathname);
 
 // Inicializar o href do botão Editar para o site actualmente seleccionado
 if (currentSiteId && siteRoutes[currentSiteId]?.edit) {

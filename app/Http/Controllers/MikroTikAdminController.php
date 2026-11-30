@@ -10,7 +10,6 @@ use App\Models\Plano;
 use App\Services\MikroTikService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
@@ -22,8 +21,11 @@ class MikroTikAdminController extends Controller
     {
         $sites = MikroTikSite::withCount('clientes')->orderBy('nome')->get();
 
-        $selectedSiteId = $request->query('site_id');
+        $selectedSiteId = $request->user()->activeSiteId();
         $selectedSite   = $selectedSiteId ? $sites->firstWhere('id', (int) $selectedSiteId) : null;
+        if ($selectedSiteId && ! $selectedSite) {
+            abort(404);
+        }
         $search         = trim($request->query('search', ''));
         $estadoFiltro   = $request->query('estado', '');
 
@@ -48,11 +50,14 @@ class MikroTikAdminController extends Controller
                 'mikrotik_online_statuses.total_downtime_seconds'
             )
             ->whereNotNull('clientes.mikrotik_site_id')
+            ->where('clientes.mikrotik_site_id', $selectedSiteId)
             ->whereIn('planos.estado', ['Ativo', 'Em aviso', 'Suspenso', 'Cancelado'])
             ->orderByRaw("LOWER(clientes.nome), planos.id DESC");
 
         if ($selectedSiteId) {
             $query->where('clientes.mikrotik_site_id', (int) $selectedSiteId);
+        } else {
+            $query->whereRaw('1 = 0');
         }
 
         if ($search !== '') {
@@ -90,8 +95,10 @@ class MikroTikAdminController extends Controller
         $planosPending = DB::table('planos')
             ->join('clientes', 'clientes.id', '=', 'planos.cliente_id')
             ->whereNotNull('clientes.mikrotik_site_id')
+            ->where('clientes.mikrotik_site_id', $selectedSiteId)
             ->whereNull('planos.mikrotik_username')
             ->whereIn('planos.estado', ['Ativo', 'Em aviso', 'Suspenso', 'Cancelado'])
+            ->when($selectedSiteId, fn ($q) => $q->where('clientes.mikrotik_site_id', $selectedSiteId), fn ($q) => $q->whereRaw('1 = 0'))
             ->count();
 
         $siteRoutes = $sites->mapWithKeys(fn($s) => [
@@ -243,30 +250,40 @@ class MikroTikAdminController extends Controller
     /** Exportar relatório PDF. */
     public function exportPdf(Request $request)
     {
-        $planos = $this->planosParaExport($request);
-        $sites  = MikroTikSite::withCount('clientes')->where('active', true)->get();
+        $site = $this->siteParaExport($request);
+        $planos = $this->planosParaExport($request, $site);
+        $sites  = MikroTikSite::withCount('clientes')->whereKey($site->id)->get();
 
         $pdf = Pdf::loadView('mikrotik.relatorio-pdf', compact('planos', 'sites'))
             ->setPaper('a4', 'landscape');
 
-        return $pdf->download('mikrotik_relatorio_' . now()->format('Y-m-d') . '.pdf');
+        return $pdf->download('mikrotik_site_' . $site->id . '_' . now()->format('Y-m-d') . '.pdf');
     }
 
     /** Exportar relatório Excel. */
     public function exportExcel(Request $request)
     {
-        $planos = $this->planosParaExport($request);
-        $sites  = MikroTikSite::withCount('clientes')->where('active', true)->get();
+        $site = $this->siteParaExport($request);
+        $planos = $this->planosParaExport($request, $site);
+        $sites  = MikroTikSite::withCount('clientes')->whereKey($site->id)->get();
 
         return Excel::download(
             new MikroTikExport($planos, $sites),
-            'mikrotik_relatorio_' . now()->format('Y-m-d') . '.xlsx'
+            'mikrotik_site_' . $site->id . '_' . now()->format('Y-m-d') . '.xlsx'
         );
     }
 
-    private function planosParaExport(Request $request)
+    private function siteParaExport(Request $request): MikroTikSite
     {
-        $siteId       = $request->query('site_id');
+        $siteId = $request->query('site_id') ?: $request->user()?->activeSiteId();
+        abort_unless($siteId, 422, 'Selecione um site para exportar.');
+
+        return MikroTikSite::findOrFail($siteId);
+    }
+
+    private function planosParaExport(Request $request, MikroTikSite $site)
+    {
+        $siteId       = $site->id;
         $search       = trim($request->query('search', ''));
         $estadoFiltro = $request->query('estado', '');
 
@@ -276,9 +293,7 @@ class MikroTikAdminController extends Controller
             ->whereHas('cliente', fn($q) => $q->whereNotNull('mikrotik_site_id'))
             ->orderByRaw("LOWER(COALESCE(clientes.nome, ''))");
 
-        if ($siteId) {
-            $query->whereHas('cliente', fn($q) => $q->where('mikrotik_site_id', (int) $siteId));
-        }
+        $query->whereHas('cliente', fn($q) => $q->where('mikrotik_site_id', (int) $siteId));
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
@@ -305,15 +320,11 @@ class MikroTikAdminController extends Controller
     }
 
     /** Disparar sync completo. */
-    public function runSync()
+    public function runSync(Request $request)
     {
-        try {
-            Artisan::call('mikrotik:sync-plans');
-            $output = trim(Artisan::output());
-            return response()->json(['ok' => true, 'message' => $output ?: 'Sync concluído.']);
-        } catch (\Throwable $e) {
-            return response()->json(['ok' => false, 'message' => $e->getMessage()], 500);
-        }
+        $site = MikroTikSite::findOrFail($request->user()->activeSiteId());
+
+        return $this->syncPendentesSite($site);
     }
 
     /** Sincronizar todos os planos sem username de um site específico. */

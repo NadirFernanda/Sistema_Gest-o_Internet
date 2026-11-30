@@ -36,6 +36,7 @@ class PermissionSeeder extends Seeder
         $admin = Role::firstWhere('name', 'Administrador');
         $gestor = Role::firstWhere('name', 'Gestor');
         $colab = Role::firstWhere('name', 'Colaborador');
+        $socio = Role::firstWhere('name', 'Sócio');
 
         if ($admin) {
             $admin->givePermissionTo($permissions);
@@ -59,6 +60,14 @@ class PermissionSeeder extends Seeder
                 'estoque.view',
             ];
             $colab->givePermissionTo($colabPerms);
+        }
+
+        if ($socio) {
+            $socio->syncPermissions(array_values(array_filter($permissions, fn ($permission) =>
+                !str_starts_with($permission, 'users.') &&
+                !str_starts_with($permission, 'estoque.') &&
+                $permission !== 'relatorios.view'
+            )));
         }
     }
 }

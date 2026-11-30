@@ -88,7 +88,8 @@ class CobrancaController extends Controller
             $query->whereBetween('data_pagamento', [$pagInicio, $pagFim]);
         }
         $cobrancas = $query->orderByDesc('created_at')->get();
-        return Excel::download(new CobrancasExport($cobrancas), 'relatorio_cobrancas.xlsx');
+        $sitePart = '_site_'.$request->user()->activeSiteId();
+        return Excel::download(new CobrancasExport($cobrancas), 'relatorio_cobrancas'.$sitePart.'.xlsx');
     }
 
     public function store(Request $request)
@@ -115,7 +116,9 @@ class CobrancaController extends Controller
         $query = Cobranca::with('cliente');
         // lista de clientes e equipamentos para preencher os filtros
         $clientes = \App\Models\Cliente::orderBy('nome')->select('id', 'nome')->limit(500)->get();
-        $equipamentos = EstoqueEquipamento::orderBy('nome')->select('id', 'nome')->limit(500)->get();
+        $equipamentosQuery = EstoqueEquipamento::orderBy('nome')->select('id', 'nome');
+        $equipamentosQuery->whereIn('id', ClienteEquipamento::whereIn('cliente_id', Cliente::select('id'))->select('estoque_equipamento_id'));
+        $equipamentos = $equipamentosQuery->limit(500)->get();
         if ($request->filled('cliente')) {
             $query->whereHas('cliente', function($q) use ($request) {
                 $q->where('nome', 'ilike', '%' . $request->cliente . '%');

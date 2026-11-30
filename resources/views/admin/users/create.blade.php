@@ -59,6 +59,17 @@
                 </select>
             </div>
 
+            <div class="form-group">
+                <label>Sites atribuídos</label>
+                <select name="site_ids[]" class="form-control" multiple size="{{ min(8, max(3, $sites->count())) }}">
+                    @foreach($sites as $site)
+                        <option value="{{ $site->id }}" {{ in_array($site->id, old('site_ids', [])) ? 'selected' : '' }}>{{ $site->nome }}</option>
+                    @endforeach
+                </select>
+                <small>Obrigatório para sócios. Para outros perfis, sem seleção significa acesso a todos os sites, sempre um de cada vez.</small>
+                @error('site_ids')<div class="text-danger">{{ $message }}</div>@enderror
+            </div>
+
             <div class="form-footer">
                 <button type="submit" class="btn btn-primary">Criar</button>
             </div>

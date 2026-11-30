@@ -6,6 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class MikroTikSite extends Model
 {
+    use \App\Models\Concerns\ScopesCurrentSite;
+
+    protected static function restrictToPartner($query, array $siteIds): void
+    {
+        $query->whereIn('mikrotik_sites.id', $siteIds);
+    }
     protected $table = 'mikrotik_sites';
 
     protected $fillable = [

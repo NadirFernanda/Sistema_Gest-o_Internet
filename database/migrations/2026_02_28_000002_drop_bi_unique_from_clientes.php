@@ -8,7 +8,9 @@ return new class extends Migration {
     public function up(): void
     {
         // Drop the BI unique constraint/index if it exists (Postgres)
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE clientes DROP CONSTRAINT IF EXISTS clientes_bi_unique');
+        if (\Illuminate\Support\Facades\DB::getDriverName() === 'pgsql') {
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE clientes DROP CONSTRAINT IF EXISTS clientes_bi_unique');
+        }
         // For other DBs, attempt Schema builder (will be ignored if not applicable)
         try {
             Schema::table('clientes', function (Blueprint $table) {
