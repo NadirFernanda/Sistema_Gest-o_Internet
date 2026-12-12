@@ -46,6 +46,20 @@ class GpoIntegrationSafetyTest extends TestCase
         $this->postJson(route('webhooks.gpo'), [])->assertServiceUnavailable();
     }
 
+    public function test_staging_gpo_callback_fails_closed_without_confirmed_ip_allowlist(): void
+    {
+        $this->app->detectEnvironment(static fn () => 'staging');
+        config(['services.gpo.callback_ips' => '']);
+
+        $this->postJson(route('webhooks.gpo'), [])->assertServiceUnavailable();
+        $this->postJson(route('webhooks.gpo.family'), [])->assertServiceUnavailable();
+
+        Http::fake();
+        $order = $this->pendingOrder('AWSTAGING01');
+        $this->get(route('gpo.show', $order))->assertServiceUnavailable();
+        Http::assertNothingSent();
+    }
+
     public function test_production_does_not_start_payment_when_callbacks_cannot_be_accepted(): void
     {
         $this->app->detectEnvironment(static fn () => 'production');

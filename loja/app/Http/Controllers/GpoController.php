@@ -43,9 +43,9 @@ class GpoController extends Controller
             return redirect()->away(URL::signedRoute('store.checkout.confirm', ['order' => $order->id]));
         }
 
-        // Without a callback source allowlist, production rejects every payment
-        // notification. Do not offer another charge that cannot deliver a code.
-        if (app()->environment('production') && ! array_filter(array_map('trim', explode(',', (string) config('services.gpo.callback_ips', ''))))) {
+        // Outside local/testing, callbacks require an IP allowlist.
+        // Do not start a charge when its callback cannot deliver a code.
+        if (! app()->environment('local', 'testing') && ! array_filter(array_map('trim', explode(',', (string) config('services.gpo.callback_ips', ''))))) {
             Log::critical('GPO: pagamento indisponível — callback sem allowlist', ['order_id' => $order->id]);
 
             return response()->view('store.payment-unavailable', ['order' => $order], 503);
@@ -463,7 +463,7 @@ class GpoController extends Controller
     /**
      * Verifica a origem de callbacks GPO.
      *
-     * IP allowlist. Em produção, configurar apenas os IPs confirmados com a EMIS.
+     * IP allowlist. Fora de local/testing, configurar apenas os IPs confirmados com a EMIS.
      *
      * O manual EMIS disponível não documenta assinatura HMAC para este callback.
      */
@@ -473,7 +473,7 @@ class GpoController extends Controller
 
         if (empty($allowed)) {
             Log::critical("{$context}: callback GPO sem allowlist de IP configurada", ['ip' => $request->ip()]);
-            if (app()->environment('production')) {
+            if (! app()->environment('local', 'testing')) {
                 abort(503, 'Callback GPO temporariamente indisponível.');
             }
         }

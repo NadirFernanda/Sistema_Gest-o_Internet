@@ -239,7 +239,7 @@ class FamilyPlanPaymentController extends Controller
         $allowedIps = array_filter(array_map('trim', explode(',', config('services.gpo.callback_ips', ''))));
         if (empty($allowedIps)) {
             Log::critical('GPO Família: callback sem allowlist de IP configurada', ['ip' => $request->ip()]);
-            if (app()->environment('production')) {
+            if (! app()->environment('local', 'testing')) {
                 abort(503, 'Callback GPO temporariamente indisponível.');
             }
         }
