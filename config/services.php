@@ -67,20 +67,6 @@ return [
         ],
     ],
 
-    'pay4all' => [
-        'client_id'           => env('PAY4ALL_CLIENT_ID', '04278597'),
-        'client_secret'       => env('PAY4ALL_CLIENT_SECRET', ''),
-        'resource'            => env('PAY4ALL_RESOURCE', ''),
-        'payment_method'      => env('PAY4ALL_PAYMENT_METHOD', ''),
-        'notification_token'  => env('PAY4ALL_NOTIFICATION_TOKEN', ''),
-        'merchant_identifier' => env('PAY4ALL_MERCHANT_IDENTIFIER', ''),
-        'api_key'             => env('PAY4ALL_API_KEY', ''),
-        'token_url'           => env('PAY4ALL_TOKEN_URL', 'https://login.microsoftonline.com/appypaydev.onmicrosoft.com/oauth2/token'),
-        'api_url'             => env('PAY4ALL_API_URL', 'https://gwy-api-tst.appypay.co.ao/v2.0'),
-        'webhook_url'         => env('PAY4ALL_WEBHOOK_URL', ''),
-        'test_mode'           => env('PAY4ALL_TEST_MODE', true),
-    ],
-
     // Token secreto para o endpoint de auto-actualização de IP das routers MikroTik.
     // Definir MIKROTIK_IP_UPDATE_SECRET no .env. Usar: openssl rand -hex 24
     'mikrotik_ip_update' => [

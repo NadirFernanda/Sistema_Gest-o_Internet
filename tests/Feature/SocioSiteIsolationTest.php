@@ -277,6 +277,8 @@ class SocioSiteIsolationTest extends TestCase
         $partner->sites()->attach($ownSite->id);
         $this->actingAs($partner);
 
+        $this->get('/pagamentos/cobranca/'.$onlineCharge->id.'/iniciar')->assertNotFound();
+
         $this->get('/sites/'.$ownSite->id.'/pagamentos')->assertOk()
             ->assertSee('ClientePagador')->assertSee('OWNAPPROVED001')
             ->assertSee('Registo manual')->assertSee('Recusado')
@@ -316,10 +318,6 @@ class SocioSiteIsolationTest extends TestCase
             'cliente_id' => $secondClient->id, 'descricao' => 'Segunda', 'valor' => 20,
             'data_vencimento' => now(), 'status' => 'pendente',
         ]);
-        $otherPayment = Pagamento::create([
-            'cobranca_id' => $otherBill->id, 'merchant_transaction_id' => 'SITE2PAY001',
-            'valor' => 20, 'telefone' => '923000000',
-        ]);
         $stock = EstoqueEquipamento::create(['nome' => 'Router', 'quantidade' => 3]);
         $otherLink = ClienteEquipamento::create([
             'cliente_id' => $secondClient->id, 'estoque_equipamento_id' => $stock->id,
@@ -335,7 +333,6 @@ class SocioSiteIsolationTest extends TestCase
         $this->get('/clientes/'.$secondClient->id)->assertNotFound();
         $this->get('/sites/'.$secondSite->id.'/relatorio')->assertNotFound();
         $this->get('/pagamentos/cobranca/'.$otherBill->id.'/iniciar')->assertNotFound();
-        $this->get('/pagamentos/'.$otherPayment->id.'/status')->assertNotFound();
         $this->get('/clientes/'.$firstClient->id.'/vincular-equipamento/'.$otherLink->id.'/editar')->assertNotFound();
         $this->get('/relatorios-gerais')->assertRedirect('/sites/'.$firstSite->id.'/relatorio');
         $this->get('/relatorios-gerais/download/diario')->assertForbidden();

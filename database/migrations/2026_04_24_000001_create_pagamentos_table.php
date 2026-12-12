@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('pagamentos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cobranca_id')->constrained('cobrancas')->cascadeOnDelete();
-            $table->string('gateway_transaction_id')->nullable()->comment('ID da transação no Pay4All');
+            $table->string('gateway_transaction_id')->nullable()->comment('ID da transação no gateway');
             $table->string('merchant_transaction_id', 15)->unique()->comment('ID único da transação gerado localmente');
             $table->decimal('valor', 10, 2);
             $table->string('moeda', 3)->default('AOA');

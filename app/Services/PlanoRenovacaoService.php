@@ -15,7 +15,7 @@ class PlanoRenovacaoService
     /**
      * Avança a proxima_renovacao do plano associado a esta cobrança
      * e reactiva o utilizador no MikroTik se estava suspenso.
-     * Chamado tanto pelo webhook Pay4All como por pagamentos manuais.
+     * Chamado quando uma cobrança é marcada como paga.
      */
     public static function avancarPlano(Cobranca $cobranca): void
     {

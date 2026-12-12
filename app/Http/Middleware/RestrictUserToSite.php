@@ -75,7 +75,7 @@ class RestrictUserToSite
 
         $siteIds = [$activeSiteId];
         $route = $request->route();
-        foreach (['site', 'cliente', 'plano', 'id', 'cobranca', 'vinculo', 'pagamento'] as $key) {
+        foreach (['site', 'cliente', 'plano', 'id', 'cobranca', 'vinculo'] as $key) {
             $value = $route?->parameter($key);
             if ($value === null) {
                 continue;
@@ -88,7 +88,6 @@ class RestrictUserToSite
                 'id' => $request->routeIs('cobrancas.*') ? 'cobrancas' : 'planos',
                 'cobranca' => 'cobrancas',
                 'vinculo' => 'cliente_equipamento',
-                'pagamento' => 'pagamentos',
             };
             if (! $this->recordBelongsToSites($table, $id, $siteIds)) {
                 abort(404);
@@ -133,13 +132,6 @@ class RestrictUserToSite
         }
         if ($table === 'clientes') {
             return DB::table('clientes')->where('id', $id)->whereIn('mikrotik_site_id', $siteIds)->exists();
-        }
-        if ($table === 'pagamentos') {
-            return DB::table('pagamentos')
-                ->join('cobrancas', 'cobrancas.id', '=', 'pagamentos.cobranca_id')
-                ->join('clientes', 'clientes.id', '=', 'cobrancas.cliente_id')
-                ->where('pagamentos.id', $id)
-                ->whereIn('clientes.mikrotik_site_id', $siteIds)->exists();
         }
         return DB::table($table)
             ->join('clientes', 'clientes.id', '=', $table.'.cliente_id')
