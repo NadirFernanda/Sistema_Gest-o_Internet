@@ -20,31 +20,25 @@ pagamento EMIS continuam com `frame-ancestors 'none'` e
 `X-Frame-Options: DENY`. Se a variável estiver vazia ou sem uma origem
 autorizada, a rota publicitária também falha fechada com esses cabeçalhos.
 
-## Botão «VER A LOJA»
+## Apresentação no telemóvel e botões
 
-A página publicitária é independente: mostra uma campanha elegível gerida no
-painel AngolaWiFi acima dos planos activos, mantendo a compra disponível mesmo
-quando há publicidade; sem campanha válida, apresenta directamente os planos.
+A página publicitária mostra a imagem da campanha em toda a área disponível do
+telemóvel, sem cortar o conteúdo, e reserva uma faixa inferior para dois botões.
+Quando há uma campanha, não apresenta o cartão do plano diário nem a descrição
+da campanha. Sem campanha válida, apresenta o plano diário como alternativa.
 Usa estilos inline e recursos locais, sem formulários de pagamento ou iframe
 EMIS. No formulário de campanhas, seleccionar o placement «Portal WiFi / SOL»
 torna obrigatório definir um limite de frequência; campanhas inactivas,
 agendadas fora do período, sem imagem disponível ou com bónus próprio sem
 stock elegível não são apresentadas.
-O botão «VER A LOJA» abre `https://angolawifi.ao/` em resposta directa ao clique,
-com `window.open(url, '_blank')` sem a opção `noopener`. Isso permite usar o
-retorno para distinguir um bloqueio: quando o browser devolve uma janela, o
-código define imediatamente `opener = null`; quando o retorno é nulo (ou a
-chamada falha), navega o contexto `_top` para a loja. Não há chamadas de rede,
-promessas ou temporizadores antes da tentativa de abertura. Não se tenta a
-navegação top-level quando uma nova janela foi aberta, evitando abrir os dois
-destinos.
 
-O link visível «Abrir nesta janela» (`target="_top"`) permanece disponível se
-o browser ou o portal não permitir detecção/abertura de pop-ups ou se o
-JavaScript não carregar. Os links de cada plano também usam `_top` para levar
-o cliente ao checkout fora do iframe publicitário. O portal SOL confirmou que
-não usa sandbox no iframe, não tem iframes aninhados e permite navegação de
-topo.
+Nas campanhas próprias AngolaWiFi, «Comprar agora» abre o checkout do plano
+diário de 24 horas e «Saiba mais» abre a página inicial da loja. Se o plano
+diário estiver indisponível, o primeiro botão passa a «Ver planos» e abre a
+loja. Nas campanhas de anunciantes, o administrador define o texto e o link
+do botão principal e pode definir o segundo botão; sem configuração do segundo
+link, este usa o destino do primeiro. Ambos os botões navegam `_top`, fora do
+iframe do portal. O portal SOL confirmou que permite navegação de topo.
 
 ### Métricas do placement SOL
 
@@ -83,8 +77,10 @@ nunca percorre o cache global de `storage/framework/cache/data`.
 
 A campanha tem de continuar activa/elegível: desactivação, fim do período ou
 limite agregado atingido podem fazer a impressão ou clique falhar, mesmo que a
-página permaneça aberta. Cliques redireccionam para o destino HTTP/HTTPS
-guardado na campanha e não aceitam um destino fornecido pelo navegador.
+página permaneça aberta. O tipo de botão faz parte do URL assinado. Cliques
+de anunciantes redireccionam para os destinos HTTP/HTTPS guardados na campanha;
+cliques próprios seguem os destinos fixos acima. O navegador não fornece o
+destino do redireccionamento.
 
 A deduplicação SOL cobre a repetição do mesmo token; o limite configurado na
 campanha é um máximo agregado por período, não uma frequência individual por

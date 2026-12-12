@@ -31,6 +31,10 @@ class PublicWifiAdController extends Controller
         $campaign = $campaigns->isEmpty() ? null : $campaigns->random();
         $impressionNonce = $campaign ? bin2hex(random_bytes(32)) : null;
         $clickNonce = $campaign ? bin2hex(random_bytes(32)) : null;
+        $secondaryClickNonce = $campaign ? bin2hex(random_bytes(32)) : null;
+        $dailyPlan = VoucherPlan::active()->where('slug', 'diario')->first([
+            'slug', 'name', 'validity_label', 'speed_label', 'price_public_aoa',
+        ]);
 
         return response()->view('store.portal-wifi-ad', [
             'campaign' => $campaign,
@@ -45,18 +49,20 @@ class PublicWifiAdController extends Controller
             'clickUrl' => $campaign
                 ? URL::signedRoute(
                     'ads.sol-click',
-                    ['campaign' => $campaign->id, 'nonce' => $clickNonce],
+                    ['campaign' => $campaign->id, 'nonce' => $clickNonce, 'action' => 'primary'],
                     now()->addDays(self::SOL_TRACKING_URL_TTL_DAYS),
                     false
                 )
                 : null,
-            'dailyPlan' => VoucherPlan::active()->where('slug', 'diario')->first([
-                'slug',
-                'name',
-                'validity_label',
-                'speed_label',
-                'price_public_aoa',
-            ]),
+            'secondaryClickUrl' => $campaign
+                ? URL::signedRoute(
+                    'ads.sol-click',
+                    ['campaign' => $campaign->id, 'nonce' => $secondaryClickNonce, 'action' => 'secondary'],
+                    now()->addDays(self::SOL_TRACKING_URL_TTL_DAYS),
+                    false
+                )
+                : null,
+            'dailyPlan' => $dailyPlan,
         ])->header('Cache-Control', 'no-store, private');
     }
 }

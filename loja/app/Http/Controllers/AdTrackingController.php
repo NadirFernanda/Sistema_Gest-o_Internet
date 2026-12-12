@@ -102,8 +102,10 @@ class AdTrackingController extends Controller
         return redirect()->away($ad->clickDestinationUrl());
     }
 
-    public function solClick(int $campaign, string $nonce): RedirectResponse
+    public function solClick(Request $request, int $campaign, string $nonce): RedirectResponse
     {
+        $action = $request->query('action', 'primary');
+        abort_unless(in_array($action, ['primary', 'secondary'], true), 404);
         $ad = AdCampaign::running(AdCampaign::SOL_PORTAL_PLACEMENT)->findOrFail($campaign);
         $cacheKey = 'sol_ad_click:' . hash('sha256', $nonce);
         if (Cache::store('sol_ads')->add($cacheKey, true, now()->addDays(self::SOL_TRACKING_DEDUPE_DAYS))) {
@@ -115,7 +117,7 @@ class AdTrackingController extends Controller
             }
         }
 
-        return redirect()->away($ad->clickDestinationUrl())->header('Cache-Control', 'no-store, private');
+        return redirect()->away($ad->clickDestinationUrl($action))->header('Cache-Control', 'no-store, private');
     }
 
     private function incrementImpression(AdCampaign $ad): bool

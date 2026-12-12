@@ -103,6 +103,8 @@ class AdCampaignAdminController extends Controller
     private function validated(Request $request, ?AdCampaign $existing = null): array
     {
         $hasBonus = $request->boolean('has_bonus') && $request->input('campaign_type') === 'own';
+        $ownSolCampaign = $request->input('campaign_type') === 'own'
+            && $request->input('placement') === AdCampaign::SOL_PORTAL_PLACEMENT;
         $endDateRules = ['nullable', 'date'];
         if ($request->filled('starts_at')) {
             $endDateRules[] = 'after:starts_at';
@@ -114,8 +116,10 @@ class AdCampaignAdminController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:500'],
             'image' => [$existing ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'destination_url' => ['nullable', Rule::requiredIf(! $hasBonus), 'url:http,https', 'max:2048'],
-            'button_text' => ['required', 'string', 'max:40'],
+            'destination_url' => ['nullable', Rule::requiredIf(! $hasBonus && ! $ownSolCampaign), 'url:http,https', 'max:2048'],
+            'button_text' => [$ownSolCampaign ? 'nullable' : 'required', 'string', 'max:40'],
+            'secondary_destination_url' => ['nullable', 'url:http,https', 'max:2048'],
+            'secondary_button_text' => ['nullable', 'string', 'max:40'],
             'placement' => ['required', Rule::in(array_keys(AdCampaign::PLACEMENTS))],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => $endDateRules,
@@ -156,6 +160,9 @@ class AdCampaignAdminController extends Controller
             'destination_url.max' => 'O link de destino é demasiado longo.',
             'button_text.required' => 'Indique o texto do botão.',
             'button_text.max' => 'O texto do botão não pode exceder 40 caracteres.',
+            'secondary_destination_url.url' => 'Indique um link válido para o segundo botão.',
+            'secondary_destination_url.max' => 'O link do segundo botão é demasiado longo.',
+            'secondary_button_text.max' => 'O texto do segundo botão não pode exceder 40 caracteres.',
             'placement.required' => 'Seleccione onde a campanha será apresentada.',
             'placement.in' => 'A posição seleccionada não é válida.',
             'starts_at.date' => 'A data de início não é válida.',
@@ -182,6 +189,8 @@ class AdCampaignAdminController extends Controller
             'image' => 'imagem',
             'destination_url' => 'link de destino',
             'button_text' => 'texto do botão',
+            'secondary_destination_url' => 'link do segundo botão',
+            'secondary_button_text' => 'texto do segundo botão',
             'placement' => 'posição',
             'starts_at' => 'data de início',
             'ends_at' => 'data de fim',
@@ -195,13 +204,22 @@ class AdCampaignAdminController extends Controller
             ? 'AngolaWiFi'
             : $data['advertiser_name'];
         if (empty($data['destination_url'])) {
-            $data['destination_url'] = $hasBonus && ! empty($data['purchase_plan_slugs'])
-                ? route('store.checkout', ['plan' => $data['purchase_plan_slugs'][0]])
-                : url('/');
+            $data['destination_url'] = $ownSolCampaign
+                ? route('store.checkout', ['plan' => 'diario'])
+                : ($hasBonus && ! empty($data['purchase_plan_slugs'])
+                    ? route('store.checkout', ['plan' => $data['purchase_plan_slugs'][0]])
+                    : url('/'));
+        }
+        if (empty($data['button_text'])) {
+            $data['button_text'] = 'Comprar agora';
         }
         if (! $hasBonus) {
             $data['bonus_plan_slug'] = null;
             $data['purchase_plan_slugs'] = [];
+        }
+        if ($data['campaign_type'] !== 'sponsored' || $data['placement'] !== AdCampaign::SOL_PORTAL_PLACEMENT) {
+            $data['secondary_button_text'] = null;
+            $data['secondary_destination_url'] = null;
         }
         $data['active'] = $request->boolean('active');
 

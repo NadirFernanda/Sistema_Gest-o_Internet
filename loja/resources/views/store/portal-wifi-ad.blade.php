@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f7b500">
-  <title>{{ $campaign ? 'Publicidade AngolaWiFi' : 'Planos WiFi AngolaWiFi' }}</title>
+  <title>{{ $campaign ? 'Publicidade no portal WiFi' : 'Planos WiFi AngolaWiFi' }}</title>
   <style>
     @font-face {
       font-family: 'Inter';
@@ -240,14 +240,151 @@
       .page-note { margin-top: 6px; font-size: .62rem; }
     }
 
+    body.portal-has-campaign {
+      padding: 0;
+      background: #071a40;
+    }
+    .page--campaign {
+      width: min(100%, 760px);
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      padding: 0;
+      border-radius: 0;
+      background: #071a40;
+      box-shadow: none;
+    }
+    .page--campaign .campaign {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #071a40;
+      box-shadow: none;
+    }
+    .campaign__identity {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      color: #e9f0ff;
+      font-size: .73rem;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+    .campaign__identity::before {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #ffc728;
+      content: '';
+    }
+    .page--campaign .campaign__media {
+      display: flex;
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      max-height: none;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      background: radial-gradient(circle at 50% 42%, #244578, #071a40 74%);
+    }
+    .page--campaign .campaign__media::before {
+      position: absolute;
+      inset: -30px;
+      background-image: var(--creative-url);
+      background-position: center;
+      background-size: cover;
+      filter: blur(30px) brightness(.64) saturate(1.2);
+      content: '';
+    }
+    .page--campaign .campaign__media::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,26,64,.36), transparent 25%, transparent 75%, rgba(7,26,64,.36));
+      content: '';
+    }
+    .page--campaign .campaign__media img {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .page--campaign .campaign__actions {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      background: #fff;
+    }
+    .page--campaign .campaign__actions .button {
+      width: 100%;
+      min-height: 50px;
+      padding: 8px 10px;
+      font-size: clamp(.78rem, 3.5vw, .95rem);
+      overflow-wrap: anywhere;
+    }
+    .page--campaign .button--secondary {
+      border: 1.5px solid #0755ba;
+      color: #0755ba;
+      background: #fff;
+      box-shadow: none;
+    }
+    .page--campaign .button--secondary:hover { background: #eff6ff; }
+    @media (min-width: 761px) {
+      .page--campaign { box-shadow: 0 0 50px rgba(0, 0, 0, .32); }
+    }
+    @media (max-width: 360px) {
+      .page--campaign .campaign__actions { gap: 7px; padding-right: 9px; padding-left: 9px; }
+      .page--campaign .campaign__actions .button { font-size: .74rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-<body>
-<main class="page">
+<body class="{{ $campaign ? 'portal-has-campaign' : '' }}">
+<main class="page {{ $campaign ? 'page--campaign' : '' }}">
+  @if($campaign)
+    <article class="campaign" data-campaign-id="{{ $campaign->id }}" data-impression-url="{{ $impressionUrl }}" aria-label="Publicidade: {{ $campaign->title }}">
+      <div class="campaign__identity">
+        {{ $campaign->campaign_type === 'own' ? 'Publicidade · AngolaWiFi' : 'Publicidade · '.($campaign->advertiser_name ?: 'Anunciante') }}
+      </div>
+      <div class="campaign__media" style="--creative-url: url('{{ route('ads.sol-image', ['campaign' => $campaign->id, 'v' => substr(sha1($campaign->image_path), 0, 12)]) }}')">
+        <img
+          src="{{ route('ads.sol-image', ['campaign' => $campaign->id, 'v' => substr(sha1($campaign->image_path), 0, 12)]) }}"
+          alt="{{ $campaign->title }}"
+          width="760"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="campaign__actions">
+        <a class="button" href="{{ $clickUrl }}" target="_top">
+          {{ $campaign->campaign_type === 'own' ? ($dailyPlan ? 'Comprar agora' : 'Ver planos') : ($campaign->button_text ?: 'Comprar agora') }}
+        </a>
+        <a class="button button--secondary" href="{{ $secondaryClickUrl }}" target="_top">
+          {{ $campaign->campaign_type === 'own' ? 'Saiba mais' : ($campaign->secondary_button_text ?: 'Saiba mais') }}
+        </a>
+      </div>
+    </article>
+  @else
   <header class="masthead">
     <div class="brand">
       <span class="brand__mark">
@@ -259,43 +396,6 @@
       </div>
     </div>
   </header>
-
-  @if($campaign)
-    <section class="campaign-section" aria-labelledby="campaign-section-title">
-      <div class="campaign-section__heading">
-        <h2 id="campaign-section-title">Em destaque</h2>
-      </div>
-      <article class="campaign" data-campaign-id="{{ $campaign->id }}" data-impression-url="{{ $impressionUrl }}">
-        <div class="campaign__media">
-          <img
-            src="{{ route('ads.sol-image', ['campaign' => $campaign->id, 'v' => substr(sha1($campaign->image_path), 0, 12)]) }}"
-            alt="{{ $campaign->title }}"
-            width="760"
-            loading="lazy"
-          >
-        </div>
-        <div class="campaign__content">
-          <p class="campaign__label">
-            {{ $campaign->campaign_type === 'own' ? 'Oferta AngolaWiFi' : 'Publicidade' }}
-            @if($campaign->campaign_type === 'sponsored' && $campaign->advertiser_name)
-              <span class="campaign__advertiser">{{ $campaign->advertiser_name }}</span>
-            @endif
-          </p>
-          <h2 class="campaign__title" id="campaign-title">{{ $campaign->title }}</h2>
-          @if($campaign->description)
-            <p class="campaign__description">{{ $campaign->description }}</p>
-          @endif
-          <div class="campaign__actions">
-            <a class="button" href="{{ $clickUrl }}" target="_blank" rel="noopener noreferrer">
-              {{ $campaign->button_text }}
-              <span class="button__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="campaign__fallback" href="{{ $clickUrl }}" target="_top">Abrir nesta janela</a>
-          </div>
-        </div>
-      </article>
-    </section>
-  @endif
 
   @if($dailyPlan)
     <section class="plans-section" id="planos" aria-labelledby="plans-title">
@@ -351,6 +451,7 @@
   @endif
 
   <p class="page-note">AngolaWiFi – Sempre consigo!</p>
+  @endif
 </main>
 <script src="{{ asset('js/sol-ads.js') }}" defer></script>
 </body>

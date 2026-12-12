@@ -264,8 +264,18 @@ class CommercialAdsAuthorizationTest extends TestCase
         $this->get(route('admin.ads.index'))->assertOk()->assertSee('Campanha comercial');
         $this->get(route('admin.ads.edit', $sponsored->id))->assertOk();
         $this->get(route('admin.ads.create'))->assertOk()->assertSee('value="sponsored"', false);
-        $this->put(route('admin.ads.update', $sponsored->id), array_replace($this->campaignData('sponsored', false), ['title' => 'Campanha comercial editada']))
+        $this->put(route('admin.ads.update', $sponsored->id), array_replace($this->campaignData('sponsored', false), [
+            'title' => 'Campanha comercial editada',
+            'button_text' => 'Comprar prato',
+            'destination_url' => 'https://example.org/comprar',
+            'secondary_button_text' => 'Ver menu',
+            'secondary_destination_url' => 'https://example.org/menu',
+        ]))
             ->assertRedirect(route('admin.ads.index'));
+        $this->assertSame('Comprar prato', $sponsored->fresh()->button_text);
+        $this->assertSame('https://example.org/comprar', $sponsored->fresh()->destination_url);
+        $this->assertSame('Ver menu', $sponsored->fresh()->secondary_button_text);
+        $this->assertSame('https://example.org/menu', $sponsored->fresh()->secondary_destination_url);
         $this->post(route('admin.ads.store'), array_replace($this->campaignData('sponsored'), ['active' => '0']))
             ->assertRedirect(route('admin.ads.index'));
         $this->assertSame(2, AdCampaign::where('campaign_type', 'sponsored')->count());

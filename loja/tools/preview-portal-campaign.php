@@ -27,14 +27,19 @@ $html = view('store.portal-wifi-ad', [
     'campaign' => $campaign,
     'impressionUrl' => '#',
     'clickUrl' => '#',
+    'secondaryClickUrl' => '#',
     'dailyPlan' => $plan,
 ])->render();
 
 $creative = base64_encode(file_get_contents(public_path('img/campaign-demos/internet-para-todos.webp')));
 $logo = base64_encode(file_get_contents(public_path('img/logo2.jpeg')));
-$html = preg_replace('~src="[^"]*/ads/sol/1/image\?[^\"]*"~', 'src="data:image/webp;base64,'.$creative.'"', $html);
+$imageUrl = e(route('ads.sol-image', [
+    'campaign' => $campaign->id,
+    'v' => substr(sha1($campaign->image_path), 0, 12),
+]));
+$html = str_replace($imageUrl, 'data:image/webp;base64,'.$creative, $html);
 $html = str_replace(asset('img/logo2.jpeg'), 'data:image/jpeg;base64,'.$logo, $html);
 
-$output = dirname(__DIR__).'/screenshots/portal-campaign-preview.html';
+$output = getenv('PORTAL_PREVIEW_OUTPUT') ?: dirname(__DIR__).'/screenshots/portal-campaign-preview.html';
 file_put_contents($output, $html);
 echo $output.PHP_EOL;

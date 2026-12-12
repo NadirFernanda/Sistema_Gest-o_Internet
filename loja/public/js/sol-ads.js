@@ -35,7 +35,7 @@
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealItems = document.querySelectorAll('.campaign, .plans-heading, .plan, .empty-state');
+  const revealItems = document.querySelectorAll('.plans-heading, .plan, .empty-state');
 
   if (!reduceMotion && 'IntersectionObserver' in window && revealItems.length) {
     document.documentElement.classList.add('motion-ready');

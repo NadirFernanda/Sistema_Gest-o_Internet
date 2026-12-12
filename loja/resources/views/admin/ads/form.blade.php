@@ -44,9 +44,11 @@
         </select>
         <p class="ads-help" style="margin-top:.5rem">Ao confirmar o pagamento de um plano elegível, o cliente recebe também um segundo código WiFi do plano de bónus. É necessário ter códigos desse plano em stock.</p>
       </div>
-      <div class="ads-field ads-full"><span class="ads-label">Imagem {{ $campaign->exists ? '(opcional para manter a actual)' : '*' }}</span><div class="ads-file-picker"><input class="ads-file-native" id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="image_file_name image_help"><label class="ads-file-button" for="image">Escolher ficheiro</label><span class="ads-file-name" id="image_file_name" aria-live="polite">{{ $campaign->exists ? 'Imagem actual: ' . basename($campaign->image_path) : 'Nenhum ficheiro seleccionado' }}</span></div><small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB.</small></div>
-      <div class="ads-field ads-full" id="destination_field"><label class="ads-label" for="destination_url">Link de destino <span id="destination_required" hidden>*</span></label><input class="ads-control" id="destination_url" name="destination_url" type="url" maxlength="2048" value="{{ old('destination_url', $campaign->destination_url) }}"><small class="ads-sub" id="destination_help">Indique a página relacionada com esta campanha.</small><div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem"><button class="ads-btn ads-muted" type="button" data-destination-url="{{ url('/').'#planos-familiares' }}">Planos Familiares</button><button class="ads-btn ads-muted" type="button" data-destination-url="{{ route('reseller.apply') }}">Agente Revendedor</button></div></div>
-      <div class="ads-field"><label class="ads-label" for="button_text">Texto do botão *</label><input class="ads-control" id="button_text" name="button_text" maxlength="40" required value="{{ old('button_text', $campaign->button_text ?: 'Saber mais') }}"></div>
+      <div class="ads-field ads-full"><span class="ads-label">Imagem {{ $campaign->exists ? '(opcional para manter a actual)' : '*' }}</span><div class="ads-file-picker"><input class="ads-file-native" id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="image_file_name image_help"><label class="ads-file-button" for="image">Escolher ficheiro</label><span class="ads-file-name" id="image_file_name" aria-live="polite">{{ $campaign->exists ? 'Imagem actual: ' . basename($campaign->image_path) : 'Nenhum ficheiro seleccionado' }}</span></div><small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB. Para o Portal WiFi, uma imagem vertical (por exemplo, 1080 × 1920) aproveita melhor o ecrã do telemóvel; imagens horizontais aparecem completas sobre um fundo adaptado.</small></div>
+      <div class="ads-field ads-full" id="destination_field"><label class="ads-label" for="destination_url">Link do botão principal <span id="destination_required" hidden>*</span></label><input class="ads-control" id="destination_url" name="destination_url" type="url" maxlength="2048" value="{{ old('destination_url', $campaign->destination_url) }}"><small class="ads-sub" id="destination_help">Indique a página relacionada com esta campanha.</small><div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem"><button class="ads-btn ads-muted" type="button" data-destination-url="{{ url('/').'#planos-familiares' }}">Planos Familiares</button><button class="ads-btn ads-muted" type="button" data-destination-url="{{ route('reseller.apply') }}">Agente Revendedor</button></div></div>
+      <div class="ads-field"><label class="ads-label" for="button_text">Texto do botão principal *</label><input class="ads-control" id="button_text" name="button_text" maxlength="40" required value="{{ old('button_text', $campaign->button_text ?: 'Comprar agora') }}"></div>
+      <p class="ads-help ads-full" id="sol_own_actions_help" hidden>No Portal WiFi, os anúncios AngolaWiFi mostram sempre «Comprar agora» para o plano de 24 horas e «Saiba mais» para a página inicial da loja. Os campos acima continuam a servir para outras posições.</p>
+      <div class="ads-field ads-full" id="secondary_action_fields" hidden><p class="ads-help" style="margin-bottom:.75rem">No Portal WiFi, pode escolher o texto e o link de cada botão do anunciante. Se o segundo link ficar vazio, abre o mesmo destino do botão principal.</p><div class="ads-grid"><div class="ads-field"><label class="ads-label" for="secondary_button_text">Texto do segundo botão</label><input class="ads-control" id="secondary_button_text" name="secondary_button_text" maxlength="40" value="{{ old('secondary_button_text', $campaign->secondary_button_text) }}" placeholder="Saiba mais"></div><div class="ads-field"><label class="ads-label" for="secondary_destination_url">Link do segundo botão</label><input class="ads-control" id="secondary_destination_url" name="secondary_destination_url" type="url" maxlength="2048" value="{{ old('secondary_destination_url', $campaign->secondary_destination_url) }}" placeholder="https://..."></div></div></div>
       <div class="ads-field"><label class="ads-label" for="starts_at">Início da campanha</label><input class="ads-control" id="starts_at" name="starts_at" type="datetime-local" value="{{ old('starts_at', $campaign->starts_at?->format('Y-m-d\TH:i')) }}"></div>
       <div class="ads-field"><label class="ads-label" for="ends_at">Fim da campanha</label><input class="ads-control" id="ends_at" name="ends_at" type="datetime-local" value="{{ old('ends_at', $campaign->ends_at?->format('Y-m-d\TH:i')) }}"></div>
       <div class="ads-field ads-full"><label class="ads-check"><input type="checkbox" name="active" value="1" @checked(old('active', $campaign->exists ? $campaign->active : false))> Campanha activa</label></div>
@@ -71,6 +73,10 @@
     var generatedDescription = null;
     var descriptionEdited = description.value.trim() !== '';
     var destination = document.getElementById('destination_url');
+    var buttonText = document.getElementById('button_text');
+    var placement = document.getElementById('placement');
+    var secondaryActionFields = document.getElementById('secondary_action_fields');
+    var ownActionsHelp = document.getElementById('sol_own_actions_help');
     var destinationRequired = document.getElementById('destination_required');
     var destinationHelp = document.getElementById('destination_help');
     document.querySelectorAll('[data-destination-url]').forEach(function (button) {
@@ -264,6 +270,9 @@
     });
     function updateTypeFields() {
       var isSponsored = type.value === 'sponsored';
+      var isSolPortal = placement.value === 'sol_portal';
+      secondaryActionFields.hidden = !(isSponsored && isSolPortal);
+      ownActionsHelp.hidden = isSponsored || !isSolPortal;
       advertiser.hidden = !isSponsored;
       input.required = isSponsored;
       input.disabled = !isSponsored;
@@ -275,15 +284,19 @@
       bonusPlan.disabled = !showBonus;
       customSelects.find(function (custom) { return custom.select === bonusPlan; }).sync();
       purchasePlans.forEach(function (plan) { plan.disabled = !showBonus; });
-      destination.required = !showBonus;
-      destinationRequired.hidden = showBonus;
-      destinationHelp.textContent = showBonus
+      destination.required = !showBonus && !(isSolPortal && !isSponsored);
+      buttonText.required = !(isSolPortal && !isSponsored);
+      destinationRequired.hidden = !destination.required;
+      destinationHelp.textContent = isSolPortal && !isSponsored
+        ? 'Opcional no Portal WiFi: os botões têm destinos definidos para o plano de 24 horas e a loja.'
+        : showBonus
         ? 'Opcional. Se ficar vazio, o botão abrirá o checkout do primeiro plano elegível.'
         : 'Obrigatório. Escolha a página relacionada com esta campanha ou use o atalho abaixo.';
       updateDescriptionSuggestion();
       frequencyPeriod.dispatchEvent(new Event('change'));
     }
     type.addEventListener('change', updateTypeFields);
+    placement.addEventListener('change', updateTypeFields);
     hasBonus.addEventListener('change', updateTypeFields);
     imageInput.addEventListener('change', function () {
       imageName.textContent = imageInput.files.length

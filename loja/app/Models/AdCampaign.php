@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
 
 class AdCampaign extends Model
 {
@@ -31,14 +30,22 @@ class AdCampaign extends Model
         'month' => 'Mês',
     ];
 
-    public function clickDestinationUrl(): string
+    public function clickDestinationUrl(string $action = 'primary'): string
     {
-        // Older family campaigns were saved with the site homepage as their destination.
-        if ($this->placement === self::SOL_PORTAL_PLACEMENT
-            && $this->campaign_type === 'own'
-            && str_contains(Str::lower(Str::ascii($this->title)), 'famil')
-            && rtrim($this->destination_url, '/') === rtrim(url('/'), '/')) {
-            return url('/').'#planos-familiares';
+        if ($this->placement === self::SOL_PORTAL_PLACEMENT) {
+            if ($this->campaign_type === 'own') {
+                if ($action === 'secondary') {
+                    return url('/');
+                }
+
+                return VoucherPlan::active()->where('slug', 'diario')->exists()
+                    ? route('store.checkout', ['plan' => 'diario'])
+                    : url('/');
+            }
+
+            if ($action === 'secondary') {
+                return $this->secondary_destination_url ?: $this->destination_url;
+            }
         }
 
         return $this->destination_url;
@@ -52,6 +59,8 @@ class AdCampaign extends Model
         'image_path',
         'destination_url',
         'button_text',
+        'secondary_destination_url',
+        'secondary_button_text',
         'placement',
         'active',
         'starts_at',

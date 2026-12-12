@@ -50,7 +50,8 @@ try {
     socket.send(JSON.stringify({ id, method, params }));
   });
 
-  const preview = pathToFileURL(resolve('screenshots/portal-campaign-preview.html')).href;
+  const preview = pathToFileURL(resolve(process.env.PORTAL_PREVIEW_FILE || 'screenshots/portal-campaign-preview.html')).href;
+  const screenshotDir = resolve(process.env.PORTAL_SCREENSHOT_DIR || 'screenshots');
   await command('Page.enable');
   for (const [name, width, height, mobile] of [
     ['desktop', 1366, 1050, false],
@@ -62,7 +63,7 @@ try {
     await command('Page.navigate', { url: preview });
     await pause(700);
     const screenshot = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
-    await writeFile(resolve(`screenshots/portal-campaign-${name}.png`), Buffer.from(screenshot.data, 'base64'));
+    await writeFile(join(screenshotDir, `portal-campaign-${name}.png`), Buffer.from(screenshot.data, 'base64'));
     const dimensions = await command('Runtime.evaluate', {
       expression: '({ viewport: innerWidth, document: document.documentElement.scrollWidth })',
       returnByValue: true,

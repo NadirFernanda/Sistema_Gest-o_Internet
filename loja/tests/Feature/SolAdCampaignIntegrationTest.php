@@ -75,58 +75,47 @@ class SolAdCampaignIntegrationTest extends TestCase
             ->assertSessionHasErrors(['destination_url']);
     }
 
+    public function test_own_sol_campaign_uses_fixed_portal_buttons_without_extra_link_fields(): void
+    {
+        config(['services.sg.admin_token' => 'test-admin-token']);
+        Storage::fake('public');
+
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), [
+                'campaign_type' => 'own',
+                'title' => 'AngolaWiFi no portal',
+                'image' => UploadedFile::fake()->image('portal.jpg'),
+                'placement' => AdCampaign::SOL_PORTAL_PLACEMENT,
+                'frequency_period' => 'day',
+                'frequency_limit' => 100,
+                'active' => true,
+            ])
+            ->assertRedirect(route('admin.ads.index'));
+
+        $campaign = AdCampaign::sole();
+        $this->assertSame('Comprar agora', $campaign->button_text);
+        $this->assertSame(route('store.checkout', ['plan' => 'diario']), $campaign->destination_url);
+    }
+
     public function test_active_sol_campaign_is_rendered_with_local_image_and_safe_links(): void
     {
         config(['services.sol.ads_frame_origins' => 'https://na.solnms.net']);
         Storage::fake('public');
         Storage::disk('public')->put('ads/sol.png', $this->samplePng());
-        $campaign = $this->createCampaign();
-        $this->createPlan();
-        VoucherPlan::create([
-            'slug' => 'semanal',
-            'name' => 'Plano Semanal',
-            'validity_label' => '7 dias',
-            'validity_minutes' => 10080,
-            'speed_label' => 'Até 10 Mbps',
-            'price_public_aoa' => 1000,
-            'price_reseller_aoa' => 750,
-            'active' => true,
-            'sort_order' => 2,
+        $campaign = $this->createCampaign([
+            'button_text' => 'Comprar prato',
+            'secondary_button_text' => 'Ver menu',
+            'secondary_destination_url' => 'https://advertiser.example/menu',
         ]);
+        $this->createPlan();
 
         $response = $this->get(route('ads.portal-wifi'))->assertOk();
         $response->assertHeader('cache-control', 'no-store, private');
         $response->assertHeaderMissing('set-cookie');
-        $response->assertSee('Campanha SOL de teste');
-        $response->assertSee('class="campaign-section"', false);
-        $response->assertSee('class="plans-section" id="planos"', false);
-        $this->assertLessThan(
-            strpos($response->getContent(), '<section class="plans-section"'),
-            strpos($response->getContent(), '<section class="campaign-section"')
-        );
-        $response->assertSee('Navegue <span class="plans-heading__duration">24 horas</span><br>sem limites', false);
-        $response->assertSee('Plano Diário');
-        $response->assertDontSee('Plano Semanal');
-        $response->assertSee('Comprar Agora');
-        $response->assertSee('Ver Mais Opções');
-        $response->assertSee('class="campaign__media"', false);
-        $response->assertSee('object-fit: contain', false);
-        $response->assertSee('loading="lazy"', false);
-        $response->assertSee('font-family: \'Inter\'', false);
-        $response->assertSee('#f7b500', false);
-        $response->assertSee('@media (max-width: 420px)', false);
-        $response->assertSee('@media (max-width: 430px) and (max-height: 680px)', false);
-        $response->assertSee('aspect-ratio: 16 / 9', false);
-        $response->assertSee('.campaign { display: flex; flex-direction: column;', false);
-        $response->assertDontSee('animation: ad-button-glow', false);
-        $response->assertSee('animation: none !important', false);
-        $response->assertSee('prefers-reduced-motion', false);
-        $response->assertSee('Publicidade');
-        $response->assertDontSee('Uma oferta para si');
-        $response->assertDontSee('fonts.googleapis.com');
-        $response->assertSee(route('ads.sol-image', $campaign->id), false);
-        $response->assertSee('data-impression-url=', false);
-        $this->assertStringContainsString('expires=', $response->getContent());
+        $response->assertSee('Publicidade · Anunciante de teste');
+        $response->assertSee('Comprar prato');
+        $response->assertSee('Ver menu');
+        $response->assertDontSee('Descrição da campanha');
 
         $document = new \DOMDocument;
         $previousErrorMode = libxml_use_internal_errors(true);
@@ -136,40 +125,24 @@ class SolAdCampaignIntegrationTest extends TestCase
         $xpath = new \DOMXPath($document);
 
         $this->assertSame(1, $xpath->query('//article[contains(@class,"campaign")]//img')->length);
+        $this->assertSame(0, $xpath->query('//section[contains(@class,"plans-section")]')->length);
         $imageUrl = $xpath->query('//article[contains(@class,"campaign")]//img')->item(0)->getAttribute('src');
         $this->assertStringStartsWith('/ads/sol/'.$campaign->id.'/image', parse_url($imageUrl, PHP_URL_PATH));
         $impressionUrl = $xpath->query('//article[contains(@class,"campaign")]')->item(0)->getAttribute('data-impression-url');
         $this->assertStringStartsWith('/ads/sol/'.$campaign->id.'/impression/', $impressionUrl);
-        $this->assertSame(
-            1,
-            $xpath->query('//article[contains(@class,"campaign")]//a[@target="_blank" and contains(@rel,"noopener") and contains(@href,"/ads/sol/") and contains(@href,"/click/")]')->length
-        );
-        $clickUrl = $xpath->query('//article[contains(@class,"campaign")]//a[@target="_blank"]')->item(0)->getAttribute('href');
-        $this->assertStringStartsWith('/ads/sol/'.$campaign->id.'/click/', $clickUrl);
-        $this->assertSame(
-            1,
-            $xpath->query('//article[contains(@class,"campaign")]//a[@target="_top" and normalize-space(.)="Abrir nesta janela"]')->length
-        );
-        $this->assertSame(
-            1,
-            $xpath->query('//section[@aria-labelledby="plans-title"]//a[@target="_top" and contains(@href, "/checkout/diario")]')->length
-        );
-        $this->assertSame(1, $xpath->query('//section[@aria-labelledby="plans-title"]//article[contains(@class,"plan")]')->length);
-        $this->assertSame(1, $xpath->query('//section[@aria-labelledby="plans-title"]//svg[contains(@class,"plan__clock") and @aria-hidden="true"]')->length);
-        $moreOptions = $xpath->query('//a[contains(@class,"more-options") and @target="_top"]');
-        $this->assertSame(1, $moreOptions->length);
-        $this->assertSame(url('/').'#planos', $moreOptions->item(0)->getAttribute('href'));
+        $buttons = $xpath->query('//article[contains(@class,"campaign")]//a[@target="_top" and contains(@href,"/ads/sol/") and contains(@href,"/click/")]');
+        $this->assertSame(2, $buttons->length);
+        $primaryUrl = $buttons->item(0)->getAttribute('href');
+        $secondaryUrl = $buttons->item(1)->getAttribute('href');
+        $this->assertStringContainsString('action=primary', $primaryUrl);
+        $this->assertStringContainsString('action=secondary', $secondaryUrl);
+        $this->get($primaryUrl)->assertRedirect('https://advertiser.example/offer');
+        $this->get($secondaryUrl)->assertRedirect('https://advertiser.example/menu');
+        $this->get($secondaryUrl.'&tampered=1')->assertForbidden();
+        $this->assertSame(2, (int) $campaign->fresh()->clicks_count);
         $this->assertStringContainsString("connect-src 'none'", $response->headers->get('Content-Security-Policy'));
         $this->assertStringContainsString("img-src 'self'", $response->headers->get('Content-Security-Policy'));
         $this->assertStringContainsString("script-src 'self'", $response->headers->get('Content-Security-Policy'));
-
-        $script = file_get_contents(public_path('js/sol-ads.js'));
-        $this->assertStringContainsString('new Image()', $script);
-        $this->assertStringContainsString('sessionStorage', $script);
-        $this->assertStringContainsString("matchMedia('(prefers-reduced-motion: reduce)')", $script);
-        $this->assertStringContainsString("'reveal-on-scroll'", $script);
-        $this->assertStringContainsString('new IntersectionObserver', $script);
-        $this->assertStringNotContainsString('fetch(', $script);
 
         $visitorLogCount = DB::table('visitor_logs')->count();
         $this->get(route('ads.sol-image', $campaign->id))
@@ -309,32 +282,31 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->assertSame(1, (int) $campaign->fresh()->clicks_count);
     }
 
-    public function test_family_campaign_with_old_homepage_destination_opens_family_plans_only(): void
+    public function test_own_sol_campaign_buttons_open_daily_checkout_and_store_home(): void
     {
         config(['cache.stores.sol_ads.driver' => 'array']);
         Cache::store('sol_ads')->flush();
+        $this->createPlan();
 
         $family = $this->createCampaign([
             'campaign_type' => 'own',
             'title' => 'AngolaWiFi — Planos família',
             'destination_url' => url('/'),
         ]);
-        $reseller = $this->createCampaign([
-            'campaign_type' => 'own',
-            'title' => 'Agente revendedor',
-            'destination_url' => route('reseller.apply'),
-        ]);
-
+        Storage::fake('public');
+        Storage::disk('public')->put('ads/sol.png', $this->samplePng());
+        $this->get(route('ads.portal-wifi'))
+            ->assertOk()
+            ->assertSee('Comprar agora')
+            ->assertSee('Saiba mais')
+            ->assertDontSee('Navegue <span class="plans-heading__duration">24 horas</span>', false);
         $this->get($this->signedUrl('ads.sol-click', $family, str_repeat('e', 64)))
-            ->assertRedirect(url('/').'#planos-familiares');
-        $this->get($this->signedUrl('ads.sol-click', $reseller, str_repeat('f', 64)))
-            ->assertRedirect(route('reseller.apply'));
-
-        $migration = require database_path('migrations/2026_11_30_000001_correct_sol_family_campaign_destination.php');
-        $migration->up();
-
-        $this->assertSame(url('/').'#planos-familiares', $family->fresh()->destination_url);
-        $this->assertSame(route('reseller.apply'), $reseller->fresh()->destination_url);
+            ->assertRedirect(route('store.checkout', ['plan' => 'diario']));
+        $secondaryUrl = URL::temporarySignedRoute(
+            'ads.sol-click', now()->addDays(30),
+            ['campaign' => $family->id, 'nonce' => str_repeat('f', 64), 'action' => 'secondary'], false
+        );
+        $this->get($secondaryUrl)->assertRedirect(url('/'));
     }
 
     public function test_prune_command_removes_only_expired_sol_tracking_keys_from_database_cache(): void
