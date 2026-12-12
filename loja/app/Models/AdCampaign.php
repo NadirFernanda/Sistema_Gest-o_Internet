@@ -38,9 +38,7 @@ class AdCampaign extends Model
                     return url('/');
                 }
 
-                return VoucherPlan::active()->where('slug', 'diario')->exists()
-                    ? route('store.checkout', ['plan' => 'diario'])
-                    : url('/');
+                return $this->destination_url ?: url('/');
             }
 
             if ($action === 'secondary') {

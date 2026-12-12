@@ -103,8 +103,6 @@ class AdCampaignAdminController extends Controller
     private function validated(Request $request, ?AdCampaign $existing = null): array
     {
         $hasBonus = $request->boolean('has_bonus') && $request->input('campaign_type') === 'own';
-        $ownSolCampaign = $request->input('campaign_type') === 'own'
-            && $request->input('placement') === AdCampaign::SOL_PORTAL_PLACEMENT;
         $endDateRules = ['nullable', 'date'];
         if ($request->filled('starts_at')) {
             $endDateRules[] = 'after:starts_at';
@@ -116,8 +114,8 @@ class AdCampaignAdminController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:500'],
             'image' => [$existing ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'destination_url' => ['nullable', Rule::requiredIf(! $hasBonus && ! $ownSolCampaign), 'url:http,https', 'max:2048'],
-            'button_text' => [$ownSolCampaign ? 'nullable' : 'required', 'string', 'max:40'],
+            'destination_url' => ['nullable', Rule::requiredIf(! $hasBonus), 'url:http,https', 'max:2048'],
+            'button_text' => ['required', 'string', 'max:40'],
             'secondary_destination_url' => ['nullable', 'url:http,https', 'max:2048'],
             'secondary_button_text' => ['nullable', 'string', 'max:40'],
             'placement' => ['required', Rule::in(array_keys(AdCampaign::PLACEMENTS))],
@@ -204,14 +202,9 @@ class AdCampaignAdminController extends Controller
             ? 'AngolaWiFi'
             : $data['advertiser_name'];
         if (empty($data['destination_url'])) {
-            $data['destination_url'] = $ownSolCampaign
-                ? route('store.checkout', ['plan' => 'diario'])
-                : ($hasBonus && ! empty($data['purchase_plan_slugs'])
-                    ? route('store.checkout', ['plan' => $data['purchase_plan_slugs'][0]])
-                    : url('/'));
-        }
-        if (empty($data['button_text'])) {
-            $data['button_text'] = 'Comprar agora';
+            $data['destination_url'] = $hasBonus && ! empty($data['purchase_plan_slugs'])
+                ? route('store.checkout', ['plan' => $data['purchase_plan_slugs'][0]])
+                : url('/');
         }
         if (! $hasBonus) {
             $data['bonus_plan_slug'] = null;

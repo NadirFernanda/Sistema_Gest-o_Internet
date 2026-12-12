@@ -390,6 +390,41 @@
     @media (min-width: 761px) {
       .page--campaign { box-shadow: 0 0 50px rgba(0, 0, 0, .32); }
     }
+    @media (max-width: 600px) {
+      body.portal-has-campaign {
+        padding: 12px;
+        background: radial-gradient(circle at 50% 28%, #194f9a 0, #0b2b62 45%, #061936 100%);
+      }
+      .page--campaign {
+        display: flex;
+        min-height: calc(100vh - 24px);
+        min-height: calc(100dvh - 24px);
+        align-items: center;
+        background: transparent;
+      }
+      .page--campaign .campaign {
+        min-height: 0;
+        border-radius: 18px;
+        box-shadow: 0 22px 50px rgba(0, 8, 32, .35);
+      }
+      .page--campaign .campaign__media {
+        display: flex;
+        min-height: 0;
+        flex: none;
+        padding: 0;
+        background: #0b3677;
+      }
+      .page--campaign .campaign__media::before,
+      .page--campaign .campaign__media::after { display: none; }
+      .page--campaign .campaign__media img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 58dvh;
+        margin: 0 auto;
+      }
+      .campaign__highlight { top: 10px; left: 12px; }
+    }
     @media (max-height: 650px) {
       .campaign__identity { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
       .page--campaign .campaign__media { min-height: 160px; }
@@ -397,6 +432,9 @@
       .page--campaign .campaign__description { margin-top: 5px; }
       .page--campaign .campaign__actions { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
       .page--campaign .campaign__actions .button { min-height: 43px; }
+    }
+    @media (max-width: 600px) and (max-height: 650px) {
+      .page--campaign .campaign__media { min-height: 0; }
     }
     @media (max-width: 360px) {
       .page--campaign .campaign__actions { gap: 7px; padding-right: 9px; padding-left: 9px; }
@@ -432,11 +470,11 @@
       </div>
       <div class="campaign__actions">
         <a class="button" href="{{ $clickUrl }}" target="_top">
-          {{ $campaign->campaign_type === 'own' ? ($dailyPlan ? 'Comprar agora' : 'Ver planos') : ($campaign->button_text ?: 'Comprar agora') }}
+          {{ $campaign->button_text ?: 'Ver oferta' }}
           <span class="button__arrow" aria-hidden="true">→</span>
         </a>
         <a class="button button--secondary" href="{{ $secondaryClickUrl }}" target="_top">
-          {{ $campaign->campaign_type === 'own' ? 'Saiba mais' : ($campaign->secondary_button_text ?: 'Saiba mais') }}
+          {{ $campaign->campaign_type === 'own' ? 'Ver loja' : ($campaign->secondary_button_text ?: 'Saiba mais') }}
         </a>
       </div>
     </article>

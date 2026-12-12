@@ -22,10 +22,10 @@ autorizada, a rota publicitária também falha fechada com esses cabeçalhos.
 
 ## Apresentação no telemóvel e botões
 
-A página publicitária mostra a imagem da campanha na maior área disponível do
-telemóvel, sem cortar o conteúdo. Logo abaixo apresenta o título, a descrição
-(quando preenchida) e dois botões de acção em destaque. Em ecrãs baixos, a
-página pode rolar para manter a mensagem e os botões legíveis. Quando há uma
+A página publicitária mostra a imagem da campanha no seu formato no telemóvel,
+sem a esticar para preencher a altura do ecrã. Logo abaixo apresenta o título,
+a descrição (quando preenchida) e dois botões de acção em destaque. Imagens
+verticais e textos longos podem fazer a página rolar. Quando há uma
 campanha, não apresenta o cartão do plano diário. Sem campanha válida, apresenta
 o plano diário como alternativa.
 Usa estilos inline e recursos locais, sem formulários de pagamento ou iframe
@@ -34,10 +34,10 @@ torna obrigatório definir um limite de frequência; campanhas inactivas,
 agendadas fora do período, sem imagem disponível ou com bónus próprio sem
 stock elegível não são apresentadas.
 
-Nas campanhas próprias AngolaWiFi, «Comprar agora» abre o checkout do plano
-diário de 24 horas e «Saiba mais» abre a página inicial da loja. Se o plano
-diário estiver indisponível, o primeiro botão passa a «Ver planos» e abre a
-loja. Nas campanhas de anunciantes, o administrador define o texto e o link
+Nas campanhas próprias AngolaWiFi, o botão principal usa o texto e o link
+configurados na campanha; «Ver loja» abre a página inicial da loja. Para
+divulgar planos familiares, escolha o atalho «Planos Familiares» no campo de
+destino. Nas campanhas de anunciantes, o administrador define o texto e o link
 do botão principal e pode definir o segundo botão; sem configuração do segundo
 link, este usa o destino do primeiro. Ambos os botões navegam `_top`, fora do
 iframe do portal. O portal SOL confirmou que permite navegação de topo.

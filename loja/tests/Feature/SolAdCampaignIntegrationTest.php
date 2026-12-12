@@ -75,7 +75,7 @@ class SolAdCampaignIntegrationTest extends TestCase
             ->assertSessionHasErrors(['destination_url']);
     }
 
-    public function test_own_sol_campaign_uses_fixed_portal_buttons_without_extra_link_fields(): void
+    public function test_own_sol_campaign_uses_its_configured_portal_button(): void
     {
         config(['services.sg.admin_token' => 'test-admin-token']);
         Storage::fake('public');
@@ -83,8 +83,22 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->withSession(['sg_admin_authenticated' => true])
             ->post(route('admin.ads.store'), [
                 'campaign_type' => 'own',
-                'title' => 'AngolaWiFi no portal',
+                'title' => 'Planos familiares',
                 'image' => UploadedFile::fake()->image('portal.jpg'),
+                'button_text' => 'Ver planos familiares',
+                'placement' => AdCampaign::SOL_PORTAL_PLACEMENT,
+                'frequency_period' => 'day',
+                'frequency_limit' => 100,
+            ])
+            ->assertSessionHasErrors(['destination_url']);
+
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), [
+                'campaign_type' => 'own',
+                'title' => 'Planos familiares',
+                'image' => UploadedFile::fake()->image('portal.jpg'),
+                'destination_url' => url('/').'#planos-familiares',
+                'button_text' => 'Ver planos familiares',
                 'placement' => AdCampaign::SOL_PORTAL_PLACEMENT,
                 'frequency_period' => 'day',
                 'frequency_limit' => 100,
@@ -93,8 +107,8 @@ class SolAdCampaignIntegrationTest extends TestCase
             ->assertRedirect(route('admin.ads.index'));
 
         $campaign = AdCampaign::sole();
-        $this->assertSame('Comprar agora', $campaign->button_text);
-        $this->assertSame(route('store.checkout', ['plan' => 'diario']), $campaign->destination_url);
+        $this->assertSame('Ver planos familiares', $campaign->button_text);
+        $this->assertSame(url('/').'#planos-familiares', $campaign->destination_url);
     }
 
     public function test_active_sol_campaign_is_rendered_with_local_image_and_safe_links(): void
@@ -283,7 +297,7 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->assertSame(1, (int) $campaign->fresh()->clicks_count);
     }
 
-    public function test_own_sol_campaign_buttons_open_daily_checkout_and_store_home(): void
+    public function test_own_sol_campaign_buttons_open_its_destination_and_store_home(): void
     {
         config(['cache.stores.sol_ads.driver' => 'array']);
         Cache::store('sol_ads')->flush();
@@ -292,17 +306,18 @@ class SolAdCampaignIntegrationTest extends TestCase
         $family = $this->createCampaign([
             'campaign_type' => 'own',
             'title' => 'AngolaWiFi — Planos família',
-            'destination_url' => url('/'),
+            'destination_url' => url('/').'#planos-familiares',
+            'button_text' => 'Ver planos familiares',
         ]);
         Storage::fake('public');
         Storage::disk('public')->put('ads/sol.png', $this->samplePng());
         $this->get(route('ads.portal-wifi'))
             ->assertOk()
-            ->assertSee('Comprar agora')
-            ->assertSee('Saiba mais')
+            ->assertSee('Ver planos familiares')
+            ->assertSee('Ver loja')
             ->assertDontSee('Navegue <span class="plans-heading__duration">24 horas</span>', false);
         $this->get($this->signedUrl('ads.sol-click', $family, str_repeat('e', 64)))
-            ->assertRedirect(route('store.checkout', ['plan' => 'diario']));
+            ->assertRedirect(url('/').'#planos-familiares');
         $secondaryUrl = URL::temporarySignedRoute(
             'ads.sol-click', now()->addDays(30),
             ['campaign' => $family->id, 'nonce' => str_repeat('f', 64), 'action' => 'secondary'], false
