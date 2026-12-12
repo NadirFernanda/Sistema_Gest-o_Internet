@@ -345,13 +345,17 @@
       padding: clamp(18px, 4vw, 30px) clamp(16px, 4vw, 32px) 12px;
       color: #fff;
       background: linear-gradient(155deg, #0b3980, #071f50 65%, #061936);
+      text-align: center;
     }
     .page--campaign .campaign__label {
+      justify-content: center;
       margin-bottom: 7px;
       color: #ffd247;
       font-size: .7rem;
     }
     .page--campaign .campaign__title {
+      max-width: 25ch;
+      margin-inline: auto;
       color: #fff;
       font-size: clamp(1.45rem, 4.4vw, 2.35rem);
       line-height: 1.12;
@@ -359,7 +363,7 @@
     }
     .page--campaign .campaign__description {
       max-width: 55ch;
-      margin-top: 8px;
+      margin: 8px auto 0;
       color: #dbe8ff;
       font-size: clamp(.82rem, 2.4vw, .96rem);
       line-height: 1.45;
@@ -368,6 +372,7 @@
       display: grid;
       width: 100%;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
       gap: 10px;
       margin: 0;
       padding: 12px clamp(16px, 4vw, 32px) calc(16px + env(safe-area-inset-bottom));
@@ -375,10 +380,16 @@
     }
     .page--campaign .campaign__actions .button {
       width: 100%;
+      max-width: 320px;
       min-height: 52px;
       padding: 8px 10px;
       font-size: clamp(.78rem, 3.5vw, .95rem);
       overflow-wrap: anywhere;
+    }
+    .page--campaign .campaign__actions .button:only-child {
+      grid-column: 1 / -1;
+      width: min(100%, 320px);
+      justify-self: center;
     }
     .page--campaign .button--secondary {
       border: 1.5px solid rgba(255,255,255,.55);
@@ -437,7 +448,7 @@
       .page--campaign .campaign__media { min-height: 0; }
     }
     @media (max-width: 360px) {
-      .page--campaign .campaign__actions { gap: 7px; padding-right: 9px; padding-left: 9px; }
+      .page--campaign .campaign__actions { grid-template-columns: 1fr; gap: 7px; padding-right: 9px; padding-left: 9px; }
       .page--campaign .campaign__actions .button { font-size: .74rem; }
     }
     @media (prefers-reduced-motion: reduce) {
