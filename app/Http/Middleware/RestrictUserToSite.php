@@ -17,6 +17,7 @@ class RestrictUserToSite
 
         $allowed = [
             'sites.select', 'relatorios.site', 'relatorios.site.pdf', 'relatorios.site.excel',
+            'relatorios.site.pagamentos', 'relatorios.site.pagamentos.pdf', 'relatorios.site.pagamentos.excel',
             'password.change', 'password.update',
             'clientes', 'clientes.*', 'clientes.search.json',
             'planos.index', 'planos.json', 'planos.show', 'planos.edit',

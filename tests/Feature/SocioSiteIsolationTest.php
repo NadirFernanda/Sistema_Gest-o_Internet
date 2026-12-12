@@ -173,6 +173,7 @@ class SocioSiteIsolationTest extends TestCase
             ->assertSee('ClientePrimeiro')->assertDontSee('ClienteSegundo');
         $this->get('/sites/'.$firstSite->id.'/relatorio')->assertOk()
             ->assertSee('Plano Primeiro')->assertSee('Cobrança Primeira')
+            ->assertSee('Histórico de pagamentos')
             ->assertDontSee('Plano Segundo')->assertDontSee('Cobrança Segunda');
         $this->get('/sites/'.$secondSite->id.'/relatorio')->assertNotFound();
         $this->get('/mikrotik/export-pdf?site_id='.$secondSite->id)->assertForbidden();
@@ -230,6 +231,79 @@ class SocioSiteIsolationTest extends TestCase
         $zip->close();
         $this->assertStringContainsString('ClienteUm', $content);
         $this->assertStringNotContainsString('ClienteDois', $content);
+    }
+
+    public function test_partner_exports_payment_history_only_for_the_selected_site(): void
+    {
+        $ownSite = $this->site('Site Próprio');
+        $otherSite = $this->site('Site Alheio');
+        $ownClient = $this->client($ownSite, 'ClientePagador');
+        $otherClient = $this->client($otherSite, 'ClienteAlheio');
+
+        $onlineCharge = Cobranca::create([
+            'cliente_id' => $ownClient->id, 'descricao' => 'Pagamento online',
+            'valor' => 100, 'data_vencimento' => now(), 'data_pagamento' => now(), 'status' => 'pago',
+        ]);
+        Pagamento::create([
+            'cobranca_id' => $onlineCharge->id, 'merchant_transaction_id' => 'OWNAPPROVED001',
+            'valor' => 100, 'telefone' => '923000000', 'status' => 'aprovado',
+            'processado_em' => now(),
+        ]);
+        Cobranca::create([
+            'cliente_id' => $ownClient->id, 'descricao' => 'Pagamento manual',
+            'valor' => 200, 'data_vencimento' => now(), 'status' => 'pago',
+        ]);
+        $failedCharge = Cobranca::create([
+            'cliente_id' => $ownClient->id, 'descricao' => 'Tentativa recusada',
+            'valor' => 50, 'data_vencimento' => now(), 'status' => 'pendente',
+        ]);
+        Pagamento::create([
+            'cobranca_id' => $failedCharge->id, 'merchant_transaction_id' => 'OWNREJECTED001',
+            'valor' => 50, 'telefone' => '923000000', 'status' => 'recusado',
+            'processado_em' => now(),
+        ]);
+        $foreignCharge = Cobranca::create([
+            'cliente_id' => $otherClient->id, 'descricao' => 'Pagamento alheio',
+            'valor' => 999, 'data_vencimento' => now(), 'status' => 'pago',
+        ]);
+        Pagamento::create([
+            'cobranca_id' => $foreignCharge->id, 'merchant_transaction_id' => 'FOREIGNPAY001',
+            'valor' => 999, 'telefone' => '923000001', 'status' => 'aprovado',
+            'processado_em' => now(),
+        ]);
+
+        $partner = User::create(['name' => 'Sócio', 'email' => 'partner-payments@example.test', 'password' => 'password']);
+        $partner->assignRole(Role::firstOrCreate(['name' => 'Sócio', 'guard_name' => 'web']));
+        $partner->sites()->attach($ownSite->id);
+        $this->actingAs($partner);
+
+        $this->get('/sites/'.$ownSite->id.'/pagamentos')->assertOk()
+            ->assertSee('ClientePagador')->assertSee('OWNAPPROVED001')
+            ->assertSee('Registo manual')->assertSee('Recusado')
+            ->assertSee('300,00 Kz')->assertSee('Sem data')
+            ->assertDontSee('ClienteAlheio')->assertDontSee('FOREIGNPAY001');
+        $this->get('/sites/'.$otherSite->id.'/pagamentos')->assertNotFound();
+        $this->get('/sites/'.$otherSite->id.'/pagamentos/pdf')->assertNotFound();
+        $this->get('/sites/'.$otherSite->id.'/pagamentos/excel')->assertNotFound();
+
+        $excel = $this->get('/sites/'.$ownSite->id.'/pagamentos/excel');
+        $excel->assertOk()->assertDownload('historico_pagamentos_site_'.$ownSite->id.'_'.now()->format('Y-m-d').'.xlsx');
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($excel->baseResponse->getFile()->getPathname()));
+        $content = '';
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = $zip->getNameIndex($i);
+            if ($name === 'xl/sharedStrings.xml' || str_starts_with($name, 'xl/worksheets/sheet')) {
+                $content .= $zip->getFromIndex($i);
+            }
+        }
+        $zip->close();
+        $this->assertStringContainsString('OWNAPPROVED001', $content);
+        $this->assertStringContainsString('Registo manual', $content);
+        $this->assertStringNotContainsString('FOREIGNPAY001', $content);
+
+        $this->get('/sites/'.$ownSite->id.'/pagamentos/pdf')->assertOk()
+            ->assertDownload('historico_pagamentos_site_'.$ownSite->id.'_'.now()->format('Y-m-d').'.pdf');
     }
 
     public function test_other_roles_also_use_one_site_at_a_time(): void

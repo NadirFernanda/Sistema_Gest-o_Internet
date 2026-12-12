@@ -26,6 +26,9 @@ Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->gro
     Route::get('/sites/{site}/relatorio', [\App\Http\Controllers\SiteReportController::class, 'show'])->name('relatorios.site');
     Route::get('/sites/{site}/relatorio/pdf', [\App\Http\Controllers\SiteReportController::class, 'pdf'])->name('relatorios.site.pdf');
     Route::get('/sites/{site}/relatorio/excel', [\App\Http\Controllers\SiteReportController::class, 'excel'])->name('relatorios.site.excel');
+    Route::get('/sites/{site}/pagamentos', [\App\Http\Controllers\SiteReportController::class, 'payments'])->name('relatorios.site.pagamentos');
+    Route::get('/sites/{site}/pagamentos/pdf', [\App\Http\Controllers\SiteReportController::class, 'paymentsPdf'])->name('relatorios.site.pagamentos.pdf');
+    Route::get('/sites/{site}/pagamentos/excel', [\App\Http\Controllers\SiteReportController::class, 'paymentsExcel'])->name('relatorios.site.pagamentos.excel');
     Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes');
     Route::get('/clientes/export/excel', [\App\Http\Controllers\ClienteController::class, 'exportExcel'])->name('clientes.export.excel');

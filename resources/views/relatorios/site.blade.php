@@ -10,6 +10,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="{{ route('relatorios.site.pdf', $site) }}" class="btn btn-ghost">Descarregar PDF</a>
             <a href="{{ route('relatorios.site.excel', $site) }}" class="btn btn-ghost">Descarregar Excel</a>
+            <a href="{{ route('relatorios.site.pagamentos', $site) }}" class="btn btn-ghost">Histórico de pagamentos</a>
             <a href="{{ route('mikrotik.index', ['site_id' => $site->id]) }}" class="btn btn-ghost">Gestão do site</a>
         </div>
     </div>
