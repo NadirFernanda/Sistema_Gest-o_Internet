@@ -6,7 +6,7 @@
     </tr>
 </table>
 
-<p style="color:#666;font-size:13px;">Inclui transações Pay4All de todos os estados e cobranças pagas sem transação aprovada. Apenas pagamentos aprovados entram no valor recebido. Pagamentos manuais sem data aparecem como «Sem data».</p>
+<p style="color:#666;font-size:13px;">Este histórico cobre apenas cobranças do sistema de gestão. Os registos online desta tabela pertencem à integração antiga Pay4All do SG. As compras feitas na loja pelo GPO da EMIS ainda não aparecem por site, porque as encomendas da loja não guardam o site do hotspot. Apenas pagamentos aprovados ou cobranças marcadas como pagas entram no valor recebido.</p>
 
 <div style="overflow-x:auto;">
     <table class="site-payments-table" style="width:100%;border-collapse:collapse;background:#fff;">

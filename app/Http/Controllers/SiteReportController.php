@@ -91,7 +91,7 @@ class SiteReportController extends Controller
                 'sort_date' => $payment->processado_em ?? $payment->created_at,
                 'client' => $payment->cobranca?->cliente?->nome,
                 'charge_id' => $payment->cobranca_id,
-                'source' => 'Pay4All',
+                'source' => 'Pagamento online no SG',
                 'status' => match ($payment->status) {
                     'aprovado' => 'Aprovado',
                     'pendente' => 'Pendente',
@@ -105,7 +105,7 @@ class SiteReportController extends Controller
                 'reference' => $payment->merchant_transaction_id,
             ]);
 
-        // Cobranças pagas sem transação aprovada representam pagamentos registados fora do Pay4All.
+        // Cobranças pagas sem transação aprovada representam pagamentos registados fora da integração online do SG.
         $manualPayments = Cobranca::with('cliente:id,nome')
             ->whereHas('cliente', fn ($query) => $query->where('mikrotik_site_id', $site->id))
             ->where('status', 'pago')

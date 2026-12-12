@@ -28,6 +28,7 @@ class SitePaymentsExport extends DefaultValueBinder implements FromArray, WithTi
             ['Registos', $summary['records']],
             ['Pagamentos aprovados', $summary['approved']],
             ['Valor recebido (Kz)', $summary['received']],
+            ['Âmbito', 'Apenas cobranças do SG; pagamentos EMIS GPO da loja não estão associados a um site.'],
             [],
             ['Data', 'Cliente', 'Cobrança', 'Origem', 'Estado', 'Valor (Kz)', 'Referência'],
         ], $this->data['payments']->map(fn ($payment) => [
