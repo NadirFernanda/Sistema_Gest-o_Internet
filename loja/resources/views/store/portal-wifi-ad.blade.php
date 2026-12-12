@@ -246,34 +246,34 @@
     }
     .page--campaign {
       width: min(100%, 760px);
-      height: 100vh;
-      height: 100dvh;
-      min-height: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
       padding: 0;
       border-radius: 0;
-      background: #071a40;
+      background: #061c49;
       box-shadow: none;
     }
     .page--campaign .campaign {
       display: flex;
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
       flex-direction: column;
       gap: 0;
       padding: 0;
       border: 0;
       border-radius: 0;
-      background: #071a40;
+      background: #061c49;
       box-shadow: none;
     }
     .campaign__identity {
       display: flex;
-      min-height: 40px;
+      min-height: 46px;
       align-items: center;
       gap: 8px;
-      padding: 8px 15px;
-      color: #e9f0ff;
+      padding: 9px clamp(16px, 4vw, 32px);
+      color: #edf4ff;
+      background: #061836;
       font-size: .73rem;
       font-weight: 750;
       line-height: 1.3;
@@ -290,15 +290,15 @@
       display: flex;
       position: relative;
       width: 100%;
-      min-height: 0;
+      min-height: 210px;
       max-height: none;
-      flex: 1 1 auto;
+      flex: 1 1 40vh;
       align-items: center;
       justify-content: center;
       aspect-ratio: auto;
       border: 0;
       border-radius: 0;
-      background: radial-gradient(circle at 50% 42%, #244578, #071a40 74%);
+      background: radial-gradient(circle at 50% 42%, #315d91, #071a40 74%);
     }
     .page--campaign .campaign__media::before {
       position: absolute;
@@ -323,31 +323,80 @@
       height: 100%;
       object-fit: contain;
     }
+    .campaign__highlight {
+      position: absolute;
+      z-index: 2;
+      top: 16px;
+      left: clamp(16px, 4vw, 32px);
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(5,24,57,.78);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      font-size: .66rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .page--campaign .campaign__content {
+      display: block;
+      width: 100%;
+      padding: clamp(18px, 4vw, 30px) clamp(16px, 4vw, 32px) 12px;
+      color: #fff;
+      background: linear-gradient(155deg, #0b3980, #071f50 65%, #061936);
+    }
+    .page--campaign .campaign__label {
+      margin-bottom: 7px;
+      color: #ffd247;
+      font-size: .7rem;
+    }
+    .page--campaign .campaign__title {
+      color: #fff;
+      font-size: clamp(1.45rem, 4.4vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+    .page--campaign .campaign__description {
+      max-width: 55ch;
+      margin-top: 8px;
+      color: #dbe8ff;
+      font-size: clamp(.82rem, 2.4vw, .96rem);
+      line-height: 1.45;
+    }
     .page--campaign .campaign__actions {
       display: grid;
       width: 100%;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin: 0;
-      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
-      background: #fff;
+      padding: 12px clamp(16px, 4vw, 32px) calc(16px + env(safe-area-inset-bottom));
+      background: #061936;
     }
     .page--campaign .campaign__actions .button {
       width: 100%;
-      min-height: 50px;
+      min-height: 52px;
       padding: 8px 10px;
       font-size: clamp(.78rem, 3.5vw, .95rem);
       overflow-wrap: anywhere;
     }
     .page--campaign .button--secondary {
-      border: 1.5px solid #0755ba;
-      color: #0755ba;
-      background: #fff;
+      border: 1.5px solid rgba(255,255,255,.55);
+      color: #fff;
+      background: rgba(255,255,255,.08);
       box-shadow: none;
     }
-    .page--campaign .button--secondary:hover { background: #eff6ff; }
+    .page--campaign .button--secondary:hover { background: rgba(255,255,255,.2); }
     @media (min-width: 761px) {
       .page--campaign { box-shadow: 0 0 50px rgba(0, 0, 0, .32); }
+    }
+    @media (max-height: 650px) {
+      .campaign__identity { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+      .page--campaign .campaign__media { min-height: 160px; }
+      .page--campaign .campaign__content { padding-top: 14px; padding-bottom: 8px; }
+      .page--campaign .campaign__description { margin-top: 5px; }
+      .page--campaign .campaign__actions { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+      .page--campaign .campaign__actions .button { min-height: 43px; }
     }
     @media (max-width: 360px) {
       .page--campaign .campaign__actions { gap: 7px; padding-right: 9px; padding-left: 9px; }
@@ -367,6 +416,7 @@
         {{ $campaign->campaign_type === 'own' ? 'Publicidade · AngolaWiFi' : 'Publicidade · '.($campaign->advertiser_name ?: 'Anunciante') }}
       </div>
       <div class="campaign__media" style="--creative-url: url('{{ route('ads.sol-image', ['campaign' => $campaign->id, 'v' => substr(sha1($campaign->image_path), 0, 12)]) }}')">
+        <span class="campaign__highlight">Em destaque</span>
         <img
           src="{{ route('ads.sol-image', ['campaign' => $campaign->id, 'v' => substr(sha1($campaign->image_path), 0, 12)]) }}"
           alt="{{ $campaign->title }}"
@@ -375,9 +425,15 @@
           fetchpriority="high"
         >
       </div>
+      <div class="campaign__content">
+        <p class="campaign__label">{{ $campaign->campaign_type === 'own' ? 'Oferta AngolaWiFi' : 'Mensagem do anunciante' }}</p>
+        <h1 class="campaign__title">{{ $campaign->title }}</h1>
+        @if($campaign->description)<p class="campaign__description">{{ $campaign->description }}</p>@endif
+      </div>
       <div class="campaign__actions">
         <a class="button" href="{{ $clickUrl }}" target="_top">
           {{ $campaign->campaign_type === 'own' ? ($dailyPlan ? 'Comprar agora' : 'Ver planos') : ($campaign->button_text ?: 'Comprar agora') }}
+          <span class="button__arrow" aria-hidden="true">→</span>
         </a>
         <a class="button button--secondary" href="{{ $secondaryClickUrl }}" target="_top">
           {{ $campaign->campaign_type === 'own' ? 'Saiba mais' : ($campaign->secondary_button_text ?: 'Saiba mais') }}

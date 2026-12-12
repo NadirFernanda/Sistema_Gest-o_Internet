@@ -115,7 +115,8 @@ class SolAdCampaignIntegrationTest extends TestCase
         $response->assertSee('Publicidade · Anunciante de teste');
         $response->assertSee('Comprar prato');
         $response->assertSee('Ver menu');
-        $response->assertDontSee('Descrição da campanha');
+        $response->assertSee('Descrição da campanha');
+        $response->assertSee('Campanha SOL de teste');
 
         $document = new \DOMDocument;
         $previousErrorMode = libxml_use_internal_errors(true);

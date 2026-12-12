@@ -22,10 +22,12 @@ autorizada, a rota publicitária também falha fechada com esses cabeçalhos.
 
 ## Apresentação no telemóvel e botões
 
-A página publicitária mostra a imagem da campanha em toda a área disponível do
-telemóvel, sem cortar o conteúdo, e reserva uma faixa inferior para dois botões.
-Quando há uma campanha, não apresenta o cartão do plano diário nem a descrição
-da campanha. Sem campanha válida, apresenta o plano diário como alternativa.
+A página publicitária mostra a imagem da campanha na maior área disponível do
+telemóvel, sem cortar o conteúdo. Logo abaixo apresenta o título, a descrição
+(quando preenchida) e dois botões de acção em destaque. Em ecrãs baixos, a
+página pode rolar para manter a mensagem e os botões legíveis. Quando há uma
+campanha, não apresenta o cartão do plano diário. Sem campanha válida, apresenta
+o plano diário como alternativa.
 Usa estilos inline e recursos locais, sem formulários de pagamento ou iframe
 EMIS. No formulário de campanhas, seleccionar o placement «Portal WiFi / SOL»
 torna obrigatório definir um limite de frequência; campanhas inactivas,
