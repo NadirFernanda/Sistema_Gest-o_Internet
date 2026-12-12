@@ -39,7 +39,11 @@ class AdCampaign extends Model
                 }
 
                 $destination = $this->destination_url;
-                if (! $destination || rtrim($destination, '/') === rtrim(url('/'), '/')) {
+                $storeHome = rtrim(url('/'), '/');
+                $baseDestination = rtrim(explode('#', $destination ?: '', 2)[0], '/');
+                $isLearnMore = in_array(strtolower(trim($this->button_text ?: '')), ['saiba mais', 'saber mais'], true);
+                if (! $destination || $destination === $storeHome || $destination === $storeHome.'/'
+                    || ($isLearnMore && $baseDestination === $storeHome)) {
                     return route('ads.own-campaign', $this->id);
                 }
 

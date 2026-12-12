@@ -352,6 +352,22 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->get($secondaryUrl)->assertRedirect(url('/'));
     }
 
+    public function test_own_sol_learn_more_with_store_section_opens_campaign_details(): void
+    {
+        $campaign = $this->createCampaign([
+            'campaign_type' => 'own',
+            'title' => 'AngolaWiFi — Planos família',
+            'destination_url' => url('/').'#planos-familiares',
+            'button_text' => 'Saiba Mais',
+        ]);
+
+        $this->assertSame(route('ads.own-campaign', $campaign->id), $campaign->clickDestinationUrl());
+        $this->assertSame(url('/'), $campaign->clickDestinationUrl('secondary'));
+
+        $campaign->button_text = 'Ver planos familiares';
+        $this->assertSame(url('/').'#planos-familiares', $campaign->clickDestinationUrl());
+    }
+
     public function test_prune_command_removes_only_expired_sol_tracking_keys_from_database_cache(): void
     {
         config(['cache.stores.sol_ads.driver' => 'database']);
