@@ -30,6 +30,8 @@ class PublicWifiAdController extends Controller
             ->filter(function (AdCampaign $candidate): bool {
                 return Storage::disk('public')->exists($candidate->image_path)
                     && ($candidate->campaign_type !== 'own'
+                        || $candidate->clickDestinationUrl() !== route('ads.own-campaign', $candidate->id))
+                    && ($candidate->campaign_type !== 'own'
                         || ! $candidate->bonus_plan_slug
                         || ($candidate->bonusPlan?->active
                         && \App\Models\WifiCode::where('plan_id', $candidate->bonus_plan_slug)

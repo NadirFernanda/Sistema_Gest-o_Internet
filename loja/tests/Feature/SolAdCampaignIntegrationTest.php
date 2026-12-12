@@ -115,6 +115,40 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->assertSame('Quero ser revendedor', $campaign->secondary_button_text);
     }
 
+    public function test_admin_rejects_generic_or_duplicate_sol_actions(): void
+    {
+        config(['services.sg.admin_token' => 'test-admin-token']);
+        Storage::fake('public');
+        $campaignData = fn (array $changes) => array_merge([
+            'campaign_type' => 'own',
+            'title' => 'Campanha de teste',
+            'image' => UploadedFile::fake()->image('portal.jpg'),
+            'destination_url' => route('reseller.apply'),
+            'button_text' => 'Quero ser revendedor',
+            'placement' => AdCampaign::SOL_PORTAL_PLACEMENT,
+            'frequency_period' => 'day',
+            'frequency_limit' => 100,
+        ], $changes);
+
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), $campaignData(['destination_url' => url('/'), 'button_text' => 'Saiba Mais']))
+            ->assertSessionHasErrors(['destination_url']);
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), $campaignData(['destination_url' => url('/').'#planos-familiares', 'button_text' => 'Saiba Mais']))
+            ->assertSessionHasErrors(['destination_url']);
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), $campaignData(['secondary_destination_url' => route('reseller.apply'), 'secondary_button_text' => 'Outro botão']))
+            ->assertSessionHasErrors(['secondary_destination_url']);
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), $campaignData(['secondary_destination_url' => url('/').'#planos']))
+            ->assertSessionHasErrors(['secondary_button_text']);
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->post(route('admin.ads.store'), $campaignData(['secondary_button_text' => 'Ver planos']))
+            ->assertSessionHasErrors(['secondary_destination_url']);
+
+        $this->assertDatabaseCount('ad_campaigns', 0);
+    }
+
     public function test_active_sol_campaign_is_rendered_with_local_image_and_safe_links(): void
     {
         config(['services.sol.ads_frame_origins' => 'https://na.solnms.net']);
@@ -370,6 +404,24 @@ class SolAdCampaignIntegrationTest extends TestCase
 
         $campaign->button_text = 'Ver planos familiares';
         $this->assertSame(url('/').'#planos-familiares', $campaign->clickDestinationUrl());
+    }
+
+    public function test_own_sol_campaign_without_a_specific_destination_is_not_displayed(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('ads/sol.png', $this->samplePng());
+        $this->createPlan();
+        $this->createCampaign([
+            'campaign_type' => 'own',
+            'title' => 'Campanha sem destino útil',
+            'destination_url' => url('/'),
+            'button_text' => 'Saiba Mais',
+        ]);
+
+        $this->get(route('ads.portal-wifi'))
+            ->assertOk()
+            ->assertDontSee('Campanha sem destino útil')
+            ->assertSee('Plano Diário');
     }
 
     public function test_existing_own_sol_campaigns_receive_relevant_destinations(): void

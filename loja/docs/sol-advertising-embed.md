@@ -39,8 +39,12 @@ Nas campanhas próprias AngolaWiFi, o botão principal usa o texto e o link
 configurados. As campanhas antigas de revendedor, planos familiares e planos
 individuais são corrigidas na migração para abrir a página relevante, com um
 texto correspondente. O segundo botão é opcional tanto para campanhas próprias
-como para anunciantes. Ambos os botões navegam `_top`, fora do
+como para anunciantes. O painel recusa um botão principal genérico que abra a
+página inicial, «Saiba Mais» para uma secção da loja e um segundo botão sem
+texto, sem link ou com o mesmo destino. Ambos os botões navegam `_top`, fora do
 iframe do portal. O portal SOL confirmou que permite navegação de topo.
+Campanhas próprias antigas que ainda apontem para a página genérica de detalhes
+não são apresentadas até receberem um destino específico.
 
 ### Métricas do placement SOL
 

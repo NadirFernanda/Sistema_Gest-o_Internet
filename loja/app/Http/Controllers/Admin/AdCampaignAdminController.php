@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use RuntimeException;
 
@@ -205,6 +206,31 @@ class AdCampaignAdminController extends Controller
             $data['destination_url'] = $hasBonus && ! empty($data['purchase_plan_slugs'])
                 ? route('store.checkout', ['plan' => $data['purchase_plan_slugs'][0]])
                 : url('/');
+        }
+        if ($data['placement'] === AdCampaign::SOL_PORTAL_PLACEMENT) {
+            $primary = rtrim($data['destination_url'], '/');
+            $storeHome = rtrim(url('/'), '/');
+            $isLearnMore = in_array(strtolower(trim($data['button_text'])), ['saiba mais', 'saber mais'], true);
+            if ($data['campaign_type'] === 'own' && ($primary === $storeHome
+                || ($isLearnMore && rtrim(explode('#', $primary, 2)[0], '/') === $storeHome))) {
+                throw ValidationException::withMessages([
+                    'destination_url' => 'Escolha uma página específica para este botão. Para uma secção da loja, use um texto como «Ver planos familiares» em vez de «Saiba Mais».',
+                ]);
+            }
+
+            $secondaryUrl = $data['secondary_destination_url'] ?? null;
+            $secondaryText = $data['secondary_button_text'] ?? null;
+            if (filled($secondaryUrl) !== filled($secondaryText)) {
+                throw ValidationException::withMessages([
+                    filled($secondaryUrl) ? 'secondary_button_text' : 'secondary_destination_url'
+                        => 'Para mostrar o segundo botão, preencha o texto e o link.',
+                ]);
+            }
+            if (filled($secondaryUrl) && rtrim(explode('#', $secondaryUrl, 2)[0], '/') === rtrim(explode('#', $primary, 2)[0], '/')) {
+                throw ValidationException::withMessages([
+                    'secondary_destination_url' => 'O segundo botão tem de abrir uma página diferente do botão principal.',
+                ]);
+            }
         }
         if (! $hasBonus) {
             $data['bonus_plan_slug'] = null;
