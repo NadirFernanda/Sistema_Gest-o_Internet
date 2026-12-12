@@ -13,6 +13,8 @@
     @if($campaign->description)
         <p style="font-size:1.1rem;line-height:1.7">{{ $campaign->description }}</p>
     @endif
-    <a href="{{ url('/') }}" style="display:inline-block;margin-top:1.5rem;padding:.85rem 1.25rem;border-radius:8px;background:#f7b500;color:#1a202c;font-weight:700;text-decoration:none">Ver loja</a>
+    @if($campaign->secondary_destination_url)
+        <a href="{{ $campaign->secondary_destination_url }}" style="display:inline-block;margin-top:1.5rem;padding:.85rem 1.25rem;border-radius:8px;background:#f7b500;color:#1a202c;font-weight:700;text-decoration:none">{{ $campaign->secondary_button_text ?: 'Saber mais' }}</a>
+    @endif
 </main>
 @endsection

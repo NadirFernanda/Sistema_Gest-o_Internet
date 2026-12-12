@@ -99,6 +99,8 @@ class SolAdCampaignIntegrationTest extends TestCase
                 'image' => UploadedFile::fake()->image('portal.jpg'),
                 'destination_url' => url('/').'#planos-familiares',
                 'button_text' => 'Ver planos familiares',
+                'secondary_destination_url' => route('reseller.apply'),
+                'secondary_button_text' => 'Quero ser revendedor',
                 'placement' => AdCampaign::SOL_PORTAL_PLACEMENT,
                 'frequency_period' => 'day',
                 'frequency_limit' => 100,
@@ -109,6 +111,8 @@ class SolAdCampaignIntegrationTest extends TestCase
         $campaign = AdCampaign::sole();
         $this->assertSame('Ver planos familiares', $campaign->button_text);
         $this->assertSame(url('/').'#planos-familiares', $campaign->destination_url);
+        $this->assertSame(route('reseller.apply'), $campaign->secondary_destination_url);
+        $this->assertSame('Quero ser revendedor', $campaign->secondary_button_text);
     }
 
     public function test_active_sol_campaign_is_rendered_with_local_image_and_safe_links(): void
@@ -297,7 +301,7 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->assertSame(1, (int) $campaign->fresh()->clicks_count);
     }
 
-    public function test_own_sol_campaign_buttons_open_its_destination_and_store_home(): void
+    public function test_own_sol_campaign_without_second_destination_shows_only_relevant_button(): void
     {
         config(['cache.stores.sol_ads.driver' => 'array']);
         Cache::store('sol_ads')->flush();
@@ -314,7 +318,7 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->get(route('ads.portal-wifi'))
             ->assertOk()
             ->assertSee('Ver planos familiares')
-            ->assertSee('Ver loja')
+            ->assertDontSee('Ver loja')
             ->assertDontSee('Navegue <span class="plans-heading__duration">24 horas</span>', false);
         $this->get($this->signedUrl('ads.sol-click', $family, str_repeat('e', 64)))
             ->assertRedirect(url('/').'#planos-familiares');
@@ -344,7 +348,7 @@ class SolAdCampaignIntegrationTest extends TestCase
             ->assertOk()
             ->assertSee('Internet para todos')
             ->assertSee('Conheça a oferta AngolaWiFi.')
-            ->assertSee('Ver loja');
+            ->assertDontSee('Ver loja');
         $secondaryUrl = URL::temporarySignedRoute(
             'ads.sol-click', now()->addDays(30),
             ['campaign' => $campaign->id, 'nonce' => str_repeat('b', 64), 'action' => 'secondary'], false
@@ -366,6 +370,55 @@ class SolAdCampaignIntegrationTest extends TestCase
 
         $campaign->button_text = 'Ver planos familiares';
         $this->assertSame(url('/').'#planos-familiares', $campaign->clickDestinationUrl());
+    }
+
+    public function test_existing_own_sol_campaigns_receive_relevant_destinations(): void
+    {
+        $reseller = $this->createCampaign([
+            'campaign_type' => 'own', 'title' => 'AngolaWiFi — Torna-se revendedor',
+            'destination_url' => url('/'), 'button_text' => 'Saiba Mais',
+        ]);
+        $family = $this->createCampaign([
+            'campaign_type' => 'own', 'title' => 'AngolaWiFi — Planos família',
+            'destination_url' => url('/').'#planos-familiares', 'button_text' => 'Saiba Mais',
+        ]);
+        $internet = $this->createCampaign([
+            'campaign_type' => 'own', 'title' => 'AngolaWiFi — Internet para Todos',
+            'destination_url' => url('/'), 'button_text' => 'Saiba Mais',
+        ]);
+        $custom = $this->createCampaign([
+            'campaign_type' => 'own', 'title' => 'AngolaWiFi — Revendedor',
+            'destination_url' => 'https://example.com/parceiros', 'button_text' => 'Ver parceiros',
+        ]);
+
+        (require database_path('migrations/2026_12_13_000001_correct_sol_own_campaign_actions.php'))->up();
+
+        $this->assertSame(route('reseller.apply'), $reseller->fresh()->destination_url);
+        $this->assertSame('Quero ser revendedor', $reseller->fresh()->button_text);
+        $this->assertSame(url('/').'#planos-familiares', $family->fresh()->clickDestinationUrl());
+        $this->assertSame('Ver planos familiares', $family->fresh()->button_text);
+        $this->assertSame(url('/').'#planos', $internet->fresh()->clickDestinationUrl());
+        $this->assertSame('Ver planos', $internet->fresh()->button_text);
+        $this->assertSame('https://example.com/parceiros', $custom->fresh()->destination_url);
+    }
+
+    public function test_own_sol_campaign_can_configure_a_distinct_second_action(): void
+    {
+        $campaign = $this->createCampaign([
+            'campaign_type' => 'own',
+            'destination_url' => url('/').'#planos',
+            'button_text' => 'Ver planos',
+            'secondary_button_text' => 'Quero ser revendedor',
+            'secondary_destination_url' => route('reseller.apply'),
+        ]);
+        Storage::fake('public');
+        Storage::disk('public')->put('ads/sol.png', $this->samplePng());
+
+        $this->get(route('ads.portal-wifi'))
+            ->assertOk()
+            ->assertSee('Ver planos')
+            ->assertSee('Quero ser revendedor');
+        $this->assertSame(route('reseller.apply'), $campaign->clickDestinationUrl('secondary'));
     }
 
     public function test_prune_command_removes_only_expired_sol_tracking_keys_from_database_cache(): void

@@ -210,7 +210,7 @@ class AdCampaignAdminController extends Controller
             $data['bonus_plan_slug'] = null;
             $data['purchase_plan_slugs'] = [];
         }
-        if ($data['campaign_type'] !== 'sponsored' || $data['placement'] !== AdCampaign::SOL_PORTAL_PLACEMENT) {
+        if ($data['placement'] !== AdCampaign::SOL_PORTAL_PLACEMENT) {
             $data['secondary_button_text'] = null;
             $data['secondary_destination_url'] = null;
         }

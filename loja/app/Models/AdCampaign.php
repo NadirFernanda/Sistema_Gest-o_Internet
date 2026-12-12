@@ -35,7 +35,7 @@ class AdCampaign extends Model
         if ($this->placement === self::SOL_PORTAL_PLACEMENT) {
             if ($this->campaign_type === 'own') {
                 if ($action === 'secondary') {
-                    return url('/');
+                    return $this->secondary_destination_url ?: url('/');
                 }
 
                 $destination = $this->destination_url;

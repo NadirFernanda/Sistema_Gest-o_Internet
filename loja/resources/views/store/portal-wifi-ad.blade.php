@@ -473,9 +473,11 @@
           {{ $campaign->button_text ?: 'Ver oferta' }}
           <span class="button__arrow" aria-hidden="true">→</span>
         </a>
-        <a class="button button--secondary" href="{{ $secondaryClickUrl }}" target="_top">
-          {{ $campaign->campaign_type === 'own' ? 'Ver loja' : ($campaign->secondary_button_text ?: 'Saiba mais') }}
-        </a>
+        @if($campaign->secondary_destination_url && $campaign->clickDestinationUrl('secondary') !== $campaign->clickDestinationUrl())
+          <a class="button button--secondary" href="{{ $secondaryClickUrl }}" target="_top">
+            {{ $campaign->secondary_button_text ?: 'Saiba mais' }}
+          </a>
+        @endif
       </div>
     </article>
   @else
