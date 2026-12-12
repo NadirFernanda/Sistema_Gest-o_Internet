@@ -60,6 +60,7 @@ class SocioSiteIsolationTest extends TestCase
         $partner->sites()->attach($ownSite->id);
         $this->actingAs($partner);
 
+        $this->get('/dashboard')->assertRedirect('/sites/'.$ownSite->id.'/relatorio');
         $this->assertSame([$ownSite->id], MikroTikSite::pluck('id')->all());
         $this->assertSame([$ownClient->id], Cliente::pluck('id')->all());
         $this->assertSame([$ownPlan->id], Plano::pluck('id')->all());
@@ -254,7 +255,7 @@ class SocioSiteIsolationTest extends TestCase
         $manager->assignRole(Role::firstOrCreate(['name' => 'Gestor', 'guard_name' => 'web']));
         $this->actingAs($manager);
 
-        $this->get('/dashboard')->assertRedirect('/sites/'.$firstSite->id.'/relatorio');
+        $this->get('/dashboard')->assertOk()->assertSee('SGAW — Painel Principal');
         $this->getJson('/internal/clientes')->assertOk()
             ->assertSee('ClienteUm')->assertDontSee('ClienteDois');
         $this->get('/clientes/'.$secondClient->id)->assertNotFound();

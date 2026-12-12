@@ -46,6 +46,9 @@ class RestrictUserToSite
         if ($request->routeIs('password.change', 'password.update')) {
             return $next($request);
         }
+        if ($request->routeIs('dashboard') && ! $user->isSocio()) {
+            return $next($request);
+        }
         if ($user->hasRole('Administrador') && $request->routeIs('admin.clientes.sem-site', 'admin.clientes.atribuir-site')) {
             return $next($request);
         }
