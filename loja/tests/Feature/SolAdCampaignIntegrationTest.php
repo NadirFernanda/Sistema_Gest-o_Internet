@@ -325,6 +325,33 @@ class SolAdCampaignIntegrationTest extends TestCase
         $this->get($secondaryUrl)->assertRedirect(url('/'));
     }
 
+    public function test_own_sol_campaign_with_store_home_as_destination_opens_its_information_page(): void
+    {
+        config(['cache.stores.sol_ads.driver' => 'array']);
+        Cache::store('sol_ads')->flush();
+        $campaign = $this->createCampaign([
+            'campaign_type' => 'own',
+            'title' => 'Internet para todos',
+            'description' => 'Conheça a oferta AngolaWiFi.',
+            'destination_url' => url('/'),
+            'button_text' => 'Saiba mais',
+        ]);
+
+        $detailUrl = route('ads.own-campaign', $campaign->id);
+        $this->get($this->signedUrl('ads.sol-click', $campaign, str_repeat('a', 64)))
+            ->assertRedirect($detailUrl);
+        $this->get($detailUrl)
+            ->assertOk()
+            ->assertSee('Internet para todos')
+            ->assertSee('Conheça a oferta AngolaWiFi.')
+            ->assertSee('Ver loja');
+        $secondaryUrl = URL::temporarySignedRoute(
+            'ads.sol-click', now()->addDays(30),
+            ['campaign' => $campaign->id, 'nonce' => str_repeat('b', 64), 'action' => 'secondary'], false
+        );
+        $this->get($secondaryUrl)->assertRedirect(url('/'));
+    }
+
     public function test_prune_command_removes_only_expired_sol_tracking_keys_from_database_cache(): void
     {
         config(['cache.stores.sol_ads.driver' => 'database']);

@@ -12,6 +12,16 @@ class PublicWifiAdController extends Controller
 {
     private const SOL_TRACKING_URL_TTL_DAYS = 30;
 
+    public function showOwnCampaign(int $campaign): Response
+    {
+        $ad = AdCampaign::query()
+            ->where('campaign_type', 'own')
+            ->where('placement', AdCampaign::SOL_PORTAL_PLACEMENT)
+            ->findOrFail($campaign);
+
+        return response()->view('store.own-campaign', ['campaign' => $ad]);
+    }
+
     public function index(): Response
     {
         $campaigns = AdCampaign::available(AdCampaign::SOL_PORTAL_PLACEMENT)

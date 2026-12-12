@@ -38,7 +38,12 @@ class AdCampaign extends Model
                     return url('/');
                 }
 
-                return $this->destination_url ?: url('/');
+                $destination = $this->destination_url;
+                if (! $destination || rtrim($destination, '/') === rtrim(url('/'), '/')) {
+                    return route('ads.own-campaign', $this->id);
+                }
+
+                return $destination;
             }
 
             if ($action === 'secondary') {

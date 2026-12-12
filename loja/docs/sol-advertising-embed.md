@@ -35,7 +35,9 @@ agendadas fora do período, sem imagem disponível ou com bónus próprio sem
 stock elegível não são apresentadas.
 
 Nas campanhas próprias AngolaWiFi, o botão principal usa o texto e o link
-configurados na campanha; «Ver loja» abre a página inicial da loja. Para
+configurados na campanha; se o link principal apontar para a página inicial,
+«Saiba mais» abre uma página com os detalhes da campanha. «Ver loja» abre a
+página inicial da loja. Para
 divulgar planos familiares, escolha o atalho «Planos Familiares» no campo de
 destino. Nas campanhas de anunciantes, o administrador define o texto e o link
 do botão principal e pode definir o segundo botão; sem configuração do segundo

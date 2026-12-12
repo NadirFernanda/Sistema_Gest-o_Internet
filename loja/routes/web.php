@@ -95,6 +95,9 @@ Route::get('/publicidade/portal-wifi', [\App\Http\Controllers\PublicWifiAdContro
         \Illuminate\View\Middleware\ShareErrorsFromSession::class,
         \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
     ]);
+Route::get('/publicidade/campanha/{campaign}', [\App\Http\Controllers\PublicWifiAdController::class, 'showOwnCampaign'])
+    ->whereNumber('campaign')
+    ->name('ads.own-campaign');
 
 // Storefront routes
 Route::get('/plan/{id}', [\App\Http\Controllers\StorefrontController::class, 'show']);
