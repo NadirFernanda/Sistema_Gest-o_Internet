@@ -9,6 +9,7 @@ use App\Models\ResellerPurchase;
 use App\Models\VoucherPlan;
 use App\Models\WifiCode;
 use App\Services\AutovendaOrderService;
+use App\Services\GpoCallbackAccess;
 use App\Services\GpoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,7 @@ class GpoController extends Controller
     public function __construct(
         private GpoService $gpo,
         private AutovendaOrderService $orderService,
+        private GpoCallbackAccess $callbackAccess,
     ) {}
 
     /**
@@ -41,14 +43,6 @@ class GpoController extends Controller
     {
         if ($order->isPaid()) {
             return redirect()->away(URL::signedRoute('store.checkout.confirm', ['order' => $order->id]));
-        }
-
-        // Outside local/testing, callbacks require an IP allowlist.
-        // Do not start a charge when its callback cannot deliver a code.
-        if (! app()->environment('local', 'testing') && ! array_filter(array_map('trim', explode(',', (string) config('services.gpo.callback_ips', ''))))) {
-            Log::critical('GPO: pagamento indisponível — callback sem allowlist', ['order_id' => $order->id]);
-
-            return response()->view('store.payment-unavailable', ['order' => $order], 503);
         }
 
         $meta = $order->meta ?? [];
@@ -82,7 +76,7 @@ class GpoController extends Controller
 
         $iframeUrl = $canReuseToken ? $attempt['url'] : null;
         if (! $canReuseToken) {
-            $callbackUrl = route('webhooks.gpo');
+            $callbackUrl = $this->callbackAccess->url('webhooks.gpo', $reference);
 
             try {
                 $token = $this->gpo->createPurchaseTokenDetails(
@@ -162,7 +156,7 @@ class GpoController extends Controller
      */
     public function callback(Request $request)
     {
-        $this->verifyCallbackSource($request, 'GPO');
+        $signedReference = $this->callbackAccess->verify($request, 'GPO');
 
         $data = $request->all();
 
@@ -177,6 +171,7 @@ class GpoController extends Controller
         $parsed = $this->gpo->parseCallback($data);
 
         $merchantRef = $parsed['merchant_ref'];
+        $this->callbackAccess->verifyReference($signedReference, $merchantRef);
         if (! $merchantRef) {
             Log::warning('GPO: callback sem merchantReference', ['fields' => array_keys($data)]);
             return response()->json(['error' => 'missing_reference'], 400);
@@ -242,7 +237,7 @@ class GpoController extends Controller
      */
     public function resellerCallback(Request $request)
     {
-        $this->verifyCallbackSource($request, 'GPO Revendedor');
+        $signedReference = $this->callbackAccess->verify($request, 'GPO Revendedor');
 
         $data = $request->all();
 
@@ -257,6 +252,7 @@ class GpoController extends Controller
         $parsed = $this->gpo->parseCallback($data);
 
         $merchantRef = $parsed['merchant_ref'];
+        $this->callbackAccess->verifyReference($signedReference, $merchantRef);
         if (! $merchantRef) {
             Log::warning('GPO Revendedor: callback sem merchantReference', ['fields' => array_keys($data)]);
             return response()->json(['error' => 'missing_reference'], 400);
@@ -361,7 +357,7 @@ class GpoController extends Controller
      */
     public function maintenanceCallback(Request $request)
     {
-        $this->verifyCallbackSource($request, 'GPO Manutenção');
+        $signedReference = $this->callbackAccess->verify($request, 'GPO Manutenção');
 
         $data = $request->all();
 
@@ -376,6 +372,7 @@ class GpoController extends Controller
         $parsed = $this->gpo->parseCallback($data);
 
         $merchantRef = $parsed['merchant_ref'];
+        $this->callbackAccess->verifyReference($signedReference, $merchantRef);
         if (! $merchantRef) {
             return response()->json(['error' => 'missing_reference'], 400);
         }
@@ -459,30 +456,6 @@ class GpoController extends Controller
         return response()->json(['status' => 'processed']);
     }
 
-
-    /**
-     * Verifica a origem de callbacks GPO.
-     *
-     * IP allowlist. Fora de local/testing, configurar apenas os IPs confirmados com a EMIS.
-     *
-     * O manual EMIS disponível não documenta assinatura HMAC para este callback.
-     */
-    private function verifyCallbackSource(Request $request, string $context): void
-    {
-        $allowed = array_filter(array_map('trim', explode(',', config('services.gpo.callback_ips', ''))));
-
-        if (empty($allowed)) {
-            Log::critical("{$context}: callback GPO sem allowlist de IP configurada", ['ip' => $request->ip()]);
-            if (! app()->environment('local', 'testing')) {
-                abort(503, 'Callback GPO temporariamente indisponível.');
-            }
-        }
-
-        if (! empty($allowed) && ! in_array($request->ip(), $allowed, true)) {
-            Log::warning("{$context}: callback rejeitado — IP não autorizado", ['ip' => $request->ip()]);
-            abort(403);
-        }
-    }
 
     /**
      * Endpoint JSON para polling do estado da ordem (usado pelo JavaScript da view).

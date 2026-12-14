@@ -94,13 +94,14 @@ entrega da autovenda bloqueia a encomenda durante a transacção, evitando que
 callbacks simultâneos emitam dois vouchers.
 
 O manual consultado não especifica assinatura criptográfica do callback nem
-uma allowlist pública de IPs EMIS. A aplicação exige `GPO_CALLBACK_IPS` em
-produção; sem allowlist, os callbacks são rejeitados com 503 e registados como
-erro crítico. Antes do deploy, pedir à EMIS os IPs oficiais de origem e
-configurá-los no ambiente, confirmando também a configuração de proxies
-confiáveis para que o IP observado pelo Laravel não seja controlável pelo
-cliente. Não preencher a variável com IPs presumidos. A integração actual não
-faz uma consulta REST autenticada à EMIS para validar cada callback; para esse
+uma allowlist pública de IPs EMIS. A loja envia à EMIS um URL de callback com
+assinatura Laravel associada à referência da transacção. O callback só é aceite
+quando essa assinatura é válida e a referência do corpo coincide. `GPO_CALLBACK_IPS`
+é opcional e permite receber callbacks antigos, criados antes desta alteração,
+sem assinatura. Se usada, confirmar os IPs oficiais com a EMIS e configurar
+proxies confiáveis para que o IP observado pelo Laravel não seja controlável
+pelo cliente. Não preencher a variável com IPs presumidos. A integração actual
+não faz consulta REST autenticada à EMIS para validar cada callback; para esse
 nível adicional de confirmação, são necessários os dados oficiais do terminal
 e credenciais/API concedidas pela EMIS.
 
@@ -134,10 +135,10 @@ Solicitar formalmente:
 8. Procedimento conjunto de homologação e contacto de suporte para Android/iOS.
 
 Uma allowlist IP é uma defesa de rede e não uma assinatura criptográfica nem
-prova isolada de autenticidade. Não configurar IPs presumidos. A ausência de
-`GPO_CALLBACK_IPS` bloqueia os endpoints GPO em produção com 503; não afecta
-outros métodos de pagamento. A mesma configuração aplica-se aos callbacks GPO
-de planos individuais, familiares, revendedores e manutenção.
+prova isolada de autenticidade. Não configurar IPs presumidos. Sem
+`GPO_CALLBACK_IPS`, callbacks antigos sem assinatura são recusados em produção;
+novas cobranças usam URLs assinadas. A mesma configuração aplica-se aos callbacks
+GPO de planos individuais, familiares, revendedores e manutenção.
 
 ### Roteiro executável por dispositivo
 
@@ -274,14 +275,15 @@ esse caso.
 
 ### Segurança do callback durante homologação
 
-Os callbacks GPO actuais não validam assinatura criptográfica EMIS. Em produção,
-a ausência de `GPO_CALLBACK_IPS` falha com 503; uma allowlist limita origens,
-mas não autentica criptograficamente o conteúdo. Em ambientes não-prod, a
-implementação pode permitir callback sem allowlist, logo **não activar callbacks
-financeiros de homologação nesse estado**. Antes de qualquer transacção, obter
-da EMIS o esquema de assinatura/verificação ou a consulta autenticada de
-transacção e validar a implementação; além disso, configurar somente IPs de
-homologação oficialmente fornecidos e confirmar o IP observado após proxies.
+Os callbacks GPO actuais não validam assinatura criptográfica EMIS. Novas
+cobranças usam um URL assinado e vinculado à referência; callbacks antigos sem
+assinatura dependem de `GPO_CALLBACK_IPS` e falham com 503 quando a lista está
+vazia em produção. Em ambientes não-prod, a implementação pode permitir
+callback sem allowlist, logo **não activar callbacks financeiros de homologação
+nesse estado**. Antes de qualquer transacção, obter da EMIS o esquema de
+assinatura/verificação ou a consulta autenticada de transacção e validar a
+implementação; além disso, configurar somente IPs de homologação oficialmente
+fornecidos e confirmar o IP observado após proxies.
 Se a EMIS não oferecer autenticação criptográfica, exigir o procedimento
 alternativo escrito e validação server-to-server da transacção antes de aceitar
 pagamento ou emitir voucher. Até essa validação, limitar a sessão a ensaios de

@@ -159,7 +159,7 @@ class FamilyPlanPaymentController extends Controller
             $familyRequest->update(['gpo_reference' => $reference]);
         }
 
-        $callbackUrl = route('webhooks.gpo.family');
+        $callbackUrl = app(\App\Services\GpoCallbackAccess::class)->url('webhooks.gpo.family', $reference);
 
         try {
             $iframeUrl = $gpo->createPurchaseToken((float) $familyRequest->plan_preco, $reference, $callbackUrl);
@@ -235,18 +235,8 @@ class FamilyPlanPaymentController extends Controller
      */
     public function gpoCallback(Request $request)
     {
-        // A allowlist de origem é obrigatória em produção.
-        $allowedIps = array_filter(array_map('trim', explode(',', config('services.gpo.callback_ips', ''))));
-        if (empty($allowedIps)) {
-            Log::critical('GPO Família: callback sem allowlist de IP configurada', ['ip' => $request->ip()]);
-            if (! app()->environment('local', 'testing')) {
-                abort(503, 'Callback GPO temporariamente indisponível.');
-            }
-        }
-        if (! empty($allowedIps) && ! in_array($request->ip(), $allowedIps, true)) {
-            Log::warning('GPO Família: callback rejeitado — IP não autorizado', ['ip' => $request->ip()]);
-            abort(403);
-        }
+        $callbackAccess = app(\App\Services\GpoCallbackAccess::class);
+        $signedReference = $callbackAccess->verify($request, 'GPO Família');
 
         $data = $request->all();
 
@@ -262,6 +252,7 @@ class FamilyPlanPaymentController extends Controller
         $parsed     = $gpoService->parseCallback($data);
 
         $gpoRef = $parsed['merchant_ref'];
+        $callbackAccess->verifyReference($signedReference, $gpoRef);
         if (! $gpoRef) {
             return response()->json(['error' => 'missing_reference'], 400);
         }

@@ -67,8 +67,7 @@ return [
         'frame_token_url' => env('GPO_FRAME_TOKEN_URL', 'https://pagamentonline.emis.co.ao/online-payment-gateway/webframe/v1/frameToken'),
         'webframe_url'    => env('GPO_WEBFRAME_URL', 'https://pagamentonline.emis.co.ao/online-payment-gateway/webframe'),
         // IPs autorizados para callbacks server-to-server do EMIS GPO (separados por vírgula).
-        // Obrigatório fora de local/testing: callbacks não autenticados são rejeitados.
-        // Confirmar os IPs reais com o suporte EMIS antes de activar.
+        // Opcional para callbacks antigos sem URL assinada. Confirmar os IPs com a EMIS.
         // Exemplo: GPO_CALLBACK_IPS=197.218.10.1,197.218.10.2
         'callback_ips'    => env('GPO_CALLBACK_IPS', ''),
     ],

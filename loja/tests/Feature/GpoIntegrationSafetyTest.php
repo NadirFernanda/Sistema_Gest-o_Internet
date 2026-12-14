@@ -46,7 +46,7 @@ class GpoIntegrationSafetyTest extends TestCase
         $this->postJson(route('webhooks.gpo'), [])->assertServiceUnavailable();
     }
 
-    public function test_staging_gpo_callback_fails_closed_without_confirmed_ip_allowlist(): void
+    public function test_staging_unsigned_gpo_callback_fails_closed_without_confirmed_ip_allowlist(): void
     {
         $this->app->detectEnvironment(static fn () => 'staging');
         config(['services.gpo.callback_ips' => '']);
@@ -54,26 +54,75 @@ class GpoIntegrationSafetyTest extends TestCase
         $this->postJson(route('webhooks.gpo'), [])->assertServiceUnavailable();
         $this->postJson(route('webhooks.gpo.family'), [])->assertServiceUnavailable();
 
-        Http::fake();
-        $order = $this->pendingOrder('AWSTAGING01');
-        $this->get(route('gpo.show', $order))->assertServiceUnavailable();
-        Http::assertNothingSent();
     }
 
-    public function test_production_does_not_start_payment_when_callbacks_cannot_be_accepted(): void
+    public function test_production_starts_payment_with_a_signed_callback_without_an_ip_allowlist(): void
+    {
+        $this->app->detectEnvironment(static fn () => 'production');
+        config([
+            'services.gpo.callback_ips' => '',
+            'services.gpo.frame_token' => 'merchant-frame-token',
+            'services.gpo.frame_token_url' => 'https://emis.example/frameToken',
+            'services.gpo.webframe_url' => 'https://emis.example/webframe',
+        ]);
+        Http::fake(['https://emis.example/frameToken' => Http::response([
+            'id' => 'purchase-token',
+            'timeToLive' => 300000,
+        ])]);
+
+        $order = $this->pendingOrder('AW310TEST');
+        WifiCode::create(['code' => 'WIFI-TEST-001', 'plan_id' => 'daily', 'status' => WifiCode::STATUS_AVAILABLE]);
+
+        $this->get(route('gpo.show', $order))->assertOk()->assertSee('purchase-token');
+        $request = Http::recorded()->first()[0];
+        $callbackUrl = $request['callbackUrl'];
+        $reference = $order->fresh()->payment_reference;
+        $this->assertStringContainsString('signature=', $callbackUrl);
+        $this->assertStringContainsString('gpo_ref='.$reference, $callbackUrl);
+
+        $callback = [
+            'merchantReferenceNumber' => $reference,
+            'status' => 'ACCEPTED',
+            'transactionType' => 'PAYMENT',
+            'amount' => '350.00',
+            'currency' => 'AOA',
+        ];
+        $this->postJson($callbackUrl, $callback)->assertOk();
+        $this->assertSame(AutovendaOrder::STATUS_PAID, $order->fresh()->status);
+        $this->assertSame('WIFI-TEST-001', $order->fresh()->wifi_code);
+    }
+
+    public function test_signed_callback_rejects_a_different_reference_and_a_tampered_signature(): void
     {
         $this->app->detectEnvironment(static fn () => 'production');
         config(['services.gpo.callback_ips' => '']);
-        Http::fake();
+        $first = $this->pendingOrder('AWFIRST01');
+        $second = $this->pendingOrder('AWSECOND01');
+        $callbackUrl = app(\App\Services\GpoCallbackAccess::class)->url('webhooks.gpo', $first->payment_reference);
+        $callback = [
+            'merchantReferenceNumber' => $second->payment_reference,
+            'status' => 'ACCEPTED',
+            'transactionType' => 'PAYMENT',
+            'amount' => '350.00',
+            'currency' => 'AOA',
+        ];
 
-        $order = $this->pendingOrder('AW310TEST');
+        $this->postJson($callbackUrl, $callback)->assertForbidden();
+        $this->postJson($callbackUrl.'x', $callback)->assertForbidden();
+        $this->assertSame(AutovendaOrder::STATUS_AWAITING_PAYMENT, $second->fresh()->status);
+    }
 
-        $this->get(route('gpo.show', $order))
-            ->assertServiceUnavailable()
-            ->assertSee('não volte a pagar')
-            ->assertSee('AW310TEST');
-        Http::assertNothingSent();
-        $this->assertSame(AutovendaOrder::STATUS_AWAITING_PAYMENT, $order->fresh()->status);
+    public function test_every_gpo_callback_requires_its_signed_reference_without_an_ip_allowlist(): void
+    {
+        $this->app->detectEnvironment(static fn () => 'production');
+        config(['services.gpo.callback_ips' => '']);
+        $access = app(\App\Services\GpoCallbackAccess::class);
+
+        foreach (['webhooks.gpo', 'webhooks.gpo.reseller', 'webhooks.gpo.maintenance', 'webhooks.gpo.family'] as $routeName) {
+            $url = $access->url($routeName, 'AWTEST01');
+            $this->postJson($url, ['merchantReferenceNumber' => 'AWOTHER01'])->assertForbidden();
+            $this->postJson($url.'x', ['merchantReferenceNumber' => 'AWTEST01'])->assertForbidden();
+        }
     }
 
     public function test_accepted_payment_delivers_one_voucher_and_status_returns_it_to_the_checkout_session(): void

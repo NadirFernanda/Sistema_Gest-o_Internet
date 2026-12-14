@@ -670,7 +670,7 @@ class ResellerPanelController extends Controller
             'payment_reference' => $reference,
         ]);
 
-        $callbackUrl = route('webhooks.gpo.reseller');
+        $callbackUrl = app(\App\Services\GpoCallbackAccess::class)->url('webhooks.gpo.reseller', $reference);
 
         try {
             $iframeUrl = $gpo->createPurchaseToken($total, $reference, $callbackUrl);
@@ -847,7 +847,7 @@ class ResellerPanelController extends Controller
 
         $request->session()->put('maintenance_gpo_ref', $reference);
 
-        $callbackUrl = route('webhooks.gpo.maintenance');
+        $callbackUrl = app(\App\Services\GpoCallbackAccess::class)->url('webhooks.gpo.maintenance', $reference);
 
         try {
             $iframeUrl = $gpo->createPurchaseToken($amount, $reference, $callbackUrl);
