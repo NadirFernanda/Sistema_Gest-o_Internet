@@ -50,6 +50,7 @@ Uma campanha nova começa desactivada. Enquanto estiver desactivada, fora das da
 O limite é individual por campanha e controla o máximo de impressões contabilizadas, não garante atingir essa quantidade. O dia e o mês seguem o calendário e o fuso horário da aplicação; a semana começa à segunda-feira. A contagem de impressões mantém a regra de não voltar a contar a mesma campanha na mesma sessão durante 30 minutos. A lista de campanhas mostra as impressões totais e o progresso do período actual (por exemplo, `35 / 100 por dia`).
 
 O botão de imagem usa as opções **Escolher ficheiro** e **Nenhum ficheiro seleccionado** em português. Ao seleccionar uma imagem, o nome do ficheiro aparece junto ao botão.
+O formulário mostra também uma pré-visualização da imagem seleccionada antes de guardar. Ao editar uma campanha, mostra a imagem actualmente guardada mesmo que a campanha esteja inactiva. Clique na imagem para a abrir em tamanho completo.
 
 ## 4. Criar uma oferta com voucher WiFi gratuito
 

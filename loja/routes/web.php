@@ -262,6 +262,7 @@ Route::prefix('admin')->middleware('sg-admin')->group(function () {
     Route::get('/anuncios/criar', [\App\Http\Controllers\Admin\AdCampaignAdminController::class, 'create'])->name('admin.ads.create');
     Route::post('/anuncios', [\App\Http\Controllers\Admin\AdCampaignAdminController::class, 'store'])->name('admin.ads.store');
     Route::get('/anuncios/{campaign}/editar', [\App\Http\Controllers\Admin\AdCampaignAdminController::class, 'edit'])->whereNumber('campaign')->name('admin.ads.edit');
+    Route::get('/anuncios/{campaign}/imagem', [\App\Http\Controllers\Admin\AdCampaignAdminController::class, 'image'])->whereNumber('campaign')->name('admin.ads.image');
     Route::put('/anuncios/{campaign}', [\App\Http\Controllers\Admin\AdCampaignAdminController::class, 'update'])->whereNumber('campaign')->name('admin.ads.update');
     Route::delete('/anuncios/{campaign}', [\App\Http\Controllers\Admin\AdCampaignAdminController::class, 'destroy'])->whereNumber('campaign')->name('admin.ads.destroy');
     Route::get('/recargas', [AutovendaOrderAdminController::class, 'index'])->name('admin.autovenda.index');

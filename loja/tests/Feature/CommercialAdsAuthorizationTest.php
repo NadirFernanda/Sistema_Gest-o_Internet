@@ -52,6 +52,31 @@ class CommercialAdsAuthorizationTest extends TestCase
         $this->assertDatabaseMissing('ad_campaigns', ['id' => $campaign->id]);
     }
 
+    public function test_admin_form_previews_the_current_image_even_when_campaign_is_inactive(): void
+    {
+        config(['services.sg.admin_token' => 'test-sg-admin-secret']);
+        $campaign = $this->existingCampaign('own', 'Campanha em preparação', 'ads/preview.png');
+        $campaign->update(['active' => false]);
+
+        $previewUrl = route('admin.ads.image', $campaign->id);
+        $this->get($previewUrl)->assertRedirect(route('admin.login'));
+        $this->get(route('ads.sol-image', $campaign->id))->assertNotFound();
+
+        $this->withSession(['sg_admin_authenticated' => true])
+            ->get(route('admin.ads.edit', $campaign->id))
+            ->assertOk()
+            ->assertSee('id="image_preview"', false)
+            ->assertSee('src="'.$previewUrl.'"', false)
+            ->assertSee('Nova imagem (ainda não guardada)', false);
+        $this->get($previewUrl)
+            ->assertOk()
+            ->assertHeader('content-type', 'image/png')
+            ->assertHeader('cache-control', 'no-store, private');
+
+        Storage::disk('public')->delete($campaign->image_path);
+        $this->get($previewUrl)->assertNotFound();
+    }
+
     public function test_sg_admin_cannot_manage_or_serve_sponsored_campaigns_by_default(): void
     {
         config([
@@ -67,6 +92,7 @@ class CommercialAdsAuthorizationTest extends TestCase
             ->assertDontSee('Campanha reservada')
             ->assertDontSee('Autorização comercial separada');
         $this->get(route('admin.ads.edit', $sponsored->id))->assertNotFound();
+        $this->get(route('admin.ads.image', $sponsored->id))->assertNotFound();
         $this->put(route('admin.ads.update', $sponsored->id), $this->campaignData('own', false))->assertNotFound();
         $this->delete(route('admin.ads.destroy', $sponsored->id))->assertNotFound();
         $this->post(route('admin.ads.store'), $this->campaignData('sponsored'))->assertForbidden();

@@ -6,6 +6,7 @@
 <style>
 .ads-admin{background:#f4f6f9;min-height:60vh;padding:2rem 0 4rem;color:#1a202c;font-family:Inter,system-ui,sans-serif}.ads-wrap{max-width:760px;margin:auto;padding:0 1.25rem}.ads-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}.ads-head h1{margin:0;font-size:1.4rem}.ads-sub{margin:.25rem 0 0;color:#64748b;font-size:.85rem}.ads-card{padding:1.25rem;background:white;border:1px solid #dde2ea;border-radius:10px}.ads-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.ads-field{min-width:0}.ads-full{grid-column:1/-1}.ads-label{display:block;margin-bottom:.3rem;font-size:.8rem;font-weight:700}.ads-control{width:100%;box-sizing:border-box;padding:.58rem .7rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;font:inherit;font-size:.86rem}.ads-control:focus{outline:2px solid rgba(247,181,0,.3);border-color:#f7b500}.ads-control option:checked{background:#f7b500;color:#1a202c}.ads-check{display:flex;align-items:center;gap:.55rem;font-size:.86rem;font-weight:700}.ads-error{color:#b91c1c;font-size:.78rem;margin:.2rem 0 0}.ads-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid #eef1f5}.ads-btn{display:inline-block;border:0;border-radius:7px;padding:.55rem .9rem;background:#f7b500;color:#1a202c;text-decoration:none;font-weight:700;font-size:.84rem;cursor:pointer}.ads-muted{background:#e2e8f0}.ads-help{grid-column:1/-1;margin:0;padding:.75rem;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;color:#78350f;font-size:.82rem;line-height:1.5}.ads-plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem}.ads-plan-option{display:flex;align-items:center;gap:.5rem;padding:.55rem;border:1px solid #e2e8f0;border-radius:7px;font-size:.84rem}.ads-plan-list input{accent-color:#f7b500}@media(max-width:600px){.ads-grid{grid-template-columns:1fr}.ads-full,.ads-help{grid-column:auto}}
 .ads-file-picker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}.ads-file-native{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.ads-file-native:focus-visible+.ads-file-button{outline:2px solid #f7b500;outline-offset:2px}.ads-file-button{display:inline-block;padding:.55rem .85rem;border-radius:7px;background:#f7b500;color:#1a202c;font-size:.84rem;font-weight:700;cursor:pointer}.ads-file-name{color:#64748b;font-size:.82rem}.ads-field[hidden]{display:none}
+.ads-image-preview{margin:.8rem 0 0;padding:.75rem;border:1px solid #dde2ea;border-radius:8px;background:#f8fafc}.ads-image-preview[hidden],.ads-image-preview img[hidden],.ads-image-preview p[hidden]{display:none}.ads-image-preview figcaption{margin-bottom:.5rem;font-size:.8rem;font-weight:700}.ads-image-preview a{display:inline-block;max-width:100%}.ads-image-preview img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;object-fit:contain}.ads-image-preview p{margin:.5rem 0 0;color:#b91c1c;font-size:.8rem}
 .ads-select-wrap{position:relative}.ads-select-trigger{display:none;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}.ads-select-wrap.is-enhanced .ads-native-select{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.ads-select-wrap.is-enhanced .ads-select-trigger{display:flex}.ads-select-trigger:after{content:"";width:.5rem;height:.5rem;margin-left:.75rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}.ads-select-trigger:disabled{cursor:not-allowed;opacity:.6}.ads-select-menu{position:absolute;top:calc(100% + .25rem);right:0;left:0;z-index:20;max-height:220px;overflow:auto;padding:.25rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;box-shadow:0 8px 20px rgba(15,23,42,.14)}.ads-select-option{padding:.55rem .7rem;border-radius:5px;cursor:pointer}.ads-select-option:hover,.ads-select-option[aria-selected=true],.ads-select-option:focus{outline:0;background:#f7b500;color:#1a202c}.ads-select-trigger:focus-visible{outline:2px solid #f7b500;outline-offset:1px}.ads-select-trigger[aria-invalid=true]{border-color:#b91c1c}
 </style>
 <div class="ads-admin"><div class="ads-wrap">
@@ -44,7 +45,22 @@
         </select>
         <p class="ads-help" style="margin-top:.5rem">Ao confirmar o pagamento de um plano elegível, o cliente recebe também um segundo código WiFi do plano de bónus. É necessário ter códigos desse plano em stock.</p>
       </div>
-      <div class="ads-field ads-full"><span class="ads-label">Imagem {{ $campaign->exists ? '(opcional para manter a actual)' : '*' }}</span><div class="ads-file-picker"><input class="ads-file-native" id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="image_file_name image_help"><label class="ads-file-button" for="image">Escolher ficheiro</label><span class="ads-file-name" id="image_file_name" aria-live="polite">{{ $campaign->exists ? 'Imagem actual: ' . basename($campaign->image_path) : 'Nenhum ficheiro seleccionado' }}</span></div><small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB. No Portal WiFi, imagens quadradas ou horizontais ficam mais compactas no telemóvel; imagens verticais aparecem completas e podem exigir rolagem.</small></div>
+      <div class="ads-field ads-full">
+        <span class="ads-label">Imagem {{ $campaign->exists ? '(opcional para manter a actual)' : '*' }}</span>
+        <div class="ads-file-picker">
+          <input class="ads-file-native" id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="image_file_name image_help">
+          <label class="ads-file-button" for="image">Escolher ficheiro</label>
+          <span class="ads-file-name" id="image_file_name" aria-live="polite">{{ $campaign->exists ? 'Imagem actual: ' . basename($campaign->image_path) : 'Nenhum ficheiro seleccionado' }}</span>
+        </div>
+        <small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB. No Portal WiFi, imagens quadradas ou horizontais ficam mais compactas no telemóvel; imagens verticais aparecem completas e podem exigir rolagem.</small>
+        <figure class="ads-image-preview" id="image_preview_box" @if(! $campaign->exists) hidden @endif>
+          <figcaption id="image_preview_label">Imagem actual</figcaption>
+          <a id="image_preview_link" @if($campaign->exists) href="{{ route('admin.ads.image', $campaign->id) }}" @endif target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho completo">
+            <img id="image_preview" @if($campaign->exists) src="{{ route('admin.ads.image', $campaign->id) }}" @endif alt="Pré-visualização da imagem da campanha" @if(! $campaign->exists) hidden @endif>
+          </a>
+          <p id="image_preview_error" role="status" hidden>Não foi possível mostrar esta imagem. Verifique o ficheiro no servidor.</p>
+        </figure>
+      </div>
       <div class="ads-field ads-full" id="destination_field"><label class="ads-label" for="destination_url">Link do botão principal <span id="destination_required" hidden>*</span></label><input class="ads-control" id="destination_url" name="destination_url" type="url" maxlength="2048" value="{{ old('destination_url', $campaign->destination_url) }}"><small class="ads-sub" id="destination_help">Indique a página relacionada com esta campanha.</small><div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem"><button class="ads-btn ads-muted" type="button" data-destination-url="{{ url('/').'#planos-familiares' }}">Planos Familiares</button><button class="ads-btn ads-muted" type="button" data-destination-url="{{ route('reseller.apply') }}">Agente Revendedor</button></div></div>
       <div class="ads-field"><label class="ads-label" for="button_text">Texto do botão principal *</label><input class="ads-control" id="button_text" name="button_text" maxlength="40" required value="{{ old('button_text', $campaign->button_text ?: 'Comprar agora') }}"></div>
       <p class="ads-help ads-full" id="sol_own_actions_help" hidden>No Portal WiFi, escolha um botão principal que corresponda ao destino: por exemplo, «Quero ser revendedor» para a candidatura ou «Ver planos familiares» para essa secção. Só aparece um segundo botão se configurar abaixo outro link.</p>
@@ -92,6 +108,13 @@
     var imageInput = document.getElementById('image');
     var imageName = document.getElementById('image_file_name');
     var imageExistingName = @json($campaign->exists ? basename($campaign->image_path) : null);
+    var imageExistingUrl = @json($campaign->exists ? route('admin.ads.image', $campaign->id) : null);
+    var imagePreviewBox = document.getElementById('image_preview_box');
+    var imagePreviewLabel = document.getElementById('image_preview_label');
+    var imagePreviewLink = document.getElementById('image_preview_link');
+    var imagePreview = document.getElementById('image_preview');
+    var imagePreviewError = document.getElementById('image_preview_error');
+    var imagePreviewUrl = null;
     var customSelects = [];
     document.querySelectorAll('.ads-admin select.ads-control').forEach(function (select) {
       var wrapper = document.createElement('div');
@@ -296,10 +319,38 @@
     type.addEventListener('change', updateTypeFields);
     placement.addEventListener('change', updateTypeFields);
     hasBonus.addEventListener('change', updateTypeFields);
+    function setImagePreview(src, label) {
+      imagePreviewBox.hidden = !src;
+      imagePreviewLabel.textContent = label;
+      imagePreviewError.hidden = true;
+      imagePreview.hidden = !src;
+      if (src) {
+        imagePreview.src = src;
+        imagePreviewLink.href = src;
+      } else {
+        imagePreview.removeAttribute('src');
+        imagePreviewLink.removeAttribute('href');
+      }
+    }
+    imagePreview.addEventListener('load', function () {
+      imagePreviewError.hidden = true;
+      imagePreview.hidden = false;
+    });
+    imagePreview.addEventListener('error', function () {
+      imagePreview.hidden = true;
+      imagePreviewError.hidden = false;
+    });
     imageInput.addEventListener('change', function () {
-      imageName.textContent = imageInput.files.length
-        ? imageInput.files[0].name
+      var file = imageInput.files[0];
+      imageName.textContent = file
+        ? file.name
         : (imageExistingName ? 'Imagem actual: ' + imageExistingName : 'Nenhum ficheiro seleccionado');
+      if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
+      imagePreviewUrl = file ? URL.createObjectURL(file) : null;
+      setImagePreview(imagePreviewUrl || imageExistingUrl, file ? 'Nova imagem (ainda não guardada)' : 'Imagem actual');
+    });
+    window.addEventListener('pagehide', function () {
+      if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
     });
     updateTypeFields();
   })();

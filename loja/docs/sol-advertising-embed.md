@@ -115,7 +115,7 @@ JavaScript só carrega a impressão quando o anúncio fica visível; clique e
 redireccionamento só ocorrem após interacção. Não há pedidos a domínios
 externos para renderizar a campanha. O portal/captive gateway SOL tem de
 permitir DNS e HTTPS para esse hostname antes da autenticação e não pode
-bloquear os caminhos `/publicidade/portal-wifi`, `/ads/{id}/image`,
+bloquear os caminhos `/publicidade/portal-wifi`, `/ads/sol/{id}/image`,
 `/js/sol-ads.js`, `/ads/sol/{id}/impression/{nonce}` e
 `/ads/sol/{id}/click/{nonce}`. Se a loja redireccionar para outro hostname
 (por exemplo `www`), esse hostname e o redirect também precisam de ser

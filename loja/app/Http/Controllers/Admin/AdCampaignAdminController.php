@@ -14,6 +14,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use RuntimeException;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class AdCampaignAdminController extends Controller
 {
@@ -70,6 +71,18 @@ class AdCampaignAdminController extends Controller
             'campaignTypes' => $this->allowedTypes(),
             'commercialAuthorized' => CommercialAdsAccess::authorized(request()),
         ]);
+    }
+
+    public function image(int $campaign): BinaryFileResponse
+    {
+        $ad = $this->findManageable($campaign);
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($ad->image_path), 404);
+
+        return new BinaryFileResponse($disk->path($ad->image_path), 200, [
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ], false);
     }
 
     public function update(Request $request, int $campaign): RedirectResponse
