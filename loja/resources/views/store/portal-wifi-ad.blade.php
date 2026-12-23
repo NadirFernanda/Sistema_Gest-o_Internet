@@ -290,6 +290,7 @@
       display: flex;
       position: relative;
       width: 100%;
+      min-width: 0;
       min-height: 210px;
       max-height: none;
       flex: 1 1 40vh;
@@ -320,7 +321,9 @@
       position: relative;
       z-index: 1;
       width: 100%;
+      max-width: 100%;
       height: 100%;
+      max-height: 100%;
       object-fit: contain;
     }
     .campaign__highlight {
@@ -420,19 +423,19 @@
       }
       .page--campaign .campaign__media {
         display: flex;
-        min-height: 0;
+        min-height: clamp(140px, 24dvh, 210px);
         flex: none;
         padding: 0;
-        background: #0b3677;
+        background: radial-gradient(circle at 50% 42%, #315d91, #071a40 74%);
       }
-      .page--campaign .campaign__media::before,
       .page--campaign .campaign__media::after { display: none; }
       .page--campaign .campaign__media img {
-        width: auto;
+        width: 100%;
         max-width: 100%;
         height: auto;
         max-height: 58dvh;
         margin: 0 auto;
+        object-fit: contain;
       }
       .campaign__highlight { top: 10px; left: 12px; }
     }

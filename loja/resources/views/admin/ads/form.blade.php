@@ -52,7 +52,7 @@
           <label class="ads-file-button" for="image">Escolher ficheiro</label>
           <span class="ads-file-name" id="image_file_name" aria-live="polite">{{ $campaign->exists ? 'Imagem actual: ' . basename($campaign->image_path) : 'Nenhum ficheiro seleccionado' }}</span>
         </div>
-        <small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB. No Portal WiFi, imagens quadradas ou horizontais ficam mais compactas no telemóvel; imagens verticais aparecem completas e podem exigir rolagem.</small>
+        <small class="ads-sub" id="image_help">Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB. No Portal WiFi, a imagem mantém a proporção em telemóveis e computadores, sem cortes. Qualquer proporção é aceite; para boa nitidez, use pelo menos 1200 px no lado maior.</small>
         <figure class="ads-image-preview" id="image_preview_box" @if(! $campaign->exists) hidden @endif>
           <figcaption id="image_preview_label">Imagem actual</figcaption>
           <a id="image_preview_link" @if($campaign->exists) href="{{ route('admin.ads.image', $campaign->id) }}" @endif target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho completo">
