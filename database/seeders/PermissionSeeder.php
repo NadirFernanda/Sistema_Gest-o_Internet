@@ -62,6 +62,7 @@ class PermissionSeeder extends Seeder
                 'cobrancas.view','cobrancas.create',
                 'estoque.view',
                 'catalogo.view',
+                'relatorios.view',
             ];
             $colab->givePermissionTo($colabPerms);
         }
@@ -70,8 +71,7 @@ class PermissionSeeder extends Seeder
             $socio->syncPermissions(array_values(array_filter($permissions, fn ($permission) =>
                 !str_starts_with($permission, 'users.') &&
                 !str_starts_with($permission, 'estoque.') &&
-                !str_starts_with($permission, 'catalogo.') &&
-                $permission !== 'relatorios.view'
+                !str_starts_with($permission, 'catalogo.')
             )));
         }
     }

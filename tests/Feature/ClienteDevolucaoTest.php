@@ -70,6 +70,7 @@ class ClienteDevolucaoTest extends TestCase
     protected function createAdminUser()
     {
         $user = \App\Models\User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => bcrypt('secret')]);
+        $user->assignRole(\Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Administrador', 'guard_name' => 'web']));
         try {
             if (!\Spatie\Permission\Models\Permission::where('name', 'clientes.devolucao')->exists()) {
                 \Spatie\Permission\Models\Permission::create(['name' => 'clientes.devolucao']);

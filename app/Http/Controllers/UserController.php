@@ -23,7 +23,8 @@ class UserController extends Controller
     public function create()
     {
         // only users with permission can see the form via route middleware
-        $roles = Role::orderBy('name')->pluck('name', 'name');
+        $roles = Role::whereIn('name', ['Administrador', 'Gestor', 'Colaborador', 'Sócio'])
+            ->orderBy('name')->pluck('name', 'name');
         $sites = MikroTikSite::withoutGlobalScope('current_site')
             ->whereIn('id', auth()->user()->availableSiteIds())
             ->orderBy('nome')->get(['id', 'nome']);
@@ -72,8 +73,8 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
-            'role' => 'nullable|string|exists:roles,name',
-            'site_ids' => [Rule::requiredIf($request->input('role') === 'Sócio'), 'array', 'min:1'],
+            'role' => ['required', 'string', Rule::in(['Administrador', 'Gestor', 'Colaborador', 'Sócio']), Rule::exists('roles', 'name')],
+            'site_ids' => [Rule::requiredIf($request->input('role') !== 'Administrador'), 'array', 'min:1'],
             'site_ids.*' => ['integer', Rule::exists('mikrotik_sites', 'id'), Rule::in($request->user()->availableSiteIds())],
         ]);
 
@@ -85,9 +86,7 @@ class UserController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
-        if (!empty($data['role'])) {
-            $user->assignRole($data['role']);
-        }
+        $user->assignRole($data['role']);
         $user->sites()->sync($data['site_ids'] ?? []);
 
         return redirect()->route('admin.users.index')->with('status', 'Usuário criado com sucesso');
@@ -96,7 +95,8 @@ class UserController extends Controller
     // Show edit form
     public function edit(User $user)
     {
-        $roles = Role::orderBy('name')->pluck('name', 'name');
+        $roles = Role::whereIn('name', ['Administrador', 'Gestor', 'Colaborador', 'Sócio'])
+            ->orderBy('name')->pluck('name', 'name');
         $sites = MikroTikSite::withoutGlobalScope('current_site')
             ->whereIn('id', auth()->user()->availableSiteIds())
             ->orderBy('nome')->get(['id', 'nome']);
@@ -111,8 +111,8 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
-            'role' => 'nullable|string|exists:roles,name',
-            'site_ids' => [Rule::requiredIf($request->input('role') === 'Sócio'), 'array', 'min:1'],
+            'role' => ['required', 'string', Rule::in(['Administrador', 'Gestor', 'Colaborador', 'Sócio']), Rule::exists('roles', 'name')],
+            'site_ids' => [Rule::requiredIf($request->input('role') !== 'Administrador'), 'array', 'min:1'],
             'site_ids.*' => ['integer', Rule::exists('mikrotik_sites', 'id'), Rule::in($request->user()->availableSiteIds())],
         ]);
 
@@ -123,11 +123,7 @@ class UserController extends Controller
         }
         $user->save();
 
-        if (!empty($data['role'])) {
-            $user->syncRoles([$data['role']]);
-        } else {
-            $user->roles()->detach();
-        }
+        $user->syncRoles([$data['role']]);
         $user->sites()->sync($data['site_ids'] ?? []);
 
         return redirect()->route('admin.users.index')->with('status', 'Usuário atualizado com sucesso');

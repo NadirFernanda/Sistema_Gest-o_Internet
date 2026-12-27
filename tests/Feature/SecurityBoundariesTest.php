@@ -31,7 +31,7 @@ class SecurityBoundariesTest extends TestCase
 
     public function test_stock_and_catalog_mutations_require_their_permissions(): void
     {
-        MikroTikSite::create([
+        $site = MikroTikSite::create([
             'nome' => 'Site Teste', 'host' => '127.0.0.1', 'password' => 'test-secret',
             'port' => 8728, 'username' => 'admin', 'default_profile' => 'default',
         ]);
@@ -46,6 +46,7 @@ class SecurityBoundariesTest extends TestCase
             'name' => 'Colaborador', 'email' => 'colaborador@example.test', 'password' => 'password',
         ]);
         $colaborador->assignRole($colaboradorRole);
+        $colaborador->sites()->attach($site->id);
 
         $this->actingAs($colaborador)
             ->post(route('estoque_equipamentos.store'), [])->assertForbidden();
@@ -57,6 +58,7 @@ class SecurityBoundariesTest extends TestCase
             'name' => 'Gestor', 'email' => 'gestor@example.test', 'password' => 'password',
         ]);
         $gestor->assignRole($gestorRole);
+        $gestor->sites()->attach($site->id);
 
         $this->actingAs($gestor)->get(route('estoque_equipamentos.create'))->assertOk();
         $this->get(route('catalog_equipamentos.create'))->assertOk();

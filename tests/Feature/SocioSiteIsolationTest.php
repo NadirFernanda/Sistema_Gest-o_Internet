@@ -137,6 +137,9 @@ class SocioSiteIsolationTest extends TestCase
             $plan->save();
         }
         $admin = User::create(['name' => 'Admin', 'email' => 'admin-cache@example.test', 'password' => 'password']);
+        $adminRole = Role::firstOrCreate(['name' => 'Administrador', 'guard_name' => 'web']);
+        $adminRole->givePermissionTo(Permission::firstOrCreate(['name' => 'planos.view', 'guard_name' => 'web']));
+        $admin->assignRole($adminRole);
         $partner = User::create(['name' => 'Sócio', 'email' => 'partner-cache@example.test', 'password' => 'password']);
         $partner->assignRole('Sócio');
         $partner->sites()->attach($ownSite->id);
@@ -324,7 +327,12 @@ class SocioSiteIsolationTest extends TestCase
             'quantidade' => 1, 'status' => 'emprestado',
         ]);
         $manager = User::create(['name' => 'Gestor', 'email' => 'gestor@example.test', 'password' => 'password']);
-        $manager->assignRole(Role::firstOrCreate(['name' => 'Gestor', 'guard_name' => 'web']));
+        $role = Role::firstOrCreate(['name' => 'Gestor', 'guard_name' => 'web']);
+        foreach (['clientes.view', 'planos.view', 'relatorios.view'] as $permission) {
+            $role->givePermissionTo(Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']));
+        }
+        $manager->assignRole($role);
+        $manager->sites()->attach([$firstSite->id, $secondSite->id]);
         $this->actingAs($manager);
 
         $this->get('/dashboard')->assertOk()->assertSee('SGAW — Painel Principal');
@@ -356,7 +364,9 @@ class SocioSiteIsolationTest extends TestCase
         ]);
         $admin = User::create(['name' => 'Admin', 'email' => 'admin-legacy@example.test', 'password' => 'password']);
         $role = Role::firstOrCreate(['name' => 'Administrador', 'guard_name' => 'web']);
-        $role->givePermissionTo(Permission::firstOrCreate(['name' => 'clientes.create', 'guard_name' => 'web']));
+        foreach (['clientes.create', 'clientes.view', 'relatorios.view'] as $permission) {
+            $role->givePermissionTo(Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']));
+        }
         $admin->assignRole($role);
         $this->actingAs($admin);
 

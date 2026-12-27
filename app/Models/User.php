@@ -34,12 +34,15 @@ class User extends Authenticatable
     public function availableSiteIds(): array
     {
         $assigned = $this->allowedSiteIds();
-        if ($this->isSocio() || $assigned !== []) {
+        if ($assigned !== []) {
             return $assigned;
         }
 
-        // Utilizadores antigos sem atribuição mantêm acesso a todos os sites,
-        // mas trabalham apenas no site ativo em cada momento.
+        if (! $this->hasRole('Administrador')) {
+            return [];
+        }
+
+        // Administrators can manage sites before explicit assignments exist.
         return \Illuminate\Support\Facades\DB::table('mikrotik_sites')
             ->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
     }

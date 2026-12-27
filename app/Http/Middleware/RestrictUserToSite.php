@@ -15,6 +15,10 @@ class RestrictUserToSite
             return $next($request);
         }
 
+        if (! $user->hasAnyRole(['Administrador', 'Gestor', 'Colaborador', 'Sócio'])) {
+            abort(403);
+        }
+
         $allowed = [
             'sites.select', 'relatorios.site', 'relatorios.site.pdf', 'relatorios.site.excel',
             'relatorios.site.pagamentos', 'relatorios.site.pagamentos.pdf', 'relatorios.site.pagamentos.excel',

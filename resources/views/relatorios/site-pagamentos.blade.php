@@ -8,8 +8,10 @@
             <p style="color:#666;margin:4px 0 0;">Registos exclusivos deste site · {{ now()->format('d/m/Y H:i') }}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            @can('cobrancas.export')
             <a href="{{ route('relatorios.site.pagamentos.pdf', $site) }}" class="btn btn-ghost">Descarregar PDF</a>
             <a href="{{ route('relatorios.site.pagamentos.excel', $site) }}" class="btn btn-ghost">Descarregar Excel</a>
+            @endcan
             <a href="{{ route('relatorios.site', $site) }}" class="btn btn-ghost">Relatório do site</a>
         </div>
     </div>

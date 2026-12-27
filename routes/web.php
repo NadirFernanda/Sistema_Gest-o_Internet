@@ -22,55 +22,56 @@ Route::get('/', function () {
 
 
 Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->group(function () {
+    $permission = \Spatie\Permission\Middleware\PermissionMiddleware::class;
     Route::post('/sites/selecionar', [\App\Http\Controllers\SiteSelectionController::class, 'select'])->name('sites.select');
-    Route::get('/sites/{site}/relatorio', [\App\Http\Controllers\SiteReportController::class, 'show'])->name('relatorios.site');
-    Route::get('/sites/{site}/relatorio/pdf', [\App\Http\Controllers\SiteReportController::class, 'pdf'])->name('relatorios.site.pdf');
-    Route::get('/sites/{site}/relatorio/excel', [\App\Http\Controllers\SiteReportController::class, 'excel'])->name('relatorios.site.excel');
-    Route::get('/sites/{site}/pagamentos', [\App\Http\Controllers\SiteReportController::class, 'payments'])->name('relatorios.site.pagamentos');
-    Route::get('/sites/{site}/pagamentos/pdf', [\App\Http\Controllers\SiteReportController::class, 'paymentsPdf'])->name('relatorios.site.pagamentos.pdf');
-    Route::get('/sites/{site}/pagamentos/excel', [\App\Http\Controllers\SiteReportController::class, 'paymentsExcel'])->name('relatorios.site.pagamentos.excel');
-    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes');
-    Route::get('/clientes/export/excel', [\App\Http\Controllers\ClienteController::class, 'exportExcel'])->name('clientes.export.excel');
-    Route::get('/clientes/export/pdf', [\App\Http\Controllers\ClienteController::class, 'exportPdf'])->name('clientes.export.pdf');
+    Route::get('/sites/{site}/relatorio', [\App\Http\Controllers\SiteReportController::class, 'show'])->name('relatorios.site')->middleware($permission . ':relatorios.view');
+    Route::get('/sites/{site}/relatorio/pdf', [\App\Http\Controllers\SiteReportController::class, 'pdf'])->name('relatorios.site.pdf')->middleware($permission . ':relatorios.view');
+    Route::get('/sites/{site}/relatorio/excel', [\App\Http\Controllers\SiteReportController::class, 'excel'])->name('relatorios.site.excel')->middleware($permission . ':relatorios.view');
+    Route::get('/sites/{site}/pagamentos', [\App\Http\Controllers\SiteReportController::class, 'payments'])->name('relatorios.site.pagamentos')->middleware($permission . ':cobrancas.view');
+    Route::get('/sites/{site}/pagamentos/pdf', [\App\Http\Controllers\SiteReportController::class, 'paymentsPdf'])->name('relatorios.site.pagamentos.pdf')->middleware($permission . ':cobrancas.export');
+    Route::get('/sites/{site}/pagamentos/excel', [\App\Http\Controllers\SiteReportController::class, 'paymentsExcel'])->name('relatorios.site.pagamentos.excel')->middleware($permission . ':cobrancas.export');
+    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard')->middleware($permission . ':clientes.view');
+    Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes')->middleware($permission . ':clientes.view');
+    Route::get('/clientes/export/excel', [\App\Http\Controllers\ClienteController::class, 'exportExcel'])->name('clientes.export.excel')->middleware($permission . ':clientes.view');
+    Route::get('/clientes/export/pdf', [\App\Http\Controllers\ClienteController::class, 'exportPdf'])->name('clientes.export.pdf')->middleware($permission . ':clientes.view');
     Route::get('/clientes/create', [\App\Http\Controllers\ClienteController::class, 'create'])
         ->name('clientes.create')
         ->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':clientes.create');
     Route::post('/clientes', [\App\Http\Controllers\ClienteController::class, 'store'])->name('clientes.store')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':clientes.create');
-    Route::get('/clientes/{cliente}', [\App\Http\Controllers\ClienteController::class, 'show'])->name('clientes.show')->whereNumber('cliente');
+    Route::get('/clientes/{cliente}', [\App\Http\Controllers\ClienteController::class, 'show'])->name('clientes.show')->whereNumber('cliente')->middleware($permission . ':clientes.view');
     Route::get('/clientes/{cliente}/edit', [\App\Http\Controllers\ClienteController::class, 'edit'])
         ->name('clientes.edit')
         ->whereNumber('cliente')
         ->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':clientes.edit');
-    Route::get('/clientes/{cliente}/ficha', [\App\Http\Controllers\ClienteController::class, 'ficha'])->name('clientes.ficha');
+    Route::get('/clientes/{cliente}/ficha', [\App\Http\Controllers\ClienteController::class, 'ficha'])->name('clientes.ficha')->middleware($permission . ':clientes.view');
     // Corrige erro 500: rota para compensar dias (handler moved to dedicated controller)
     Route::post('/clientes/{cliente}/compensar-dias', [\App\Http\Controllers\ClienteCompensacaoController::class, 'store'])->name('clientes.compensar_dias')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':planos.edit');
     // Adicionar janela automÃ¡tica: extende a prÃ³xima renovaÃ§Ã£o pelo ciclo do plano
     Route::post('/clientes/{cliente}/adicionar-janela', [\App\Http\Controllers\ClienteController::class, 'adicionarJanela'])->name('clientes.adicionar_janela')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':planos.edit');
     // HistÃ³rico de compensaÃ§Ãµes de dias (por cliente)
-    Route::get('/clientes/{cliente}/compensacoes', [\App\Http\Controllers\ClienteCompensacaoController::class, 'index'])->name('clientes.compensacoes');
+    Route::get('/clientes/{cliente}/compensacoes', [\App\Http\Controllers\ClienteCompensacaoController::class, 'index'])->name('clientes.compensacoes')->middleware($permission . ':clientes.view');
     // Exportar histÃ³rico de compensaÃ§Ãµes (Excel)
     Route::get('/clientes/{cliente}/compensacoes/export', [\App\Http\Controllers\ClienteController::class, 'exportCompensacoes'])->name('clientes.compensacoes.export')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.export');
-    Route::get('/clientes/{cliente}/ficha/pdf', [\App\Http\Controllers\ClienteController::class, 'fichaPdf'])->name('clientes.ficha.pdf');
-    Route::get('/clientes/{cliente}/ficha/download-send', [\App\Http\Controllers\ClienteController::class, 'fichaPdfAndSend'])->name('clientes.ficha.download_send');
-    Route::post('/clientes/{cliente}/ficha/send', [\App\Http\Controllers\ClienteController::class, 'sendFichaEmail'])->name('clientes.ficha.send');
+    Route::get('/clientes/{cliente}/ficha/pdf', [\App\Http\Controllers\ClienteController::class, 'fichaPdf'])->name('clientes.ficha.pdf')->middleware($permission . ':clientes.view');
+    Route::post('/clientes/{cliente}/ficha/download-send', [\App\Http\Controllers\ClienteController::class, 'fichaPdfAndSend'])->name('clientes.ficha.download_send')->middleware($permission . ':clientes.edit');
+    Route::post('/clientes/{cliente}/ficha/send', [\App\Http\Controllers\ClienteController::class, 'sendFichaEmail'])->name('clientes.ficha.send')->middleware($permission . ':clientes.edit');
     // Gera uma URL assinada temporÃ¡ria para download sem sessÃ£o
-    Route::get('/clientes/{cliente}/ficha/signed-url', [\App\Http\Controllers\ClienteController::class, 'createSignedUrl'])->name('clientes.ficha.signed.url');
+    Route::get('/clientes/{cliente}/ficha/signed-url', [\App\Http\Controllers\ClienteController::class, 'createSignedUrl'])->name('clientes.ficha.signed.url')->middleware($permission . ':clientes.view');
     
     // PÃ¡gina geral de relatÃ³rios multi-aba
     Route::get('/relatorios-gerais', [\App\Http\Controllers\RelatorioController::class, 'geral'])
-        ->name('relatorios.gerais');
+        ->name('relatorios.gerais')->middleware($permission . ':relatorios.view');
     // Download dos relatÃ³rios automÃ¡ticos (aceita nome de ficheiro opcional para histÃ³rico)
     Route::get('/relatorios-gerais/download/{period}/{file?}', [\App\Http\Controllers\RelatorioController::class, 'download'])
-        ->name('relatorios.gerais.download');
+        ->name('relatorios.gerais.download')->middleware($permission . ':relatorios.view');
     // GeraÃ§Ã£o manual via UI
     Route::post('/relatorios-gerais/gerar', [\App\Http\Controllers\RelatorioController::class, 'gerarAgora'])
-        ->name('relatorios.gerais.gerar');
+        ->name('relatorios.gerais.gerar')->middleware($permission . ':relatorios.view');
     Route::put('/clientes/{cliente}', [\App\Http\Controllers\ClienteController::class, 'update'])->name('clientes.update')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':clientes.edit');
     Route::delete('/clientes/{cliente}', [\App\Http\Controllers\ClienteController::class, 'destroy'])->name('clientes.destroy')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':clientes.delete');
-    Route::get('/planos', [\App\Http\Controllers\PlanoController::class, 'webIndex'])->name('planos.index');
+    Route::get('/planos', [\App\Http\Controllers\PlanoController::class, 'webIndex'])->name('planos.index')->middleware($permission . ':planos.view');
     // Session-authenticated JSON feed for the planos page (no API token required)
-    Route::get('/planos-json', [\App\Http\Controllers\PlanoController::class, 'webIndexJson'])->name('planos.json');
+    Route::get('/planos-json', [\App\Http\Controllers\PlanoController::class, 'webIndexJson'])->name('planos.json')->middleware($permission . ':planos.view');
     // Only users with the 'Administrador' role can access the planos create/store web routes
     Route::post('/planos', [\App\Http\Controllers\PlanoController::class, 'storeWeb'])
         ->name('planos.store')
@@ -78,34 +79,34 @@ Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->gro
     // Show the create form for planos on a separate page
     Route::get('/planos/create', [\App\Http\Controllers\PlanoController::class, 'createWeb'])->name('planos.create')->middleware(\Spatie\Permission\Middleware\RoleMiddleware::class . ':Administrador|Sócio');
     // JSON endpoint used by the plan form to load/search clients dynamically (always fresh)
-    Route::get('/clientes-search-json', [\App\Http\Controllers\ClienteController::class, 'searchJson'])->name('clientes.search.json');
+    Route::get('/clientes-search-json', [\App\Http\Controllers\ClienteController::class, 'searchJson'])->name('clientes.search.json')->middleware($permission . ':clientes.view');
     // JSON endpoint: list active plans for a specific client (used by cobrança form)
-    Route::get('/clientes/{cliente}/planos-json', [\App\Http\Controllers\ClienteController::class, 'planosJson'])->name('clientes.planos.json');
+    Route::get('/clientes/{cliente}/planos-json', [\App\Http\Controllers\ClienteController::class, 'planosJson'])->name('clientes.planos.json')->middleware($permission . ':planos.view');
     // Web routes for individual planos (prevent 404s from card actions)
-    Route::get('/planos/{plano}', [\App\Http\Controllers\PlanoController::class, 'webShow'])->name('planos.show')->whereNumber('plano');
-    Route::get('/planos/{plano}/edit', [\App\Http\Controllers\PlanoController::class, 'editWeb'])->name('planos.edit')->whereNumber('plano');
+    Route::get('/planos/{plano}', [\App\Http\Controllers\PlanoController::class, 'webShow'])->name('planos.show')->whereNumber('plano')->middleware($permission . ':planos.view');
+    Route::get('/planos/{plano}/edit', [\App\Http\Controllers\PlanoController::class, 'editWeb'])->name('planos.edit')->whereNumber('plano')->middleware($permission . ':planos.edit');
     Route::put('/planos/{plano}', [\App\Http\Controllers\PlanoController::class, 'update'])->name('planos.update')->whereNumber('plano')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':planos.edit');
     Route::delete('/planos/{plano}', [\App\Http\Controllers\PlanoController::class, 'destroyWeb'])->name('planos.destroy')->whereNumber('plano')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':planos.delete');
-    Route::get('/alertas', fn () => view('alertas'))->name('alertas');
+    Route::get('/alertas', fn () => view('alertas'))->name('alertas')->middleware($permission . ':clientes.view');
 
     // RelatÃ³rio e cadastro de cobranÃ§as
-    Route::get('/cobrancas', [\App\Http\Controllers\CobrancaController::class, 'index'])->name('cobrancas.index');
+    Route::get('/cobrancas', [\App\Http\Controllers\CobrancaController::class, 'index'])->name('cobrancas.index')->middleware($permission . ':cobrancas.view');
     Route::get('/cobrancas/export', [\App\Http\Controllers\CobrancaController::class, 'exportExcel'])->name('cobrancas.export')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.export');
     Route::get('/cobrancas/create', [\App\Http\Controllers\CobrancaController::class, 'create'])->name('cobrancas.create')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.create');
     Route::post('/cobrancas', [\App\Http\Controllers\CobrancaController::class, 'store'])->name('cobrancas.store')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.create');
-    Route::get('/cobrancas/{id}', [\App\Http\Controllers\CobrancaController::class, 'show'])->name('cobrancas.show');
-    Route::get('/cobrancas/{id}/comprovante', [\App\Http\Controllers\CobrancaController::class, 'comprovante'])->name('cobrancas.comprovante');
+    Route::get('/cobrancas/{id}', [\App\Http\Controllers\CobrancaController::class, 'show'])->name('cobrancas.show')->middleware($permission . ':cobrancas.view');
+    Route::get('/cobrancas/{id}/comprovante', [\App\Http\Controllers\CobrancaController::class, 'comprovante'])->name('cobrancas.comprovante')->middleware($permission . ':cobrancas.view');
     Route::get('/cobrancas/{id}/edit', [\App\Http\Controllers\CobrancaController::class, 'edit'])->name('cobrancas.edit')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.edit');
     Route::put('/cobrancas/{id}', [\App\Http\Controllers\CobrancaController::class, 'update'])->name('cobrancas.update')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.edit');
     Route::delete('/cobrancas/{id}', [\App\Http\Controllers\CobrancaController::class, 'destroy'])->name('cobrancas.destroy')->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':cobrancas.delete');
 
 
     // Rotas de equipamentos
-    // Allow any authenticated user to view the create form and submit equipamentos
+    // Client equipment changes require permission to edit clients.
     Route::get('/clientes/{cliente}/equipamentos/create', [\App\Http\Controllers\EquipamentoController::class, 'create'])
-        ->name('equipamentos.create');
+        ->name('equipamentos.create')->middleware($permission . ':clientes.edit');
     Route::post('/clientes/{cliente}/equipamentos', [\App\Http\Controllers\EquipamentoController::class, 'store'])
-        ->name('equipamentos.store');
+        ->name('equipamentos.store')->middleware($permission . ':clientes.edit');
     
     // Self-service password change
     Route::get('password/change', [PasswordController::class, 'edit'])->name('password.change');
@@ -156,21 +157,21 @@ Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->gro
 
     
     // Plan templates (catalog of reusable plans)
-    Route::get('/plan-templates', [\App\Http\Controllers\PlanTemplateController::class, 'index'])->name('plan-templates.index');
+    Route::get('/plan-templates', [\App\Http\Controllers\PlanTemplateController::class, 'index'])->name('plan-templates.index')->middleware($permission . ':planos.view');
     Route::get('/plan-templates/create', [\App\Http\Controllers\PlanTemplateController::class, 'create'])->name('plan-templates.create');
     Route::post('/plan-templates', [\App\Http\Controllers\PlanTemplateController::class, 'store'])->name('plan-templates.store');
     Route::get('/plan-templates/{plan_template}/edit', [\App\Http\Controllers\PlanTemplateController::class, 'edit'])->name('plan-templates.edit');
     Route::put('/plan-templates/{plan_template}', [\App\Http\Controllers\PlanTemplateController::class, 'update'])->name('plan-templates.update');
     Route::delete('/plan-templates/{plan_template}', [\App\Http\Controllers\PlanTemplateController::class, 'destroy'])->name('plan-templates.destroy');
     // JSON endpoint
-    Route::get('/plan-templates/{plan_template}/json', [\App\Http\Controllers\PlanTemplateController::class, 'json'])->name('plan-templates.json');
+    Route::get('/plan-templates/{plan_template}/json', [\App\Http\Controllers\PlanTemplateController::class, 'json'])->name('plan-templates.json')->middleware($permission . ':planos.view');
     // Backwards-compatible endpoints: some older assets request these paths
-    Route::get('/plan-templates/list.json', [\App\Http\Controllers\PlanTemplateController::class, 'listJson']);
-    Route::get('/plan-templates-list-json', [\App\Http\Controllers\PlanTemplateController::class, 'listJson'])->name('plan-templates.list.json');
+    Route::get('/plan-templates/list.json', [\App\Http\Controllers\PlanTemplateController::class, 'listJson'])->middleware($permission . ':planos.view');
+    Route::get('/plan-templates-list-json', [\App\Http\Controllers\PlanTemplateController::class, 'listJson'])->name('plan-templates.list.json')->middleware($permission . ':planos.view');
 
     // Debug routes only available when APP_DEBUG=true
     if (config('app.debug')) {
-        Route::get('/debug/plan-template-counts', [\App\Http\Controllers\PlanTemplateController::class, 'debugCounts'])->name('debug.plan-template-counts');
+        Route::get('/debug/plan-template-counts', [\App\Http\Controllers\PlanTemplateController::class, 'debugCounts'])->name('debug.plan-template-counts')->middleware($permission . ':planos.view');
     }
 
     // MikroTik admin panel (Administrador only)
@@ -285,11 +286,12 @@ Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->gro
 // need to be embedded in the HTML source.
 // ──────────────────────────────────────────────────────────────────────────────
 Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->prefix('internal')->name('internal.')->group(function () {
-    Route::get('/alertas', [\App\Http\Controllers\ClienteController::class, 'listarAlertas'])->name('alertas');
-    Route::post('/alertas/disparar', [\App\Http\Controllers\ClienteController::class, 'dispararAlertas'])->name('alertas.disparar');
-    Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes');
-    Route::get('/planos', [\App\Http\Controllers\PlanoController::class, 'index'])->name('planos');
-    Route::get('/planos/{id}', [\App\Http\Controllers\PlanoController::class, 'show'])->name('planos.show')->whereNumber('id');
+    $permission = \Spatie\Permission\Middleware\PermissionMiddleware::class;
+    Route::get('/alertas', [\App\Http\Controllers\ClienteController::class, 'listarAlertas'])->name('alertas')->middleware($permission . ':clientes.view');
+    Route::post('/alertas/disparar', [\App\Http\Controllers\ClienteController::class, 'dispararAlertas'])->name('alertas.disparar')->middleware($permission . ':clientes.edit');
+    Route::get('/clientes', [\App\Http\Controllers\ClienteController::class, 'index'])->name('clientes')->middleware($permission . ':clientes.view');
+    Route::get('/planos', [\App\Http\Controllers\PlanoController::class, 'index'])->name('planos')->middleware($permission . ':planos.view');
+    Route::get('/planos/{id}', [\App\Http\Controllers\PlanoController::class, 'show'])->name('planos.show')->whereNumber('id')->middleware($permission . ':planos.view');
 });
 // Rota pÃºblica apenas via URL assinada para permitir download temporÃ¡rio sem sessÃ£o
 Route::get('/clientes/{cliente}/ficha/signed/download', [\App\Http\Controllers\ClienteController::class, 'fichaPdfSigned'])

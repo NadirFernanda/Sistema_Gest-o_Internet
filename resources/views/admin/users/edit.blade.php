@@ -34,7 +34,7 @@
             <div class="form-group">
                 <label>Papel</label>
                 <select name="role" class="form-control select" data-placeholder="Pesquisar papel (role)...">
-                    <option value="">-- Nenhum --</option>
+                    <option value="">-- Selecionar --</option>
                     @foreach($roles as $r)
                         <option value="{{ $r }}" {{ in_array($r, $user->roles->pluck('name')->toArray()) ? 'selected' : '' }}>{{ $r }}</option>
                     @endforeach
