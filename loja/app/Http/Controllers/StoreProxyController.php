@@ -223,14 +223,16 @@ class StoreProxyController extends Controller
      */
     public function lookupClienteSG(string $phone): array
     {
+        $apiToken = config('services.sg.api_token');
+        if (! is_string($apiToken) || $apiToken === '') {
+            throw new \RuntimeException('SG_API_TOKEN não configurado');
+        }
+
         $sg = rtrim(config('services.sg.url', env('SG_URL', 'http://127.0.0.1:8000')), '/');
         $http = new Client(['base_uri' => $sg, 'verify' => $this->tlsVerify()]);
 
         $headers = ['Accept' => 'application/json'];
-        $apiToken = config('services.sg.api_token');
-        if ($apiToken) {
-            $headers['X-API-TOKEN'] = $apiToken;
-        }
+        $headers['X-API-TOKEN'] = $apiToken;
 
         try {
             $res = $http->get('/api/cliente-lookup', [
@@ -240,15 +242,18 @@ class StoreProxyController extends Controller
                 'timeout'     => 6,
             ]);
 
-            if ($res->getStatusCode() === 200) {
-                $body = $this->decodeBody($res->getBody());
-                return $body ?? ['found' => false];
+            if ($res->getStatusCode() !== 200) {
+                throw new \RuntimeException('SG client lookup returned HTTP ' . $res->getStatusCode());
             }
-        } catch (\Exception $e) {
-            \Log::debug('lookupClienteSG: SG unreachable', ['error' => $e->getMessage()]);
+            $body = $this->decodeBody($res->getBody());
+            if (! is_array($body) || ! array_key_exists('found', $body)) {
+                throw new \RuntimeException('SG client lookup returned invalid JSON');
+            }
+            return $body;
+        } catch (\Throwable $e) {
+            \Log::warning('lookupClienteSG: SG unavailable', ['error' => $e->getMessage()]);
+            throw $e;
         }
-
-        return ['found' => false];
     }
 
     /**

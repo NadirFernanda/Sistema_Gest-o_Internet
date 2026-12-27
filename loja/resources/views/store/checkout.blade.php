@@ -487,17 +487,7 @@
 
           </div>
 
-          {{-- Criar conta (aparece quando email preenchido) --}}
-          <div id="criarContaSection" class="ck-account-box" style="display:none;">
-            <label class="ck-account-label">
-              <input type="checkbox" id="criarContaCheck" name="create_account" value="1"
-                {{ old('create_account') ? 'checked' : '' }}>
-              <div>
-                <div class="ck-account-title">Criar conta AngolaWiFi</div>
-                <p class="ck-account-desc">Guarde o histórico das suas compras e aceda aos seus códigos em <strong>Minha Conta</strong>. Sem passwords — basta o seu e-mail.</p>
-              </div>
-            </label>
-          </div>
+          <p class="ck-account-desc">Se indicar um e-mail, poderá consultar as suas compras em <strong>Minha Conta</strong> após confirmar um código enviado para esse endereço.</p>
 
           {{-- Método de pagamento --}}
           <div class="ck-payment-section">
@@ -557,20 +547,5 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function () 
   document.getElementById('btnSubmit').disabled = true;
 });
 
-(function () {
-  var emailInput   = document.getElementById('customer_email');
-  var criarSection = document.getElementById('criarContaSection');
-  var criarCheck   = document.getElementById('criarContaCheck');
-  if (!emailInput || !criarSection) return;
-
-  function toggle() {
-    var hasEmail = emailInput.value.trim().length > 0;
-    criarSection.style.display = hasEmail ? 'block' : 'none';
-    if (!hasEmail) criarCheck.checked = false;
-  }
-
-  emailInput.addEventListener('input', toggle);
-  toggle();
-})();
 </script>
 @endpush

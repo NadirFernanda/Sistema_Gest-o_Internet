@@ -38,7 +38,8 @@ class GpoFrameDiagnosticsTest extends TestCase
             'payment_method' => AutovendaOrder::METHOD_GPO,
         ]);
 
-        $response = $this->get(route('gpo.show', $order).'?gpo_diag=1')->assertOk();
+        $response = $this->withSession(['checkout_owned_order_ids' => [$order->id]])
+            ->get(route('gpo.show', $order).'?gpo_diag=1')->assertOk();
         $html = $response->getContent();
 
         $this->assertSame(1, preg_match_all('/<iframe\b/i', $html));

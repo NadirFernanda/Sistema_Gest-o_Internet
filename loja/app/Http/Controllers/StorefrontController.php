@@ -234,7 +234,6 @@ class StorefrontController extends Controller
             'customer_name'  => 'nullable|string|max:100',
             'customer_email' => 'nullable|email|max:150',
             'customer_phone' => ['required', 'regex:/^(244)?9[0-9]{8}$/'],
-            'create_account' => 'nullable|boolean',
         ], [
             'customer_email.email' => 'Introduza um e-mail válido.',
             'customer_phone.required' => 'Introduza o seu número de telemóvel para receber o voucher.',
@@ -277,10 +276,11 @@ class StorefrontController extends Controller
             'bonus_delivery_status' => $bonusCampaign ? 'pending' : null,
         ]);
 
-        // Se o cliente pediu conta e forneceu email, guardar para auto-login após pagamento
-        if (!empty($validated['create_account']) && !empty($validated['customer_email'])) {
-            $request->session()->put('checkout_create_account_email', strtolower(trim($validated['customer_email'])));
-        }
+        // A posse do email só é confirmada pelo OTP da área do cliente.
+        $request->session()->forget('checkout_create_account_email');
+        $allowedOrders = $request->session()->get('checkout_owned_order_ids', []);
+        $allowedOrders[] = $order->id;
+        $request->session()->put('checkout_owned_order_ids', array_values(array_unique($allowedOrders)));
 
         return redirect()->route('gpo.show', $order);
     }
@@ -291,6 +291,7 @@ class StorefrontController extends Controller
         if (! $request->hasValidSignature()) {
             abort(403, 'Ligação de confirmação inválida. Por favor volte à página de pagamento.');
         }
+        $this->authorizeCheckoutOrder($request, $order);
 
         if (! $order->isPaid()) {
             return redirect()->route('gpo.show', $order);
@@ -298,16 +299,11 @@ class StorefrontController extends Controller
 
         $plan = \App\Models\VoucherPlan::where('slug', $order->plan_id)->first();
 
-        // Auto-login se o cliente pediu conta durante o checkout
-        $accountCreated = false;
-        $pendingEmail   = $request->session()->pull('checkout_create_account_email');
-        if ($pendingEmail && $order->customer_email
-            && strtolower($order->customer_email) === $pendingEmail
-        ) {
-            $request->session()->put('customer_email', $pendingEmail);
-            $accountCreated = true;
-        }
+        return view('store.checkout-confirmation', compact('plan', 'order'));
+    }
 
-        return view('store.checkout-confirmation', compact('plan', 'order', 'accountCreated'));
+    private function authorizeCheckoutOrder(\Illuminate\Http\Request $request, \App\Models\AutovendaOrder $order): void
+    {
+        abort_unless(app(\App\Support\AutovendaOrderAccess::class)->allows($request, $order), 403);
     }
 }

@@ -2,18 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-// ─── DEV-ONLY autologin (never active in production) ─────────────────────────
-if (app()->environment('local')) {
-    Route::get('/dev-autologin/{email?}', function (\Illuminate\Http\Request $request, string $email = 'agente@teste.ao') {
-        $app = \App\Models\ResellerApplication::where('email', $email)
-            ->where('status', 'approved')
-            ->firstOrFail();
-        $request->session()->put('reseller_id', $app->id);
-        return redirect('/painel-revendedor')
-            ->with('success', "DEV: logado como {$app->full_name} ({$app->email})");
-    });
-}
-// ─────────────────────────────────────────────────────────────────────────────
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AutovendaOrderAdminController;
 use App\Http\Controllers\Admin\InstallationAppointmentAdminController;
@@ -120,7 +108,6 @@ Route::post('/webhooks/gpo/maintenance', [\App\Http\Controllers\GpoController::c
 Route::get('/solicitar-plano', [FamilyPlanRequestController::class, 'show'])->name('family.request.show');
 Route::post('/solicitar-plano', [FamilyPlanRequestController::class, 'store'])->middleware('throttle:5,1')->name('family.request.store');
 // NOTA: não usar /checkout/* — esse prefixo é roteado pelo nginx para o SG (Sistema de Gestão)
-Route::post('/cliente-lookup', [FamilyPlanRequestController::class, 'lookup'])->middleware('throttle:30,1')->name('family.request.lookup');
 
 // Pagamento dos planos familiares/empresariais
 // POST /payment/familia/webhook é CSRF-exempt (ver bootstrap/app.php)
@@ -131,7 +118,7 @@ Route::post('/payment/familia/webhook', [FamilyPlanPaymentController::class, 'we
 Route::get('/payment/familia/simular/{id}', [FamilyPlanPaymentController::class, 'simulateSuccess'])->name('family.payment.simulate');
 
 // Pagamento GPO para planos familiares/empresariais/institucionais
-Route::get('/pagar-plano-gpo/{id}', [FamilyPlanPaymentController::class, 'showGpo'])->name('family.payment.gpo');
+Route::get('/pagar-plano-gpo/{id}', [FamilyPlanPaymentController::class, 'showGpo'])->middleware('signed')->name('family.payment.gpo');
 Route::get('/pagar-plano-gpo/{id}/status', [FamilyPlanPaymentController::class, 'gpoStatus'])->middleware('throttle:60,1')->name('family.payment.gpo.status');
 Route::get('/pagar-plano-gpo/{id}/confirmar', [FamilyPlanPaymentController::class, 'gpoConfirm'])->name('family.payment.gpo.confirm');
 Route::post('/pagar-plano-gpo/{id}/cancelar', [FamilyPlanPaymentController::class, 'gpoCancel'])->name('family.payment.gpo.cancel');

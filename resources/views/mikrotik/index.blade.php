@@ -586,7 +586,10 @@ function syncPlano(id, btn) {
             if (row) {
                 if (d.mikrotik_username) {
                     const syncTitle = d.mikrotik_synced_at ? 'Sync: ' + d.mikrotik_synced_at : '';
-                    row.cells[4].innerHTML = '<code title="' + syncTitle + '">' + d.mikrotik_username + '</code>';
+                    const code = document.createElement('code');
+                    code.title = syncTitle;
+                    code.textContent = d.mikrotik_username;
+                    row.cells[4].replaceChildren(code);
                 }
             }
         } else {

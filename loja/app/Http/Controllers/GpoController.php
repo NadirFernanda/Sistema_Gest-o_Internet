@@ -39,8 +39,10 @@ class GpoController extends Controller
     /**
      * Solicita token de compra ao GPO e apresenta o iframe de pagamento.
      */
-    public function show(AutovendaOrder $order)
+    public function show(Request $request, AutovendaOrder $order)
     {
+        abort_unless(app(\App\Support\AutovendaOrderAccess::class)->allows($request, $order), 403);
+
         if ($order->isPaid()) {
             return redirect()->away(URL::signedRoute('store.checkout.confirm', ['order' => $order->id]));
         }
@@ -141,11 +143,6 @@ class GpoController extends Controller
         }
 
         $order->refresh();
-
-        // Regista o ID da ordem na sessão para que apenas esta sessão possa
-        // fazer polling do estado e receber o código WiFi (protege contra IDOR).
-        $allowed = array_unique(array_merge(session('gpo_order_ids', []), [$order->id]));
-        session(['gpo_order_ids' => $allowed]);
 
         return view('store.pagamento-gpo', compact('order', 'iframeUrl'));
     }
@@ -461,9 +458,9 @@ class GpoController extends Controller
      * Endpoint JSON para polling do estado da ordem (usado pelo JavaScript da view).
      * Apenas a sessão que iniciou o pagamento pode consultar o estado — previne IDOR.
      */
-    public function status(AutovendaOrder $order)
+    public function status(Request $request, AutovendaOrder $order)
     {
-        if (! in_array($order->id, session('gpo_order_ids', []), true)) {
+        if (! app(\App\Support\AutovendaOrderAccess::class)->allows($request, $order)) {
             return response()->json(['error' => 'acesso negado'], 403);
         }
 

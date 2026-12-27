@@ -148,8 +148,8 @@ class FamilyPlanPaymentController extends Controller
 
         // Regista o ID do pedido na sessão para que apenas esta sessão possa
         // fazer polling e cancelar — previne IDOR em gpoStatus e gpoCancel.
-        $allowed = array_unique(array_merge(session('family_gpo_ids', []), [$id]));
-        session(['family_gpo_ids' => $allowed]);
+        $allowed = array_unique(array_merge(session('family_owned_payment_ids', []), [$id]));
+        session(['family_owned_payment_ids' => $allowed]);
 
         // Gerar ou reutilizar referência GPO (FAM{id}{4random}, max 15 chars)
         $reference = $familyRequest->gpo_reference;
@@ -180,7 +180,7 @@ class FamilyPlanPaymentController extends Controller
      */
     public function gpoStatus(int $id)
     {
-        if (! in_array($id, session('family_gpo_ids', []), true)) {
+        if (! in_array($id, session('family_owned_payment_ids', []), true)) {
             return response()->json(['error' => 'acesso negado'], 403);
         }
 
@@ -203,6 +203,7 @@ class FamilyPlanPaymentController extends Controller
      */
     public function gpoConfirm(int $id)
     {
+        abort_unless(in_array($id, session('family_owned_payment_ids', []), true), 403);
         $familyRequest = FamilyPlanRequest::findOrFail($id);
         return view('pages.pagar-plano', compact('familyRequest'));
     }
@@ -214,12 +215,18 @@ class FamilyPlanPaymentController extends Controller
      */
     public function gpoCancel(int $id)
     {
-        if (! in_array($id, session('family_gpo_ids', []), true)) {
+        if (! in_array($id, session('family_owned_payment_ids', []), true)) {
             abort(403, 'Não tem permissão para cancelar este pedido.');
         }
 
         $familyRequest = FamilyPlanRequest::findOrFail($id);
-        $familyRequest->update(['status' => FamilyPlanRequest::STATUS_CANCELLED]);
+        $cancelled = FamilyPlanRequest::whereKey($id)
+            ->where('status', FamilyPlanRequest::STATUS_AWAITING_PAYMENT)
+            ->update(['status' => FamilyPlanRequest::STATUS_CANCELLED]);
+        abort_unless($cancelled === 1, 409);
+        session(['family_owned_payment_ids' => array_values(array_filter(
+            session('family_owned_payment_ids', []), fn ($allowedId) => (int) $allowedId !== $id
+        ))]);
 
         return redirect()->route('family.request.show', [
             'plan_id'    => $familyRequest->plan_id,

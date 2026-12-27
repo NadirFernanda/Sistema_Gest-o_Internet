@@ -24,7 +24,8 @@ class CustomerAccountController extends Controller
      */
     public function index(Request $request)
     {
-        $email = $request->session()->get('customer_email');
+        $email = $request->session()->get('customer_email_verified') === true
+            ? $request->session()->get('customer_email') : null;
 
         // OTP pending state (email submitted, code not yet verified)
         $otpEmail   = $request->session()->get('account_otp_email');
@@ -80,7 +81,7 @@ class CustomerAccountController extends Controller
         $request->session()->put('account_otp_expires_at', now()->addMinutes(self::OTP_TTL)->toIso8601String());
         $request->session()->put('account_otp_attempts',   0);
         // Invalidate any previous authenticated session
-        $request->session()->forget('customer_email');
+        $request->session()->forget(['customer_email', 'customer_email_verified']);
 
         return redirect()->route('account.index')
             ->with('status', 'Enviámos um código de 6 dígitos para ' . $email . '. Verifique a sua caixa de entrada (e o spam).');
@@ -131,20 +132,22 @@ class CustomerAccountController extends Controller
         $request->session()->forget(['account_otp_email', 'account_otp_code', 'account_otp_expires_at', 'account_otp_attempts']);
         $request->session()->regenerate();
         $request->session()->put('customer_email', $sessionEmail);
+        $request->session()->put('customer_email_verified', true);
 
         return redirect()->route('account.index');
     }
 
     public function logout(Request $request)
     {
-        $request->session()->forget(['customer_email', 'account_otp_email', 'account_otp_code', 'account_otp_expires_at', 'account_otp_attempts']);
+        $request->session()->forget(['customer_email', 'customer_email_verified', 'account_otp_email', 'account_otp_code', 'account_otp_expires_at', 'account_otp_attempts']);
 
         return redirect()->route('account.index');
     }
 
     public function resendEmail(Request $request, AutovendaOrder $order)
     {
-        $currentEmail = $request->session()->get('customer_email');
+        $currentEmail = $request->session()->get('customer_email_verified') === true
+            ? $request->session()->get('customer_email') : null;
 
         if (!$currentEmail || $order->customer_email !== $currentEmail) {
             abort(403, 'Esta compra não pertence ao email atualmente selecionado.');
@@ -169,7 +172,8 @@ class CustomerAccountController extends Controller
 
     public function openWhatsapp(Request $request, AutovendaOrder $order)
     {
-        $currentEmail = $request->session()->get('customer_email');
+        $currentEmail = $request->session()->get('customer_email_verified') === true
+            ? $request->session()->get('customer_email') : null;
 
         if (!$currentEmail || $order->customer_email !== $currentEmail) {
             abort(403, 'Esta compra não pertence ao email atualmente selecionado.');

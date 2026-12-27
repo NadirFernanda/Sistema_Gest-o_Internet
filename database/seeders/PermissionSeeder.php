@@ -24,6 +24,8 @@ class PermissionSeeder extends Seeder
             'cobrancas.view', 'cobrancas.create', 'cobrancas.edit', 'cobrancas.delete', 'cobrancas.export',
             // Estoque
             'estoque.view', 'estoque.edit', 'estoque.delete',
+            // Catálogo de venda
+            'catalogo.view', 'catalogo.edit', 'catalogo.delete',
             // Relatórios
             'relatorios.view',
         ];
@@ -47,6 +49,7 @@ class PermissionSeeder extends Seeder
                 'clientes.view','clientes.create','clientes.edit',
                 'planos.view','planos.create','planos.edit',
                 'cobrancas.view','cobrancas.create','cobrancas.edit','cobrancas.export',
+                'catalogo.view','catalogo.edit',
                 'relatorios.view',
             ];
             $gestor->givePermissionTo($gestorPerms);
@@ -58,6 +61,7 @@ class PermissionSeeder extends Seeder
                 'planos.view',
                 'cobrancas.view','cobrancas.create',
                 'estoque.view',
+                'catalogo.view',
             ];
             $colab->givePermissionTo($colabPerms);
         }
@@ -66,6 +70,7 @@ class PermissionSeeder extends Seeder
             $socio->syncPermissions(array_values(array_filter($permissions, fn ($permission) =>
                 !str_starts_with($permission, 'users.') &&
                 !str_starts_with($permission, 'estoque.') &&
+                !str_starts_with($permission, 'catalogo.') &&
                 $permission !== 'relatorios.view'
             )));
         }

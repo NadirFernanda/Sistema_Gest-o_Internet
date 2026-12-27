@@ -864,7 +864,7 @@ function carregarSecrets() {
     .then(({ ok, data: secrets }) => {
         if (!ok || !Array.isArray(secrets)) {
             const msg = (typeof secrets === 'object' && secrets.error) ? secrets.error : 'Resposta inválida do servidor.';
-            list.innerHTML = `<span style="color:#c0392b;font-size:0.82rem;">⚠ ${msg}</span>`;
+            list.textContent = '⚠ ' + msg;
             return;
         }
         if (secrets.length === 0) {
@@ -941,12 +941,15 @@ function verScheduler(siteId, horarios) {
                 <td style="padding:6px 10px;">${esc(r.interval || '—')}</td>
                 <td style="padding:6px 10px;font-family:monospace;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.on_event)}">${esc(r.on_event)}</td>
                 <td style="padding:6px 10px;">
-                    <button onclick="removerRegraScheduler(${siteId}, '${esc(r.id)}', this)"
+                    <button type="button" class="remove-scheduler-rule" data-rule-id="${esc(r.id)}"
                         style="background:#e05a4f;color:#fff;border:none;border-radius:5px;padding:3px 10px;font-size:.8rem;font-weight:700;cursor:pointer;">Remover</button>
                 </td></tr>`;
         });
         html += '</tbody></table>';
         rulesDiv.innerHTML = (rulesDiv.innerHTML || '') + html;
+        rulesDiv.querySelectorAll('.remove-scheduler-rule').forEach(btn => {
+            btn.addEventListener('click', () => removerRegraScheduler(siteId, btn.dataset.ruleId, btn));
+        });
     })
     .catch(() => {
         loading.style.display = 'none';
@@ -975,7 +978,7 @@ function removerRegraScheduler(siteId, ruleId, btn) {
 }
 
 function esc(s) {
-    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 </script>
 @endpush

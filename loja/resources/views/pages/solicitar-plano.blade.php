@@ -1,7 +1,7 @@
 {{--
     CHECKOUT — PLANOS FAMILIARES & EMPRESARIAIS
     ═══════════════════════════════════════════
-    Fluxo: telefone → pesquisa no SG → confirmar → pagar (GPO/EMIS).
+    Fluxo: identificação → verificação no servidor → pagar (GPO/EMIS).
 --}}
 @extends('layouts.app')
 
@@ -468,8 +468,8 @@
 
     {{-- Form ── ── ── ── ── ── ── ── ── ── ── ── --}}
     <div class="co-form-body">
-      <h2 class="co-form-title">Verificar o seu número</h2>
-      <p class="co-form-sub">Introduza o número com que se registou na AngolaWiFi para confirmar o seu acesso.</p>
+      <h2 class="co-form-title">Os seus dados</h2>
+      <p class="co-form-sub">Introduza o número com que se registou na AngolaWiFi e os dados para o pedido.</p>
 
       @if ($errors->any())
         <div class="co-errors">
@@ -489,66 +489,32 @@
         <input type="hidden" name="plan_preco"      value="{{ $plan['preco'] ?? '' }}">
         <input type="hidden" name="plan_ciclo"      value="{{ $plan['ciclo'] ?? '' }}">
         <input type="hidden" name="payment_method"  value="gpo">
-        <input type="hidden" id="hName"  name="customer_name"  value="{{ old('customer_name') }}">
-        <input type="hidden" id="hEmail" name="customer_email" value="{{ old('customer_email') }}">
-        <input type="hidden" id="hNif"   name="customer_nif"   value="{{ old('customer_nif') }}">
-
-        {{-- Phone input --}}
+        <label class="co-phone-hint" for="customer_name">Nome completo</label>
         <div class="co-phone-group">
-          <span class="co-phone-prefix">📱</span>
+          <input type="text" id="customer_name" name="customer_name"
+            value="{{ old('customer_name') }}" required maxlength="255"
+            autocomplete="name" class="co-phone-input">
+        </div>
+        <label class="co-phone-hint" for="customer_email">E-mail para confirmação (opcional)</label>
+        <div class="co-phone-group">
+          <input type="email" id="customer_email" name="customer_email"
+            value="{{ old('customer_email') }}" maxlength="255"
+            autocomplete="email" class="co-phone-input">
+        </div>
+        <label class="co-phone-hint" for="customer_nif">NIF (opcional)</label>
+        <div class="co-phone-group">
+          <input type="text" id="customer_nif" name="customer_nif"
+            value="{{ old('customer_nif') }}" maxlength="50" class="co-phone-input">
+        </div>
+        <label class="co-phone-hint" for="customer_phone">Número de telefone registado</label>
+        <div class="co-phone-group">
           <input type="tel" id="customer_phone" name="customer_phone"
             value="{{ old('customer_phone') }}" required
             placeholder="9XX XXX XXX" autocomplete="tel"
             class="co-phone-input">
         </div>
-        <p class="co-phone-hint">Ex: 923 000 000 — mesmo número que usou para se registar</p>
-
-        <button type="button" id="lookupBtn" class="co-search-btn">
-          <svg id="lookupSpinner" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          <span id="lookupBtnText">Verificar número</span>
-        </button>
-
-        {{-- Confirmed --}}
-        <div id="stepConfirm" style="display:none;">
-          <div class="co-confirm-card">
-            <div class="co-confirm-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div style="flex:1;min-width:0;">
-              <div class="co-confirm-name" id="confirmName"></div>
-              <div class="co-confirm-sub">Conta verificada com sucesso</div>
-            </div>
-            <button type="button" class="co-change-btn" id="changeBtn">Alterar</button>
-          </div>
-
-          <button type="submit" id="submitBtn" class="co-pay-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            Pagar agora
-          </button>
-        </div>
-
-        {{-- Not found --}}
-        <div id="notFoundBanner" style="display:none;" class="co-banner co-banner--warn">
-          <strong>Número não registado</strong>
-          Os planos familiares e empresariais são exclusivos para clientes já instalados.
-          <a href="/agendar-instalacao" class="co-banner-cta">Agendar instalação →</a>
-        </div>
-
-        {{-- Plan mismatch --}}
-        <div id="mismatchBanner" style="display:none;" class="co-banner co-banner--error">
-          <strong>Plano incompatível</strong>
-          Este número está associado ao <span id="mismatchPlanName">seu plano actual</span>.
-          Não é possível pagar um plano diferente do que tem contratado.
-          <span style="display:block;margin-top:.25rem;font-size:.8rem;opacity:.85;">Para alterar o seu plano, contacte o suporte.</span>
-        </div>
-
-        {{-- Error --}}
-        <div id="errorBanner" style="display:none;" class="co-banner co-banner--error">
-          <strong>Não foi possível verificar o número</strong>
-          <span id="errorDetail"></span>
-          <button type="button" id="retryBtn" class="co-retry-btn">Tentar novamente</button>
-        </div>
-
+        <p class="co-phone-hint">Introduza os seus dados. O sistema verificará o número e o plano ao submeter o pedido.</p>
+        <button type="submit" id="submitBtn" class="co-pay-btn">Continuar para pagamento</button>
       </form>
     </div>
 
@@ -556,123 +522,3 @@
 </div>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-(function () {
-  var phoneInput     = document.getElementById('customer_phone');
-  var lookupBtn      = document.getElementById('lookupBtn');
-  var lookupText     = document.getElementById('lookupBtnText');
-  var lookupSpin     = document.getElementById('lookupSpinner');
-  var stepConfirm    = document.getElementById('stepConfirm');
-  var confirmName    = document.getElementById('confirmName');
-  var changeBtn      = document.getElementById('changeBtn');
-  var notFoundBanner = document.getElementById('notFoundBanner');
-  var mismatchBanner = document.getElementById('mismatchBanner');
-  var mismatchPlanName = document.getElementById('mismatchPlanName');
-  var errorBanner    = document.getElementById('errorBanner');
-  var errorDetail    = document.getElementById('errorDetail');
-  var retryBtn       = document.getElementById('retryBtn');
-  var hName          = document.getElementById('hName');
-  var hEmail         = document.getElementById('hEmail');
-  var hNif           = document.getElementById('hNif');
-  var lookupUrl      = '{{ route('family.request.lookup') }}';
-  var pagePlanId     = '{{ $plan["id"] }}';
-
-  var verified = false;
-
-  function hideAll() {
-    stepConfirm.style.display    = 'none';
-    notFoundBanner.style.display = 'none';
-    mismatchBanner.style.display = 'none';
-    errorBanner.style.display    = 'none';
-    hName.value = hEmail.value = hNif.value = '';
-    verified = false;
-  }
-
-  function setLoading(on) {
-    lookupBtn.disabled = on;
-    lookupText.style.display = on ? 'none'   : 'inline';
-    lookupSpin.style.display = on ? 'inline' : 'none';
-    if (on) lookupSpin.classList.add('co-spinning');
-    else    lookupSpin.classList.remove('co-spinning');
-  }
-
-  function doLookup() {
-    var phone = phoneInput.value.replace(/[\s\-().+]/g, '');
-    if (phone.length < 9) { phoneInput.focus(); return; }
-
-    setLoading(true);
-    hideAll();
-
-    var csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
-    fetch(lookupUrl, {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-        'X-CSRF-TOKEN': csrfToken,
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: 'phone=' + encodeURIComponent(phone)
-    })
-    .then(function (res) { return res.text(); })
-    .then(function (rawText) {
-      var data;
-      try { data = JSON.parse(rawText); }
-      catch (_) {
-        errorDetail.textContent = 'Erro do servidor (código ' + status + ').';
-        errorBanner.style.display = 'flex';
-        return;
-      }
-
-      if (data.found) {
-        // Verifica se o plano solicitado corresponde ao plano actual do cliente
-        if (data.current_plan_id && String(data.current_plan_id) !== String(pagePlanId)) {
-          var planLabel = data.current_plan_name ? '"' + data.current_plan_name + '"' : 'plano actual';
-          mismatchPlanName.textContent = planLabel;
-          mismatchBanner.style.display = 'block';
-          return;
-        }
-        hName.value  = data.name  || '';
-        hEmail.value = data.email || '';
-        hNif.value   = data.nif   || '';
-        confirmName.textContent = data.name || 'Cliente verificado';
-        stepConfirm.style.display = 'block';
-        verified = true;
-      } else {
-        notFoundBanner.style.display = 'block';
-      }
-    })
-    .catch(function () {
-      errorDetail.textContent = 'Sem ligação ao servidor. Verifique a sua rede.';
-      errorBanner.style.display = 'flex';
-    })
-    .finally(function () { setLoading(false); });
-  }
-
-  lookupBtn.addEventListener('click', doLookup);
-  retryBtn.addEventListener('click', doLookup);
-
-  phoneInput.addEventListener('blur', function () {
-    if (this.value.replace(/[\s\-().+]/g, '').length >= 9) doLookup();
-  });
-
-  phoneInput.addEventListener('input', function () {
-    if (verified) hideAll();
-  });
-
-  changeBtn.addEventListener('click', function () {
-    hideAll();
-    phoneInput.value = '';
-    phoneInput.focus();
-  });
-
-  document.getElementById('planForm').addEventListener('submit', function (e) {
-    if (!verified) { e.preventDefault(); doLookup(); }
-  });
-
-  if (phoneInput.value.replace(/[\s\-().+]/g, '').length >= 9) doLookup();
-})();
-</script>
-@endpush

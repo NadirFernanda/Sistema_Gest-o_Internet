@@ -424,10 +424,10 @@
           <p style="font-size:.88rem;color:#64748b;line-height:1.6;">O código está a ser processado. Se não aparecer em breve, contacte o suporte AngolaWiFi.</p>
         @endif
 
-        @if(!empty($accountCreated))
+        @if(!empty($order->customer_email))
           <div class="cc-account-banner">
-            Conta criada com sucesso — aceda ao histórico das suas compras em
-            <a href="{{ route('account.index') }}">Minha Conta</a>.
+            Consulte o histórico em <a href="{{ route('account.index') }}">Minha Conta</a>.
+            Para entrar, confirme o código enviado para o seu e-mail.
           </div>
         @endif
       </div>

@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
  * ═════════════════════════
  * Endpoints consumed by the loja for client lookup and plan window management.
  *
- * GET  /api/cliente-lookup?phone=...  → find client by phone, return name/email/nif
+ * GET  /api/cliente-lookup?phone=...  → token-protected lookup by complete phone
  * POST /api/janela-autovenda          → find/create client, extend/create plan window
  *
  * POST /api/janela-autovenda
@@ -28,7 +28,7 @@ class AutovendaJanelaController extends Controller
 {
     /**
      * Lookup a client by phone number — used by the loja form to pre-fill fields.
-     * Returns name/email/nif from the most recently active client record, if found.
+     * Returns name/email and plan details to the authenticated loja server.
      *
      * GET /api/cliente-lookup?phone=9XXXXXXXX
      */
@@ -36,27 +36,20 @@ class AutovendaJanelaController extends Controller
     {
         $phone = preg_replace('/\D/', '', $request->query('phone', ''));
 
-        if (mb_strlen($phone) < 7) {
+        if (! preg_match('/^(?:244)?9[0-9]{8}$/D', $phone)) {
             return response()->json(['found' => false], 400);
         }
 
-        // Strip all non-digit chars from the stored contato before comparing,
-        // so numbers stored as "923 883 971" or "+244923883971" are still found.
+        // Match the complete local number, with or without Angola's country code.
         $cliente = Cliente::whereRaw(
-                "REPLACE(REPLACE(REPLACE(REPLACE(contato, ' ', ''), '-', ''), '.', ''), '+', '') LIKE ?",
-                ['%' . $phone . '%']
+                "substr(REPLACE(REPLACE(REPLACE(REPLACE(contato, ' ', ''), '-', ''), '.', ''), '+', ''), -9) = ?",
+                [substr($phone, -9)]
             )
             ->orderByDesc('created_at')
-            ->first(['id', 'nome', 'email', 'bi']);
+            ->first(['id', 'nome', 'email']);
 
         if (! $cliente) {
             return response()->json(['found' => false]);
-        }
-
-        // Only return bi if it looks like a real NIF (not a LOJA: hash placeholder)
-        $nif = null;
-        if (! empty($cliente->bi) && ! str_starts_with($cliente->bi, 'LOJA:')) {
-            $nif = $cliente->bi;
         }
 
         // Return the client's current active plan so the loja can prevent plan mismatches (fraud)

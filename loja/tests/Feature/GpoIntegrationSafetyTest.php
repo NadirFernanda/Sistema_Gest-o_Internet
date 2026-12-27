@@ -73,7 +73,8 @@ class GpoIntegrationSafetyTest extends TestCase
         $order = $this->pendingOrder('AW310TEST');
         WifiCode::create(['code' => 'WIFI-TEST-001', 'plan_id' => 'daily', 'status' => WifiCode::STATUS_AVAILABLE]);
 
-        $this->get(route('gpo.show', $order))->assertOk()->assertSee('purchase-token');
+        $this->withSession(['checkout_owned_order_ids' => [$order->id]])
+            ->get(route('gpo.show', $order))->assertOk()->assertSee('purchase-token');
         $request = Http::recorded()->first()[0];
         $callbackUrl = $request['callbackUrl'];
         $reference = $order->fresh()->payment_reference;
@@ -145,7 +146,7 @@ class GpoIntegrationSafetyTest extends TestCase
         $this->assertSame(AutovendaOrder::STATUS_PAID, $order->fresh()->status);
         $this->assertSame('WIFI-TEST-001', $order->fresh()->wifi_code);
         $this->assertSame(1, WifiCode::where('status', WifiCode::STATUS_USED)->count());
-        $this->withSession(['gpo_order_ids' => [$order->id]])
+        $this->withSession(['checkout_owned_order_ids' => [$order->id]])
             ->getJson(route('gpo.status', $order))
             ->assertOk()
             ->assertJsonPath('is_paid', true)
@@ -196,7 +197,7 @@ class GpoIntegrationSafetyTest extends TestCase
             'payment_method' => AutovendaOrder::METHOD_GPO,
         ]);
 
-        $response = $this->get(route('gpo.show', $order))
+        $response = $this->withSession(['checkout_owned_order_ids' => [$order->id]])->get(route('gpo.show', $order))
             ->assertOk()
             ->assertSee('purchase-token')
             ->assertHeader('Content-Security-Policy')
@@ -251,7 +252,8 @@ class GpoIntegrationSafetyTest extends TestCase
             'payment_method' => AutovendaOrder::METHOD_GPO,
         ]);
 
-        $this->get(route('gpo.show', $order))->assertOk()->assertSee('first-token');
+        $this->withSession(['checkout_owned_order_ids' => [$order->id]])
+            ->get(route('gpo.show', $order))->assertOk()->assertSee('first-token');
         $firstReference = $order->fresh()->payment_reference;
         $this->travel(6)->minutes();
         $this->get(route('gpo.show', $order))->assertOk()->assertSee('second-token');

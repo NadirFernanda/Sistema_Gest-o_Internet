@@ -141,7 +141,8 @@ class SolAdvertisingEmbedTest extends TestCase
             'payment_method' => AutovendaOrder::METHOD_GPO,
         ]);
 
-        $payment = $this->get(route('gpo.show', $order))->assertOk();
+        $payment = $this->withSession(['checkout_owned_order_ids' => [$order->id]])
+            ->get(route('gpo.show', $order))->assertOk();
         $payment->assertHeader('X-Frame-Options', 'DENY');
         $this->assertSame(1, count($payment->headers->all('content-security-policy')));
         $this->assertStringContainsString(

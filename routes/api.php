@@ -25,9 +25,9 @@ Route::get('/stats/active-clients', function () {
 // Public catalog of equipment for sale (used by the loja equipment page)
 Route::get('/equipment-catalog', [\App\Http\Controllers\PublicEquipmentCatalogController::class, 'index']);
 
-// Client lookup by phone — read-only, public (no token required).
-// Used by the loja checkout form to pre-fill fields for returning customers.
-Route::get('/cliente-lookup', [\App\Http\Controllers\AutovendaJanelaController::class, 'lookup'])->middleware('throttle:30,1');
+// Client lookup is only used server-to-server by the loja.
+Route::get('/cliente-lookup', [\App\Http\Controllers\AutovendaJanelaController::class, 'lookup'])
+    ->middleware([\App\Http\Middleware\VerifyApiToken::class, 'throttle:30,1']);
 
 // Loja autovenda: create/extend client plan window after payment confirmation
 // Called by the loja webhook after GPO payment is confirmed.

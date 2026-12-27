@@ -65,87 +65,13 @@ class FamilyPlanRequestController extends Controller
     }
 
     /**
-     * Pesquisa dados de um cliente anterior pelo número de telefone.
-     * Usado pelo formulário de checkout para pré-preenchimento via JS.
-     * Devolve apenas nome, e-mail e NIF — nunca histórico de pedidos.
-     *
-     * GET /checkout/lookup?phone=9XXXXXXXX
-     */
-    public function lookup(Request $request)
-    {
-        Log::info('lookup: chamado', ['phone' => $request->input('phone', '?'), 'ip' => $request->ip()]);
-        // Always return JSON — wrapping everything ensures no HTML error leaks to the JS caller.
-        try {
-            // Strip non-digit characters and require a full phone number (9+ digits)
-            // to prevent partial-number fishing that could leak customer PII.
-            $phone = preg_replace('/\D/', '', $request->input('phone', ''));
-
-            if (mb_strlen($phone) < 9) {
-                return response()->json(['found' => false]);
-            }
-
-            // ── 1. Pesquisa local (pedidos anteriores na loja) ────────────────
-            // LIKE search strips stored formatting (spaces/dashes) via SQL REPLACE
-            // so "923 883 971" and "923883971" are treated as the same number.
-            $phonePattern = ['%' . $phone . '%'];
-            $phoneRaw     = "REPLACE(REPLACE(customer_phone, ' ', ''), '-', '') LIKE ?";
-
-            $record = FamilyPlanRequest::whereRaw($phoneRaw, $phonePattern)
-                ->whereIn('status', [
-                    FamilyPlanRequest::STATUS_ACTIVATED,
-                    FamilyPlanRequest::STATUS_PENDING,
-                    FamilyPlanRequest::STATUS_AWAITING_PAYMENT,
-                ])
-                ->orderByDesc('created_at')
-                ->first(['customer_name', 'customer_email', 'customer_nif']);
-
-            // Current plan from the most recently activated local order
-            $localCurrentPlanId = FamilyPlanRequest::whereRaw($phoneRaw, $phonePattern)
-                ->where('status', FamilyPlanRequest::STATUS_ACTIVATED)
-                ->orderByDesc('created_at')
-                ->value('plan_id');
-
-            if ($record) {
-                return response()->json([
-                    'found'           => true,
-                    'name'            => $record->customer_name,
-                    'email'           => $record->customer_email ?? '',
-                    'source'          => 'loja',
-                    'current_plan_id' => $localCurrentPlanId,
-                ]);
-            }
-
-            // ── 2. Fallback: pesquisa no SG (clientes pré-existentes antes da loja) ──
-            $sgResult = app(StoreProxyController::class)->lookupClienteSG($phone);
-
-            if (! empty($sgResult['found'])) {
-                return response()->json([
-                    'found'             => true,
-                    'name'              => $sgResult['name']  ?? '',
-                    'email'             => $sgResult['email'] ?? '',
-                    'source'            => 'sg',
-                    'current_plan_id'   => $sgResult['current_plan_id']  ?? null,
-                    'current_plan_name' => $sgResult['current_plan_name'] ?? null,
-                ]);
-            }
-
-            return response()->json(['found' => false]);
-
-        } catch (\Throwable $e) {
-            Log::warning('FamilyPlanRequest lookup error: ' . $e->getMessage(), [
-                'phone' => substr(preg_replace('/\D/', '', $request->query('phone', '')), 0, 4) . '***',
-            ]);
-            return response()->json(['found' => false, 'error' => true], 200);
-        }
-    }
-
-    /**
      * Processa o formulário de checkout do plano familiar/empresarial.
      * APENAS regista o pedido e redireciona para a página de pagamento.
      * A activação no SG ocorre DEPOIS do pagamento, via webhook do gateway.
      */
     public function store(Request $request)
     {
+        $request->merge(['customer_phone' => preg_replace('/\D/', '', (string) $request->input('customer_phone', ''))]);
         $validated = $request->validate([
             'plan_id'        => 'required|string|max:100',
             'plan_name'      => 'required|string|max:255',
@@ -153,7 +79,7 @@ class FamilyPlanRequestController extends Controller
             'plan_ciclo'     => 'nullable|integer|min:1',
             'customer_name'  => 'required|string|max:255',
             'customer_email' => 'nullable|email|max:255',
-            'customer_phone' => 'required|string|max:50',
+            'customer_phone' => ['required', 'regex:/^(244)?9[0-9]{8}$/'],
             'customer_nif'   => 'nullable|string|max:50',
             'payment_method' => 'required|in:' . FamilyPlanRequest::METHOD_GPO,
         ]);
@@ -207,10 +133,10 @@ class FamilyPlanRequestController extends Controller
         // ── Verifica se o cliente já existe (loja local ou SG) ──────────────────
         // Planos familiares/empresariais são exclusivos para clientes já instalados.
         // Novos clientes devem contactar para agendar a instalação física primeiro.
-        $phone = preg_replace('/\D/', '', $validated['customer_phone']);
+        $phone = substr($validated['customer_phone'], -9);
         $customerExists = FamilyPlanRequest::whereRaw(
-                "REPLACE(REPLACE(customer_phone, ' ', ''), '-', '') LIKE ?",
-                ['%' . $phone . '%']
+                "substr(REPLACE(REPLACE(REPLACE(customer_phone, ' ', ''), '-', ''), '+', ''), -9) = ?",
+                [$phone]
             )
             ->whereIn('status', [
                 FamilyPlanRequest::STATUS_ACTIVATED,
@@ -249,8 +175,8 @@ class FamilyPlanRequestController extends Controller
 
         // 1. Verificar registos locais (mais recente activado)
         $localActivatedPlanId = FamilyPlanRequest::whereRaw(
-                "REPLACE(REPLACE(customer_phone, ' ', ''), '-', '') LIKE ?",
-                ['%' . $phone . '%']
+                "substr(REPLACE(REPLACE(REPLACE(customer_phone, ' ', ''), '-', ''), '+', ''), -9) = ?",
+                [$phone]
             )
             ->where('status', FamilyPlanRequest::STATUS_ACTIVATED)
             ->orderByDesc('created_at')
@@ -269,6 +195,9 @@ class FamilyPlanRequestController extends Controller
                 Log::warning('FamilyPlanRequest store: não foi possível verificar plano actual do cliente', [
                     'phone' => substr($phone, 0, 4) . '***',
                 ]);
+                return redirect()->back()
+                    ->withInput()
+                    ->withErrors(['customer_phone' => 'Não foi possível verificar o seu plano de momento. Tente novamente mais tarde.']);
             }
         }
 
@@ -305,7 +234,7 @@ class FamilyPlanRequestController extends Controller
 
         // GPO: redireciona para a página de pagamento online (iframe EMIS)
         if ($validated['payment_method'] === FamilyPlanRequest::METHOD_GPO) {
-            return redirect()->route('family.payment.gpo', $requestRecord->id);
+            return redirect()->to(URL::signedRoute('family.payment.gpo', ['id' => $requestRecord->id]));
         }
 
         return redirect()->to(URL::signedRoute('family.payment.show', ['id' => $requestRecord->id]));

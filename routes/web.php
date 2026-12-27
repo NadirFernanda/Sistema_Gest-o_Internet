@@ -236,25 +236,26 @@ Route::get('/files/download/{encoded}', [\App\Http\Controllers\FileDownloadContr
 
 // Rotas de Estoque de Equipamentos
 Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->group(function () {
-    Route::get('/estoque-equipamentos', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'index'])->name('estoque_equipamentos.index');
-    Route::get('/estoque-equipamentos/create', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'create'])->name('estoque_equipamentos.create');
-    Route::post('/estoque-equipamentos', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'store'])->name('estoque_equipamentos.store');
+    $permission = \Spatie\Permission\Middleware\PermissionMiddleware::class;
+    Route::get('/estoque-equipamentos', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'index'])->name('estoque_equipamentos.index')->middleware($permission . ':estoque.view');
+    Route::get('/estoque-equipamentos/create', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'create'])->name('estoque_equipamentos.create')->middleware($permission . ':estoque.edit');
+    Route::post('/estoque-equipamentos', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'store'])->name('estoque_equipamentos.store')->middleware($permission . ':estoque.edit');
 
-    Route::get('/estoque-equipamentos/{equipamento}/edit', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'edit'])->name('estoque_equipamentos.edit');
-    Route::put('/estoque-equipamentos/{equipamento}', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'update'])->name('estoque_equipamentos.update');
-    Route::delete('/estoque-equipamentos/{equipamento}', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'destroy'])->name('estoque_equipamentos.destroy');
+    Route::get('/estoque-equipamentos/{equipamento}/edit', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'edit'])->name('estoque_equipamentos.edit')->middleware($permission . ':estoque.edit');
+    Route::put('/estoque-equipamentos/{equipamento}', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'update'])->name('estoque_equipamentos.update')->middleware($permission . ':estoque.edit');
+    Route::delete('/estoque-equipamentos/{equipamento}', [\App\Http\Controllers\EstoqueEquipamentoController::class, 'destroy'])->name('estoque_equipamentos.destroy')->middleware($permission . ':estoque.delete');
     // ExportaÃ§Ã£o especÃ­fica do estoque de equipamentos
     Route::get('/estoque-equipamentos/export', function() {
         $equipamentos = \App\Models\EstoqueEquipamento::orderBy('nome')->get();
         return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\EstoqueEquipamentosExport($equipamentos), 'estoque_equipamentos.xlsx');
-    })->name('estoque_equipamentos.export');
+    })->name('estoque_equipamentos.export')->middleware($permission . ':estoque.view');
 
     // Vincular equipamentos do estoque a clientes
-    Route::get('/clientes/{cliente}/vincular-equipamento', [\App\Http\Controllers\ClienteEquipamentoController::class, 'create'])->name('cliente_equipamento.create');
-    Route::post('/clientes/{cliente}/vincular-equipamento', [\App\Http\Controllers\ClienteEquipamentoController::class, 'store'])->name('cliente_equipamento.store');
-    Route::get('/clientes/{cliente}/vincular-equipamento/{vinculo}/editar', [\App\Http\Controllers\ClienteEquipamentoController::class, 'edit'])->name('cliente_equipamento.edit');
-    Route::put('/clientes/{cliente}/vincular-equipamento/{vinculo}', [\App\Http\Controllers\ClienteEquipamentoController::class, 'update'])->name('cliente_equipamento.update');
-    Route::delete('/clientes/{cliente}/vincular-equipamento/{vinculo}', [\App\Http\Controllers\ClienteEquipamentoController::class, 'destroy'])->name('cliente_equipamento.destroy');
+    Route::get('/clientes/{cliente}/vincular-equipamento', [\App\Http\Controllers\ClienteEquipamentoController::class, 'create'])->name('cliente_equipamento.create')->middleware($permission . ':estoque.edit');
+    Route::post('/clientes/{cliente}/vincular-equipamento', [\App\Http\Controllers\ClienteEquipamentoController::class, 'store'])->name('cliente_equipamento.store')->middleware($permission . ':estoque.edit');
+    Route::get('/clientes/{cliente}/vincular-equipamento/{vinculo}/editar', [\App\Http\Controllers\ClienteEquipamentoController::class, 'edit'])->name('cliente_equipamento.edit')->middleware($permission . ':estoque.edit');
+    Route::put('/clientes/{cliente}/vincular-equipamento/{vinculo}', [\App\Http\Controllers\ClienteEquipamentoController::class, 'update'])->name('cliente_equipamento.update')->middleware($permission . ':estoque.edit');
+    Route::delete('/clientes/{cliente}/vincular-equipamento/{vinculo}', [\App\Http\Controllers\ClienteEquipamentoController::class, 'destroy'])->name('cliente_equipamento.destroy')->middleware($permission . ':estoque.delete');
     // Manual request to mark all client's equipamentos for return and notify client
     Route::post('/clientes/{cliente}/solicitar-devolucao', [\App\Http\Controllers\ClienteEquipamentoController::class, 'solicitarDevolucao'])
         ->name('cliente.solicitar_devolucao')
@@ -266,12 +267,12 @@ Route::middleware(['auth', \App\Http\Middleware\RestrictUserToSite::class])->gro
         ->middleware(\Spatie\Permission\Middleware\PermissionMiddleware::class . ':clientes.devolucao');
 
     // Catalogo de venda de equipamentos (loja)
-    Route::get('/catalog-equipamentos', [\App\Http\Controllers\CatalogEquipamentosController::class, 'index'])->name('catalog_equipamentos.index');
-    Route::get('/catalog-equipamentos/create', [\App\Http\Controllers\CatalogEquipamentosController::class, 'create'])->name('catalog_equipamentos.create');
-    Route::post('/catalog-equipamentos', [\App\Http\Controllers\CatalogEquipamentosController::class, 'store'])->name('catalog_equipamentos.store');
-    Route::get('/catalog-equipamentos/{catalog_equipamento}/edit', [\App\Http\Controllers\CatalogEquipamentosController::class, 'edit'])->name('catalog_equipamentos.edit')->whereNumber('catalog_equipamento');
-    Route::put('/catalog-equipamentos/{catalog_equipamento}', [\App\Http\Controllers\CatalogEquipamentosController::class, 'update'])->name('catalog_equipamentos.update')->whereNumber('catalog_equipamento');
-    Route::delete('/catalog-equipamentos/{catalog_equipamento}', [\App\Http\Controllers\CatalogEquipamentosController::class, 'destroy'])->name('catalog_equipamentos.destroy')->whereNumber('catalog_equipamento');
+    Route::get('/catalog-equipamentos', [\App\Http\Controllers\CatalogEquipamentosController::class, 'index'])->name('catalog_equipamentos.index')->middleware($permission . ':catalogo.view');
+    Route::get('/catalog-equipamentos/create', [\App\Http\Controllers\CatalogEquipamentosController::class, 'create'])->name('catalog_equipamentos.create')->middleware($permission . ':catalogo.edit');
+    Route::post('/catalog-equipamentos', [\App\Http\Controllers\CatalogEquipamentosController::class, 'store'])->name('catalog_equipamentos.store')->middleware($permission . ':catalogo.edit');
+    Route::get('/catalog-equipamentos/{catalog_equipamento}/edit', [\App\Http\Controllers\CatalogEquipamentosController::class, 'edit'])->name('catalog_equipamentos.edit')->whereNumber('catalog_equipamento')->middleware($permission . ':catalogo.edit');
+    Route::put('/catalog-equipamentos/{catalog_equipamento}', [\App\Http\Controllers\CatalogEquipamentosController::class, 'update'])->name('catalog_equipamentos.update')->whereNumber('catalog_equipamento')->middleware($permission . ':catalogo.edit');
+    Route::delete('/catalog-equipamentos/{catalog_equipamento}', [\App\Http\Controllers\CatalogEquipamentosController::class, 'destroy'])->name('catalog_equipamentos.destroy')->whereNumber('catalog_equipamento')->middleware($permission . ':catalogo.delete');
 });
 
 // Dev helper routes removed. For local testing use the `diagnose:stock` command and feature branches.

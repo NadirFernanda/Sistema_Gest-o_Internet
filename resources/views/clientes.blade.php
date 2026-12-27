@@ -215,7 +215,7 @@
                                 + '<td style="padding:6px 10px;">' + esc(r.interval || '—') + '</td>'
                                 + '<td style="padding:6px 10px;font-family:monospace;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + esc(r.on_event) + '">' + esc(r.on_event) + '</td>'
                                 + '<td style="padding:6px 10px;">'
-                                + '<button onclick="removerRegra(' + siteId + ',\'' + esc(r.id) + '\',this)" '
+                                + '<button type="button" class="remove-scheduler-rule" data-rule-id="' + esc(r.id) + '" '
                                 + 'style="background:#e05a4f;color:#fff;border:none;border-radius:6px;padding:4px 12px;font-size:.82rem;font-weight:700;cursor:pointer;">Remover</button>'
                                 + '</td></tr>';
                         });
@@ -224,6 +224,11 @@
                             html = '<div style="color:#aaa;font-size:.83rem;margin-bottom:8px;">Nenhuma regra exactamente neste horário. A mostrar todas as regras do router:</div>' + html;
                         }
                         rulesDiv.innerHTML = html;
+                        rulesDiv.querySelectorAll('.remove-scheduler-rule').forEach(function(btn) {
+                            btn.addEventListener('click', function() {
+                                removerRegra(siteId, btn.dataset.ruleId, btn);
+                            });
+                        });
                     })
                     .catch(function() {
                         loading.style.display = 'none';
@@ -262,7 +267,7 @@
                 }
 
                 function esc(s) {
-                    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+                    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
                 }
                 </script>
                 @endif

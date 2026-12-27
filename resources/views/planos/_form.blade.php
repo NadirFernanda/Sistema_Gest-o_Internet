@@ -430,6 +430,12 @@
     var usernameConf   = document.getElementById('usernameConflito');
     var planosActivos  = []; // cache dos planos carregados
 
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function (char) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+        });
+    }
+
     function verificarUsernameConflito() {
         var val = (usernameInput.value || '').trim().toLowerCase();
         if (!val || planosActivos.length === 0) { usernameConf.style.display = 'none'; return; }
@@ -462,9 +468,9 @@
 
                 // Mostrar aviso com lista de planos existentes
                 var linhas = ativos.map(function (p) {
-                    var label = p.localizacao ? p.nome + ' — ' + p.localizacao : p.nome;
-                    var user  = p.mikrotik_username ? ' <code style="background:#f0d9a8;padding:1px 6px;border-radius:4px;font-size:.82em;">' + p.mikrotik_username + '</code>' : '';
-                    var estado = '<span style="color:' + (p.estado === 'Ativo' ? '#1a6b3d' : '#922b21') + '">' + p.estado + '</span>';
+                    var label = p.localizacao ? escapeHtml(p.nome) + ' — ' + escapeHtml(p.localizacao) : escapeHtml(p.nome);
+                    var user  = p.mikrotik_username ? ' <code style="background:#f0d9a8;padding:1px 6px;border-radius:4px;font-size:.82em;">' + escapeHtml(p.mikrotik_username) + '</code>' : '';
+                    var estado = '<span style="color:' + (p.estado === 'Ativo' ? '#1a6b3d' : '#922b21') + '">' + escapeHtml(p.estado) + '</span>';
                     return '<li>' + label + ' · ' + estado + user + '</li>';
                 });
                 planosAlerta.innerHTML = '<strong>Este cliente já tem ' + ativos.length + ' plano(s):</strong><ul style="margin:6px 0 0;padding-left:18px;">' + linhas.join('') + '</ul><div style="margin-top:8px;font-size:.82rem;">Certifica-te de preencher a Localização e um Username PPPoE diferente para este novo plano.</div>';
