@@ -56,7 +56,7 @@ test('plan state filter requests the server and restores the colour classes', as
             const state = new URL(url, 'https://example.test').searchParams.get('estado');
             const data = state === 'Ativo' ? active : otherStates.includes(state)
                 ? [{ id: 300 + otherStates.indexOf(state), nome: `Plano ${state}`, estado: state,
-                    diasRestantes: 10, cliente: { nome: 'Cliente Estado' } }]
+                    diasRestantes: state === 'Cancelado' ? -20 : 10, cliente: { nome: 'Cliente Estado' } }]
                 : expired;
             return Promise.resolve({ ok: true, json: () => Promise.resolve(data) });
         },
@@ -79,7 +79,7 @@ test('plan state filter requests the server and restores the colour classes', as
     assert.match(elements.planosLista.innerHTML, /<article class="plan-card status-green" data-id="202">/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /plan-card status-expired/);
     assert.match(elements.planosLista.innerHTML, /Estado registado: Ativo/);
-    assert.match(elements.planosLista.innerHTML, /Renovação: vencida há 116 dia\(s\)/);
+    assert.match(elements.planosLista.innerHTML, /Data de renovação registada: há 116 dia\(s\)/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Estado ativo com renovação vencida|badge-danger|plan-state-warning/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Vencido 1/);
 
@@ -101,7 +101,16 @@ test('plan state filter requests the server and restores the colour classes', as
         }[state];
         if (expectedClass) assert.match(elements.planosLista.innerHTML, new RegExp(`plan-card ${expectedClass}`));
         else assert.doesNotMatch(elements.planosLista.innerHTML, /plan-card status-(?:green|yellow|red|archived)/);
+        if (state === 'Cancelado') assert.doesNotMatch(elements.planosLista.innerHTML, /Data de renovação registada/);
     }
+
+    elements.filtroEstado.value = 'Cancelado';
+    elements.filtroEstado.listeners.change();
+    await new Promise(setImmediate);
+    elements.filtroVencimento.value = 'vencido';
+    elements.filtroVencimento.listeners.change();
+    await new Promise(setImmediate);
+    assert.doesNotMatch(elements.planosLista.innerHTML, /Plano Cancelado/);
 
     elements.btnLimparFiltros.listeners.click();
     await new Promise(setImmediate);

@@ -417,6 +417,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                 if(templateId && String(p.template_id) !== String(templateId)) return false;
                 // vencimento
                 if(vencimento){
+                    if(normalizedState(p.estado) === 'cancelado') return false;
                     const dr = (p.diasRestantes !== undefined && p.diasRestantes !== null) ? Number(p.diasRestantes) : null;
                     if(vencimento === 'vencido'  && (dr === null || dr >= 0)) return false;
                     if(vencimento === 'hoje'     && (dr === null || dr !== 0)) return false;
@@ -459,11 +460,11 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                 const dias = (p.diasRestantes !== undefined && p.diasRestantes !== null) ? Number(p.diasRestantes) : null;
                 let vencHtml = '';
                 try {
-                    if (dias !== null) {
-                        if (dias > 1) vencHtml = `<div class="plan-renewal">Renovação: vence em ${esc(dias)} dias</div>`;
-                        else if (dias === 1) vencHtml = '<div class="plan-renewal">Renovação: vence amanhã</div>';
-                        else if (dias === 0) vencHtml = '<div class="plan-renewal">Renovação: vence hoje</div>';
-                        else vencHtml = `<div class="plan-renewal">Renovação: vencida há ${esc(Math.abs(dias))} dia(s)</div>`;
+                    if (dias !== null && estado !== 'cancelado') {
+                        if (dias > 1) vencHtml = `<div class="plan-renewal">Data de renovação registada: daqui a ${esc(dias)} dias</div>`;
+                        else if (dias === 1) vencHtml = '<div class="plan-renewal">Data de renovação registada: amanhã</div>';
+                        else if (dias === 0) vencHtml = '<div class="plan-renewal">Data de renovação registada: hoje</div>';
+                        else vencHtml = `<div class="plan-renewal">Data de renovação registada: há ${esc(Math.abs(dias))} dia(s)</div>`;
                     }
                 } catch (_){ vencHtml = ''; }
 

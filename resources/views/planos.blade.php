@@ -58,11 +58,11 @@
                 </select>
 
                 <select id="filtroVencimento" style="height:40px;padding:6px 10px;border-radius:8px;border:1px solid #dde3ec;font-size:0.95rem;background:#fff;cursor:pointer;flex-shrink:1;min-width:0;">
-                    <option value="">Qualquer vencimento</option>
-                    <option value="vencido">Vencidos</option>
-                    <option value="hoje">Vence hoje</option>
-                    <option value="avencer">A vencer</option>
-                    <option value="vigente">Vigentes</option>
+                    <option value="">Qualquer data de renovação</option>
+                    <option value="vencido">Datas de renovação passadas</option>
+                    <option value="hoje">Renovação hoje</option>
+                    <option value="avencer">Renovação nos próximos dias</option>
+                    <option value="vigente">Datas de renovação futuras</option>
                 </select>
 
                 <label for="filtroDias" id="labelDias" style="display:none;white-space:nowrap;font-size:0.95rem;">Dias:</label>
