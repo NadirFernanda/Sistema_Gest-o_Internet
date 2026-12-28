@@ -1,0 +1,159 @@
+/* Shared visual language for the pages reached from the dashboard. */
+.sg-main { color: #1a1e3a; }
+.sg-page-body { padding: 22px 28px; }
+.sg-topbar { padding: 14px 28px; min-height: 68px; box-sizing: border-box; }
+.sg-tb-title { font-size: 1.18rem; color: #1a1e3a; }
+.sg-avatar { width: 36px; height: 36px; }
+.sg-sb-logo { padding: 22px 20px 18px; }
+.sg-sb-logo img { width: 40px; height: 40px; }
+.sg-nav-item { padding: 11px 20px; font-size: .88rem; }
+.sg-nav-item svg { width: 18px; height: 18px; }
+
+/* The old pages used several unrelated, narrow outer cards. */
+.sg-page-body :is(
+  .estoque-container-moderna, .planos-container, .clientes-container,
+  .alertas-container, .relatorio-cobrancas-card
+) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1400px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 24px !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06) !important;
+  text-align: left !important;
+  font-family: inherit !important;
+}
+.sg-page-body > .container,
+.sg-page-body > .index-container,
+.sg-page-body > .ficha-wrap,
+.sg-page-body > .change-card,
+.sg-page-body > .create-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.sg-page-body > .container {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 24px !important;
+  background: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06) !important;
+  text-align: left !important;
+}
+.sg-page-body > .ficha-wrap { padding: 24px; }
+.sg-page-body > .index-container { max-width: 1400px; padding: 24px; }
+.sg-page-body .d-flex.justify-content-center:has(> .relatorio-cobrancas-card) {
+  display: block !important;
+  min-height: 0 !important;
+}
+.sg-page-body .container:not(.clientes-container):not(.planos-container) {
+  min-width: 0;
+}
+.sg-page-body .clientes-container.clients-page-container {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.sg-page-body .clients-page__header,
+.sg-page-body .clients-page__panel { border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+
+/* Cards, controls and headings match the dashboard palette and rhythm. */
+.sg-page-body :is(.pf-card, .det-card, .ficha-section, .mkt-table-card, .eq-table-card, .card-comunicado) {
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.sg-page-body :is(h1, h2, h3) { color: #1a1e3a; }
+.sg-page-body :is(.estoque-container-moderna, .planos-container, .clientes-container, .alertas-container, .relatorio-cobrancas-card) > h1,
+.sg-page-body :is(.estoque-container-moderna, .planos-container, .clientes-container, .alertas-container, .relatorio-cobrancas-card) > h2 {
+  color: #1a1e3a !important;
+  font-size: clamp(1.25rem, 2vw, 1.6rem) !important;
+  line-height: 1.25;
+  margin: 0 0 20px !important;
+}
+.sg-page-body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  box-sizing: border-box;
+  max-width: 100%;
+  border-radius: 9px;
+}
+.sg-page-body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible {
+  outline: 2px solid #f5a800;
+  outline-offset: 1px;
+}
+.sg-page-body :is(a.btn, button.btn, .btn-search, .pf-submit) {
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+.sg-page-body :is(.btn-primary, .btn-cta, .btn-search, .pf-submit) {
+  background: #f5a800 !important;
+  border-color: #f5a800 !important;
+  color: #1a1e3a !important;
+}
+.sg-page-body :is(.btn-primary, .btn-cta, .btn-search, .pf-submit):hover {
+  background: #e49a00 !important;
+  border-color: #e49a00 !important;
+}
+.sg-page-body :is(.btn-ghost, .btn-secondary) {
+  background: #fff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #374151 !important;
+}
+.sg-page-body :is(.btn-ghost, .btn-secondary):hover { background: #f7f8fb !important; }
+.sg-page-body :is(.btn-icon, .abtn, .clients-page__actions a, .clients-page__actions button) {
+  border-radius: 8px;
+  box-shadow: none;
+}
+.sg-page-body :is(.clientes-toolbar, .alertas-toolbar, .toolbar-flex, .planos-toolbar, .equipamentos-toolbar) {
+  max-width: none;
+  margin: 0 0 20px;
+}
+.sg-page-body :is(.clientes-toolbar, .alertas-toolbar, .toolbar-flex, .planos-toolbar, .equipamentos-toolbar) input,
+.sg-page-body :is(.clientes-toolbar, .alertas-toolbar, .toolbar-flex, .planos-toolbar, .equipamentos-toolbar) select {
+  border-color: #dde3ec;
+  box-shadow: none;
+}
+.sg-page-body :is(.estoque-tabela-moderna, .ficha-equip-wrap, .mkt-table-card) { overflow-x: auto; }
+.sg-page-body :is(.tabela-estoque-moderna, .mkt-table, .ficha-table) { width: 100%; border-collapse: collapse; }
+.sg-page-body :is(.tabela-estoque-moderna, .mkt-table, .ficha-table) th {
+  background: #f7f8fb !important;
+  color: #1a1e3a !important;
+  border-bottom: 1px solid #e9ebf0;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.sg-page-body :is(.tabela-estoque-moderna, .mkt-table, .ficha-table) td {
+  border-bottom: 1px solid #eff1f4;
+}
+
+@media (max-width: 900px) {
+  .sg-page-body { padding: 18px; }
+  .sg-page-body :is(.estoque-container-moderna, .planos-container, .clientes-container, .alertas-container, .relatorio-cobrancas-card) {
+    padding: 20px !important;
+  }
+  .sg-page-body .clientes-container.clients-page-container { padding: 0 !important; }
+  .sg-page-body :is(.clientes-toolbar, .alertas-toolbar, .toolbar-flex, .planos-toolbar, .equipamentos-toolbar) {
+    flex-wrap: wrap !important;
+  }
+}
+@media (max-width: 700px) {
+  .sg-page-body { padding: 14px; }
+  .sg-topbar { padding: 12px 16px; }
+  .sg-tb-left { min-width: 0; }
+  .sg-tb-title { font-size: 1rem; }
+  .sg-uname { display: none; }
+  .sg-page-body :is(.estoque-container-moderna, .planos-container, .clientes-container, .alertas-container, .relatorio-cobrancas-card) {
+    padding: 16px !important;
+  }
+  .sg-page-body .clientes-container.clients-page-container { padding: 0 !important; }
+}

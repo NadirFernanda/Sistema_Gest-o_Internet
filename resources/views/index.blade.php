@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Início')
+
 @section('content')
     <div class="index-container">
         <img src="{{ asset('img/logo2.jpeg') }}" alt="LuandaWiFi Logo" class="logo">

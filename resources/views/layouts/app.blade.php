@@ -17,7 +17,6 @@
     @endif
 
     @stack('styles')
-
     @if (!request()->is('login'))
     <style>
         /* ── Layout shell ── */
@@ -155,6 +154,9 @@
             0%,100%{opacity:1;} 50%{opacity:.35;}
         }
     </style>
+    @endif
+    @if (!request()->is('login'))
+        <link rel="stylesheet" href="{{ asset('css/panel.css') }}?v={{ filemtime(public_path('css/panel.css')) }}">
     @endif
 </head>
 <body class="{{ $hideSidebar ?? false ? 'sg-no-sidebar' : '' }}">

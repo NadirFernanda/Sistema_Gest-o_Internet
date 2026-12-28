@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Editar Plano')
+
 @section('content')
     <div style="max-width:900px;margin:18px auto;padding:18px;background:#fff;border-radius:10px;">
         <div style="margin-bottom:16px;text-align:center;">

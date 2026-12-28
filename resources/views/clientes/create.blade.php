@@ -168,9 +168,9 @@
                 </div>
 
                 @if($sites->isNotEmpty())
-                    <div class="pf-field">
+                    <div class="pf-field pf-site-field">
                         <label class="pf-label" for="mikrotik_site_id">Atribuir ao site</label>
-                        <select id="mikrotik_site_id" name="mikrotik_site_id" class="pf-select">
+                        <select id="mikrotik_site_id" name="mikrotik_site_id" class="pf-select select">
                             <option value="">— Seleccionar site (opcional) —</option>
                             @foreach($sites as $siteId => $siteNome)
                                 <option value="{{ $siteId }}" {{ old('mikrotik_site_id') == $siteId ? 'selected' : '' }}>

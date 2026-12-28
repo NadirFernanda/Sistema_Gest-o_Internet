@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', $site->exists ? 'Editar Site MikroTik' : 'Novo Site MikroTik')
+
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
 @endpush

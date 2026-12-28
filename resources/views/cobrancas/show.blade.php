@@ -1,6 +1,8 @@
 
 @extends('layouts.app')
 
+@section('page-title', 'Detalhes da Cobrança')
+
   @section('content')
 <div class="container">
     <h1>Detalhes da Cobrança</h1>

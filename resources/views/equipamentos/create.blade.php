@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Cadastrar Equipamento')
+
 @section('content')
 <div class="container">
     <h2>Cadastrar Equipamento para {{ $cliente->nome }}</h2>

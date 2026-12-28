@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Adicionar Produto')
+
 @section('content')
 <style>
     .form-modern input[type="text"],

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Clientes sem site')
+
 @section('content')
 <div style="max-width:1100px;margin:24px auto;padding:0 18px;">
     <h1>Clientes sem site</h1>

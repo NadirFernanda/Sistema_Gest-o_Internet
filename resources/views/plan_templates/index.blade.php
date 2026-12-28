@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Modelos de Plano')
+
 @section('content')
   <div class="container">
     <h1>Planos</h1>

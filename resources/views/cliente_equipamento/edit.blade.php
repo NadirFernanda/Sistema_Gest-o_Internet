@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Editar Equipamento do Cliente')
+
 @section('content')
 <div class="container" style="max-width: 600px; margin: 40px auto;">
     <h2>Editar Vínculo de Equipamento</h2>

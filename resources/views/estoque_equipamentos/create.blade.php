@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', 'Cadastrar Equipamento')
+
 @section('content')
 <style>
     .form-modern input[type="text"],

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title', isset($cliente) ? 'Ficha do Cliente' : 'Clientes')
+
 @section('content')
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
@@ -14,8 +16,90 @@
         <strong>Erro:</strong> {{ session('error') }}
     </div>
 @endif
-    <div class="clientes-container">
+    <div class="clientes-container {{ isset($clientes) ? 'clients-page-container' : '' }}">
 
+        @if(isset($clientes))
+            <section class="clients-page" aria-labelledby="clients-page-title">
+                <header class="clients-page__header">
+                    <div>
+                        <span class="clients-page__eyebrow">GESTÃO DE CLIENTES</span>
+                        <h1 id="clients-page-title">Clientes</h1>
+                        <p>Consulte os clientes do site em gestão e aceda às suas fichas.</p>
+                    </div>
+                    @can('clientes.create')
+                        @if(!auth()->user()->hasRole('colaborador'))
+                            <a href="{{ route('clientes.create') }}" class="clients-page__primary">+ Cadastrar cliente</a>
+                        @endif
+                    @endcan
+                </header>
+
+                <div class="clients-page__panel">
+                    <div class="clients-page__toolbar">
+                        <form method="GET" action="{{ route('clientes') }}" id="formBuscaCliente" class="clients-page__search" role="search">
+                            <label for="buscaClientes" class="clients-page__label">Pesquisar cliente</label>
+                            <div class="clients-page__search-controls">
+                                <input type="search" name="busca" id="buscaClientes" placeholder="Nome, BI, email ou contacto" value="{{ request('busca') }}">
+                                <button type="submit">Pesquisar</button>
+                            </div>
+                        </form>
+                        <div class="clients-page__exports" aria-label="Exportar clientes">
+                            <a href="{{ route('clientes.export.excel', request()->only('busca')) }}" title="Exportar lista em Excel">Excel</a>
+                            <a href="{{ route('clientes.export.pdf', request()->only('busca')) }}" title="Exportar lista em PDF" target="_blank" rel="noopener">PDF</a>
+                        </div>
+                    </div>
+
+                    <div class="clients-page__summary">
+                        <span>{{ $clientes->total() }} {{ $clientes->total() === 1 ? 'cliente encontrado' : 'clientes encontrados' }}</span>
+                        @if(request()->filled('busca'))
+                            <a href="{{ route('clientes') }}">Limpar pesquisa</a>
+                        @endif
+                    </div>
+
+                    <div class="clients-page__list" id="clientesLista">
+                        @forelse($clientes as $c)
+                            <article class="clients-page__row">
+                                <div class="clients-page__identity">
+                                    <span class="clients-page__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($c->nome, 0, 1)) }}</span>
+                                    <div>
+                                        <a class="clients-page__name" href="{{ route('clientes.show', $c->id) }}">{{ $c->nome }}</a>
+                                        <span class="clients-page__meta">BI/NIF: {{ $c->bi ?? '—' }}</span>
+                                    </div>
+                                </div>
+                                <div class="clients-page__contact">
+                                    <span>Contacto</span>
+                                    <strong>{{ $c->contato ?: '—' }}</strong>
+                                </div>
+                                <div class="clients-page__actions">
+                                    <a href="{{ route('clientes.show', $c->id) }}">Ver ficha</a>
+                                    <a href="{{ route('clientes.ficha.pdf', $c->id) }}" target="_blank" rel="noopener">PDF</a>
+                                    @can('clientes.edit')
+                                        <a href="{{ route('clientes.edit', $c->id) }}">Editar</a>
+                                    @endcan
+                                    @can('clientes.delete')
+                                        <form action="{{ route('clientes.destroy', $c->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="clients-page__delete" onclick="return confirm('Excluir cliente?')">Excluir</button>
+                                        </form>
+                                    @endcan
+                                </div>
+                            </article>
+                        @empty
+                            <div class="clients-page__empty">
+                                <strong>Nenhum cliente encontrado.</strong>
+                                <span>{{ request()->filled('busca') ? 'Tente pesquisar por outro nome, BI, email ou contacto.' : 'Cadastre o primeiro cliente deste site.' }}</span>
+                            </div>
+                        @endforelse
+                    </div>
+
+                    @if($clientes->hasPages())
+                        <div class="clients-page__pagination">{{ $clientes->links() }}</div>
+                    @endif
+                </div>
+            </section>
+        @endif
+
+        @if(isset($cliente))
         {{-- Barra de ações e busca (padronizada com Planos: pesquisa à esquerda, CTAs à direita) --}}
         <div class="clientes-toolbar" style="max-width:1100px;margin:18px auto;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;">
             <form method="GET" action="{{ url('/clientes') }}" id="formBuscaCliente" style="display:contents;">
@@ -45,47 +129,6 @@
             @endif
             <a href="{{ route('dashboard') }}" class="btn btn-ghost" style="white-space:nowrap;">Painel</a>
         </div>
-        @if(isset($clientes))
-            <div class="clientes-lista" id="clientesLista">
-                @if(count($clientes) > 0)
-                    <div class="clientes-lista-moderna">
-                        @foreach($clientes as $c)
-                        <div class="cliente-item-moderna">
-                            <div class="cliente-info-moderna">
-                                <span class="cliente-nome">{{ $c->nome }}</span>
-                                <span class="cliente-bi">{{ $c->bi ?? '-' }}</span>
-                                <span class="cliente-contato">({{ $c->contato }})</span>
-                            </div>
-                            <div class="cliente-botoes-moderna" style="white-space:nowrap;">
-                                <a href="{{ route('clientes.show', $c->id) }}" class="btn-icon btn-warning" title="Ver Ficha" aria-label="Ver Ficha">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </a>
-                                <a href="{{ route('clientes.ficha.pdf', $c->id) }}" class="btn-icon btn-warning" title="Ficha PDF" aria-label="Ficha PDF" style="margin-left:6px;" target="_blank" rel="noopener">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                </a>
-                                @can('clientes.edit')
-                                <a href="{{ route('clientes.edit', $c->id) }}" class="btn-icon btn-warning" title="Editar" aria-label="Editar" style="margin-left:6px;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-                                </a>
-                                @endcan
-                                @can('clientes.delete')
-                                <form action="{{ route('clientes.destroy', $c->id) }}" method="POST" style="display:inline-block; margin-left:6px;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-icon btn-danger" title="Excluir" aria-label="Excluir" onclick="return confirm('Excluir cliente?')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
-                                    </button>
-                                </form>
-                                @endcan
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                    {{-- styles moved to public/css/clientes.css --}}
-                @else
-                    <p>Nenhum cliente cadastrado ainda.</p>
-                @endif
-            </div>
         @endif
 
         {{-- Se estiver na ficha de um cliente específico --}}
