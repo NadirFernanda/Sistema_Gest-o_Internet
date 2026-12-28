@@ -467,24 +467,13 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                     }
                 } catch (_){ vencHtml = ''; }
 
-                // decide a classe de status para o card com base em dias restantes
-                // NOTE: preferimos usar `diasRestantes` como fonte da verdade — alguns planos
-                // não têm `estado` consistente na API, o que fazia alguns cards não receberem
-                // a cor correta mesmo tendo X dias restantes.
-                let statusClass = '';
-                try {
-                    if (estado === 'cancelado') {
-                        statusClass = 'status-archived';
-                    } else if (estado === 'suspenso') {
-                        statusClass = 'status-red';
-                    } else if (dias !== null && dias < 0) {
-                        statusClass = 'status-expired';
-                    } else if (estado === 'em aviso' || (dias !== null && dias <= 5)) {
-                        statusClass = 'status-yellow';
-                    } else if (estado === 'ativo' || (dias !== null && dias > 5)) {
-                        statusClass = 'status-green';
-                    }
-                } catch (_) { statusClass = ''; }
+                // A cor do cartão representa o estado registado. O vencimento tem aviso próprio.
+                const statusClass = {
+                    ativo: 'status-green',
+                    'em aviso': 'status-yellow',
+                    suspenso: 'status-red',
+                    cancelado: 'status-archived',
+                }[estado] || '';
 
                 const estadoDivergente = estado === 'ativo' && dias !== null && dias < 0;
                 html += `

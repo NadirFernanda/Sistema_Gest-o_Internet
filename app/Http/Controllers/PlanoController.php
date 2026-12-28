@@ -251,7 +251,7 @@ class PlanoController extends Controller
                 if (!empty($p->proxima_renovacao)) {
                     $termino = Carbon::parse($p->proxima_renovacao)->startOfDay();
                 } elseif (!empty($p->data_ativacao) && !empty($p->ciclo)) {
-                    $termino = Carbon::parse($p->data_ativacao)->startOfDay()->addDays((int)$p->ciclo - 1);
+                    $termino = Carbon::parse($p->data_ativacao)->startOfDay()->addDays((int)$p->ciclo);
                 }
                 if ($termino) {
                     $arr['diasRestantes'] = Carbon::now()->startOfDay()->diffInDays($termino, false);

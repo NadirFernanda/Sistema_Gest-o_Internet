@@ -64,4 +64,62 @@ class PlanosListFilterTest extends TestCase
         $this->getJson('/planos-json?estado=Ativo&busca=Alfa')->assertOk()->assertExactJson([]);
         $this->getJson('/planos-json?estado=Suspenso&busca=Alfa')->assertOk()->assertJsonPath('0.id', $expired->id);
     }
+
+    public function test_all_plan_states_are_reachable_through_filters_and_pagination(): void
+    {
+        $site = MikroTikSite::create([
+            'nome' => 'Site Estados', 'host' => '127.0.0.2', 'password' => 'test-secret',
+            'port' => 8728, 'username' => 'admin', 'default_profile' => 'default',
+        ]);
+        $cliente = Cliente::create([
+            'mikrotik_site_id' => $site->id, 'bi' => 'BI-ESTADOS', 'nome' => 'Cliente Estados',
+            'email' => 'estados@example.test', 'contato' => '923000002',
+        ]);
+        $admin = User::create(['name' => 'Admin Estados', 'email' => 'admin-estados@example.test', 'password' => 'password']);
+        $role = Role::firstOrCreate(['name' => 'Administrador', 'guard_name' => 'web']);
+        $role->givePermissionTo(Permission::firstOrCreate(['name' => 'planos.view', 'guard_name' => 'web']));
+        $admin->assignRole($role);
+        $this->actingAs($admin);
+
+        $states = ['Ativo', 'Activo', 'Em aviso', 'Suspenso', 'Cancelado', 'Site', 'Agente Autorizado'];
+        $ids = [];
+        foreach ($states as $index => $state) {
+            $plano = Plano::create([
+                'cliente_id' => $cliente->id, 'nome' => 'Plano Estado '.$index,
+                'descricao' => 'Teste de estado', 'tipo' => 'familiar', 'preco' => 10,
+                'ciclo' => 30, 'estado' => $state,
+                'data_ativacao' => today()->subDays(20)->toDateString(),
+                'proxima_renovacao' => today()->addDays($index === 0 ? -10 : 10)->toDateString(),
+            ]);
+            $ids[$state] = $plano->id;
+        }
+
+        $allIds = [];
+        for ($page = 1; $page <= 4; $page++) {
+            $response = $this->getJson('/planos-json?limit=2&page='.$page)->assertOk();
+            array_push($allIds, ...array_column($response->json(), 'id'));
+        }
+        $this->assertEqualsCanonicalizing(array_values($ids), $allIds);
+
+        $this->assertEqualsCanonicalizing(
+            [$ids['Ativo'], $ids['Activo']],
+            array_column($this->getJson('/planos-json?estado=Ativo&limit=2')->assertOk()->json(), 'id')
+        );
+        foreach (array_slice($states, 2) as $state) {
+            $this->getJson('/planos-json?estado='.rawurlencode($state))
+                ->assertOk()
+                ->assertJsonPath('0.id', $ids[$state]);
+        }
+        $this->getJson('/planos-json?estado=Ativo')->assertOk()->assertJsonPath('0.diasRestantes', -10);
+
+        Plano::create([
+            'cliente_id' => $cliente->id, 'nome' => 'Plano sem data de renovação',
+            'descricao' => 'Teste de data', 'tipo' => 'familiar', 'preco' => 10,
+            'ciclo' => 30, 'estado' => 'Em aviso',
+            'data_ativacao' => today()->toDateString(),
+        ]);
+        $this->getJson('/planos-json?busca=Plano sem data de renovação')
+            ->assertOk()
+            ->assertJsonPath('0.diasRestantes', 30);
+    }
 }

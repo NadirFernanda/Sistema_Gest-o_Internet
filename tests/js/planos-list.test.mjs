@@ -40,6 +40,7 @@ test('plan state filter requests the server and restores the colour classes', as
         id: 202, nome: 'Plano Divergente', estado: 'Ativo',
         diasRestantes: -116, cliente: { nome: 'Yara' },
     }];
+    const otherStates = ['Em aviso', 'Suspenso', 'Cancelado', 'Site', 'Agente Autorizado'];
 
     const context = {
         URLSearchParams,
@@ -52,7 +53,11 @@ test('plan state filter requests the server and restores the colour classes', as
         },
         fetch(url) {
             requests.push(url);
-            const data = new URL(url, 'https://example.test').searchParams.get('estado') === 'Ativo' ? active : expired;
+            const state = new URL(url, 'https://example.test').searchParams.get('estado');
+            const data = state === 'Ativo' ? active : otherStates.includes(state)
+                ? [{ id: 300 + otherStates.indexOf(state), nome: `Plano ${state}`, estado: state,
+                    diasRestantes: 10, cliente: { nome: 'Cliente Estado' } }]
+                : expired;
             return Promise.resolve({ ok: true, json: () => Promise.resolve(data) });
         },
         setTimeout,
@@ -71,11 +76,32 @@ test('plan state filter requests the server and restores the colour classes', as
     assert.match(elements.planosLista.innerHTML, /plan-card status-green/);
     assert.match(elements.planosLista.innerHTML, /plan-state--ativo/);
     assert.match(elements.planosLista.innerHTML, /Plano Ativo/);
-    assert.match(elements.planosLista.innerHTML, /plan-card status-expired/);
+    assert.match(elements.planosLista.innerHTML, /<article class="plan-card status-green" data-id="202">/);
+    assert.doesNotMatch(elements.planosLista.innerHTML, /plan-card status-expired/);
     assert.match(elements.planosLista.innerHTML, /Estado registado: Ativo/);
     assert.match(elements.planosLista.innerHTML, /Renovação vencida há 116 dia\(s\)/);
     assert.match(elements.planosLista.innerHTML, /Estado ativo com renovação vencida/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Vencido 1/);
+
+    elements.filtroVencimento.value = 'vigente';
+    elements.filtroVencimento.listeners.change();
+    await new Promise(setImmediate);
+    assert.match(elements.planosLista.innerHTML, /Plano Ativo/);
+    assert.doesNotMatch(elements.planosLista.innerHTML, /Plano Divergente/);
+
+    elements.filtroVencimento.value = '';
+    for (const state of otherStates) {
+        elements.filtroEstado.value = state;
+        elements.filtroEstado.listeners.change();
+        await new Promise(setImmediate);
+        assert.equal(new URL(requests.at(-1), 'https://example.test').searchParams.get('estado'), state);
+        assert.match(elements.planosLista.innerHTML, new RegExp(`Plano ${state}`));
+        const expectedClass = {
+            'Em aviso': 'status-yellow', Suspenso: 'status-red', Cancelado: 'status-archived',
+        }[state];
+        if (expectedClass) assert.match(elements.planosLista.innerHTML, new RegExp(`plan-card ${expectedClass}`));
+        else assert.doesNotMatch(elements.planosLista.innerHTML, /plan-card status-(?:green|yellow|red|archived)/);
+    }
 
     elements.btnLimparFiltros.listeners.click();
     await new Promise(setImmediate);
