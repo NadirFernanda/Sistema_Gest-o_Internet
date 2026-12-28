@@ -164,9 +164,9 @@ h1{ font-size:1.6rem; margin:0 0 6px 0; color:var(--gray-700); }
 .clients-page__search button:hover { background: #e9940f; }
 .clients-page__panel { margin-top: 18px; padding: 26px 30px 28px; }
 .clients-page__toolbar {
-  display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  display: flex; align-items: end; justify-content: flex-start; flex-wrap: wrap; gap: 9px;
 }
-.clients-page__search { flex: 1 1 350px; max-width: 670px; }
+.clients-page__search { flex: 1 1 350px; min-width: 0; }
 .clients-page__label {
   display: block; margin-bottom: 8px; color: #6b7280; font-size: .75rem;
   font-weight: 750; text-transform: uppercase; letter-spacing: .05em;
