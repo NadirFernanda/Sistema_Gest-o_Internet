@@ -34,7 +34,6 @@
         </form>
         <div style="display:flex;gap:8px;">
             @include('relatorios.buttons')
-            <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
         </div>
     </div>
 

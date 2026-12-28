@@ -10,7 +10,6 @@
             <input type="search" name="q" id="buscaRelatoriosDiario" class="search-input" placeholder="Pesquise por nome do arquivo..." aria-label="Pesquisar relatórios" value="{{ request('q') }}">
             <button type="submit" class="btn btn-search">Pesquisar</button>
         </form>
-        <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
     </div>
 
     <div class="sg-data-table">

@@ -13,7 +13,7 @@
             <h1>Diagnóstico PPPoE — Associação de Usernames</h1>
             <p>Clientes sem username configurado não podem ser suspensos/reactivados automaticamente.</p>
         </div>
-        <a href="{{ route('mikrotik.index') }}" class="btn btn-ghost back-link">&#8592; Voltar ao painel</a>
+        <a href="{{ route('mikrotik.index') }}" class="btn btn-ghost back-link">&#8592; Voltar ao MikroTik</a>
     </div>
 
     @php $bulkUrl = route('mikrotik.diagnostico.bulk-fix') @endphp

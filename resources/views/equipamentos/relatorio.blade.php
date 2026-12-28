@@ -10,7 +10,6 @@
             <input type="search" name="nome" id="buscaPlanos" class="search-input" placeholder="Pesquise por equipamento..." aria-label="Pesquisar equipamentos" value="{{ request('nome') }}">
             <button type="submit" class="btn btn-search">Pesquisar</button>
         </form>
-        <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
     </div>
     <div class="sg-data-table">
     <table>

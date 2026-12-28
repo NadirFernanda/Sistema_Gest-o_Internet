@@ -22,7 +22,6 @@
                 @can('cobrancas.create')
                     <a href="{{ route('cobrancas.create') }}" class="btn btn-cta">Cobrança</a>
                 @endcan
-                <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
             </div>
         </div>
 

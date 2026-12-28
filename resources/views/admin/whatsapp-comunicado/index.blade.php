@@ -13,7 +13,6 @@
     ])
 
     <div class="sg-action-bar">
-        <a href="{{ route('dashboard') }}" class="btn btn-ghost">← Painel</a>
         <a href="{{ route('saldo-whatsapp.index') }}" class="btn btn-ghost">Ver saldo WhatsApp</a>
     </div>
 

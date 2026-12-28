@@ -21,9 +21,6 @@
                     <a href="{{ url()->current() }}" class="btn btn-ghost" style="margin-left:6px;">Limpar</a>
                 @endif
             </form>
-            <div style="display:flex;gap:8px;align-items:center;">
-                <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
-            </div>
         </div>
 
     {{-- filtro removido conforme solicitado: permanecer apenas header e tabela --}}

@@ -94,7 +94,6 @@
         <a href="{{ route('mikrotik.diagnostico') }}" class="btn btn-ghost" title="Clientes com problemas de username PPPoE">&#9888; Diagnóstico</a>
         <a href="{{ route('mikrotik.sites.create') }}" class="btn btn-cta">+ Novo Site</a>
         @endunless
-        <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
     </div>
     </div>
 

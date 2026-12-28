@@ -12,10 +12,6 @@
         'stackLeft' => true,
     ])
 
-    <div class="sg-action-bar">
-        <a href="{{ route('dashboard') }}" class="btn btn-ghost">← Painel</a>
-    </div>
-
     @if (session('success'))
         <div class="pf-alert pf-alert--success">
             {{ session('success') }}

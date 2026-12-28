@@ -20,12 +20,9 @@
                 <a href="{{ route('catalog_equipamentos.index') }}" class="btn btn-ghost">Limpar</a>
             @endif
         </form>
-        <div style="display:flex;gap:8px;">
-            @can('catalogo.edit')
-                <a href="{{ route('catalog_equipamentos.create') }}" class="btn btn-cta">+ Adicionar Produto</a>
-            @endcan
-            <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
-        </div>
+        @can('catalogo.edit')
+            <a href="{{ route('catalog_equipamentos.create') }}" class="btn btn-cta">+ Adicionar Produto</a>
+        @endcan
     </div>
 
     @if(session('success'))

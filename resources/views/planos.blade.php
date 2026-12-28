@@ -75,7 +75,6 @@
                 @if(auth()->user() && (auth()->user()->hasRole('Administrador') || auth()->user()->isSocio()))
                     <a href="{{ route('planos.create') }}" class="btn btn-cta">Cadastrar</a>
                 @endif
-                <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
             </div>
         </div>
 
