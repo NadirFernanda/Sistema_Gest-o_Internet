@@ -112,8 +112,11 @@ class RestrictUserToSite
             }
         }
 
+        $inputSiteIds = $user->hasRole('Administrador') && $request->routeIs('clientes.store', 'clientes.update')
+            ? $user->availableSiteIds()
+            : $siteIds;
         foreach (['site_id', 'mikrotik_site_id'] as $key) {
-            if ($request->filled($key) && ! in_array((int) $request->input($key), $siteIds, true)) {
+            if ($request->filled($key) && ! in_array((int) $request->input($key), $inputSiteIds, true)) {
                 abort(403);
             }
         }

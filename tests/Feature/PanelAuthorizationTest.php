@@ -102,6 +102,64 @@ class PanelAuthorizationTest extends TestCase
             ->assertSee('value="Site Dois"', false);
     }
 
+    public function test_admin_can_choose_any_active_site_when_creating_or_moving_a_client(): void
+    {
+        $zango = $this->site('Zango Zero');
+        $camama = $this->site('Camama');
+        $inactive = $this->site('Inactivo');
+        $inactive->update(['active' => false]);
+
+        $role = Role::firstOrCreate(['name' => 'Administrador', 'guard_name' => 'web']);
+        foreach (['clientes.create', 'clientes.edit', 'clientes.view'] as $name) {
+            $role->givePermissionTo(Permission::firstOrCreate(['name' => $name, 'guard_name' => 'web']));
+        }
+        $admin = User::create(['name' => 'Admin', 'email' => 'admin-clients@example.test', 'password' => 'password']);
+        $admin->assignRole($role);
+        $admin->sites()->attach($zango->id);
+        $this->actingAs($admin)->withSession(['active_site_id' => $zango->id]);
+
+        $createPage = $this->get('/clientes/create')->assertOk();
+        $this->assertSame([$camama->id, $zango->id], $createPage->viewData('sites')->keys()->all());
+
+        $clientData = [
+            'bi_tipo' => 'BI', 'bi_numero' => 'BI-CAMAMA', 'nome' => 'Cliente Camama',
+            'email' => 'camama@example.test', 'contato' => '923000002',
+            'mikrotik_site_id' => $camama->id,
+        ];
+        $this->post('/clientes', $clientData)->assertRedirect('/clientes')
+            ->assertSessionHas('active_site_id', $camama->id);
+        $client = Cliente::withoutGlobalScope('current_site')->where('bi', 'BI-CAMAMA')->firstOrFail();
+        $this->assertSame($camama->id, $client->mikrotik_site_id);
+        $this->get('/clientes')->assertOk()->assertSee('Cliente Camama');
+
+        $this->get('/clientes/'.$client->id.'/edit')->assertOk()
+            ->assertSee('Camama')->assertSee('Zango Zero');
+        $this->put('/clientes/'.$client->id, ['mikrotik_site_id' => $zango->id])
+            ->assertRedirect('/clientes/'.$client->id)
+            ->assertSessionHas('active_site_id', $zango->id);
+        $this->assertSame($zango->id, $client->fresh()->mikrotik_site_id);
+
+        $this->post('/clientes', array_merge($clientData, [
+            'bi_numero' => 'BI-INACTIVO', 'mikrotik_site_id' => $inactive->id,
+        ]))
+            ->assertSessionHasErrors('mikrotik_site_id');
+    }
+
+    public function test_manager_must_select_a_site_before_creating_a_client_there(): void
+    {
+        $zango = $this->site('Zango Zero');
+        $camama = $this->site('Camama');
+        $role = Role::firstOrCreate(['name' => 'Gestor', 'guard_name' => 'web']);
+        $role->givePermissionTo(Permission::firstOrCreate(['name' => 'clientes.create', 'guard_name' => 'web']));
+        $manager = User::create(['name' => 'Gestor', 'email' => 'manager-sites@example.test', 'password' => 'password']);
+        $manager->assignRole($role);
+        $manager->sites()->attach([$zango->id, $camama->id]);
+        $this->actingAs($manager)->withSession(['active_site_id' => $zango->id]);
+
+        $this->assertSame([$zango->id], $this->get('/clientes/create')->assertOk()->viewData('sites')->keys()->all());
+        $this->post('/clientes', ['mikrotik_site_id' => $camama->id])->assertForbidden();
+    }
+
     public function test_admin_cannot_create_non_admin_account_without_site_assignment(): void
     {
         $site = $this->site('Site');

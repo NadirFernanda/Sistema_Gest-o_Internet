@@ -7,12 +7,14 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Artisan;
 use Carbon\Carbon;
 use App\Models\Cliente;
+use App\Models\MikroTikSite;
 use App\Models\User;
 use App\Models\Cobranca;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\CompensacoesExport;
 use App\Exports\ClientesExport;
+use Illuminate\Validation\Rule;
 
 class ClienteController extends Controller
 {
@@ -474,10 +476,24 @@ class ClienteController extends Controller
     /**
      * Show the form to create a new Cliente (separate page)
      */
-    public function create()
+    public function create(Request $request)
     {
-        $sites = \App\Models\MikroTikSite::where('active', true)->orderBy('nome')->pluck('nome', 'id');
+        $sites = $this->selectableSites($request);
         return view('clientes.create', compact('sites'));
+    }
+
+    private function selectableSites(Request $request)
+    {
+        $user = $request->user();
+        $siteIds = $user->hasRole('Administrador')
+            ? $user->availableSiteIds()
+            : [$user->activeSiteId()];
+
+        return MikroTikSite::withoutGlobalScope('current_site')
+            ->where('active', true)
+            ->whereIn('id', $siteIds)
+            ->orderBy('nome')
+            ->pluck('nome', 'id');
     }
 
     public function show($id)
@@ -506,12 +522,12 @@ class ClienteController extends Controller
      * so the edit form (inline) can be displayed. Kept minimal to avoid
      * duplicating presentation logic.
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
         // Return a dedicated edit view for the cliente. This is
         // cleaner than relying on redirect+hash and fragile JS.
         $cliente = Cliente::findOrFail($id);
-        $sites = \App\Models\MikroTikSite::where('active', true)->orderBy('nome')->pluck('nome', 'id');
+        $sites = $this->selectableSites($request);
         return view('clientes.edit', compact('cliente', 'sites'));
     }
 
@@ -881,7 +897,7 @@ class ClienteController extends Controller
                 'nome'             => 'required|string|max:255',
                 'email'            => 'required|email',
                 'contato'          => 'required|string|max:20',
-                'mikrotik_site_id' => 'nullable|exists:mikrotik_sites,id',
+                'mikrotik_site_id' => ['nullable', 'integer', Rule::in($this->selectableSites($request)->keys()->all())],
             ], [
                 'bi_tipo.required' => 'Por favor selecione o tipo de documento.',
                 'bi_numero.required' => 'Por favor preencha o número do BI/NIF.',
@@ -930,6 +946,10 @@ class ClienteController extends Controller
             } catch (\Exception $e) {
                 \DB::rollBack();
                 throw $e;
+            }
+
+            if ($request->user()->hasRole('Administrador') && $cliente->mikrotik_site_id) {
+                $request->session()->put('active_site_id', (int) $cliente->mikrotik_site_id);
             }
 
             // Se a requisição esperar JSON (AJAX/fetch), devolve JSON com URL de redirecionamento
@@ -982,7 +1002,7 @@ class ClienteController extends Controller
             'nome'             => 'sometimes|required|string|max:255',
             'email'            => 'sometimes|email',
             'contato'          => 'sometimes|required|string|max:20',
-            'mikrotik_site_id' => 'nullable|exists:mikrotik_sites,id',
+            'mikrotik_site_id' => ['nullable', 'integer', Rule::in($this->selectableSites($request)->keys()->all())],
         ]);
 
         if ($validator->fails()) {
@@ -1032,6 +1052,10 @@ class ClienteController extends Controller
                 return response()->json(['success' => false, 'message' => 'Erro inesperado ao editar cliente.'], 500);
             }
             return redirect()->back()->with('error', 'Erro inesperado ao editar cliente.')->withInput();
+        }
+
+        if ($request->user()->hasRole('Administrador') && ! empty($updatable['mikrotik_site_id'])) {
+            $request->session()->put('active_site_id', (int) $updatable['mikrotik_site_id']);
         }
 
         if ($request->wantsJson() || $request->ajax() || $request->expectsJson() || $request->is('api/*')) {
