@@ -40,8 +40,8 @@
         </div>
         <div class="tipo-pills" id="tipoPills">
             @foreach(['familiar' => 'Familiar', 'institucional' => 'Institucional', 'empresarial' => 'Empresarial', 'site' => 'Site'] as $val => $label)
-                <label class="tipo-pill {{ old('tipo') == $val ? 'selected' : '' }}">
-                    <input type="radio" name="tipo" value="{{ $val }}" {{ old('tipo') == $val ? 'checked' : '' }} required>
+                <label class="tipo-pill {{ old('tipo', $editMode ? $plano->tipo : null) == $val ? 'selected' : '' }}">
+                    <input type="radio" name="tipo" value="{{ $val }}" {{ old('tipo', $editMode ? $plano->tipo : null) == $val ? 'checked' : '' }} required>
                     {{ $label }}
                 </label>
             @endforeach
@@ -126,9 +126,12 @@
 
         <div class="pf-grid-2">
             <div class="pf-field">
-                <label class="pf-label" for="dataAtivacaoPlano">Data de activação <span style="color:#e05a4f">*</span></label>
+                <label class="pf-label" for="dataAtivacaoPlano">{{ $editMode ? 'Data inicial de activação' : 'Data de activação' }} <span style="color:#e05a4f">*</span></label>
                 <input type="date" id="dataAtivacaoPlano" name="data_ativacao" class="pf-input" required
                        value="{{ old('data_ativacao', $editMode ? optional($plano->data_ativacao)->format('Y-m-d') : date('Y-m-d')) }}">
+                @if($editMode)
+                    <div class="field-hint">Início do contrato; não altera a próxima renovação.</div>
+                @endif
             </div>
             <div class="pf-field">
                 <label class="pf-label" for="estadoPlano">Estado <span style="color:#e05a4f">*</span></label>
@@ -141,6 +144,15 @@
                 </select>
             </div>
         </div>
+        @if($editMode)
+            <div class="pf-field">
+                <label class="pf-label" for="proximaRenovacaoPlano">Próxima renovação</label>
+                <input type="date" id="proximaRenovacaoPlano" name="proxima_renovacao" class="pf-input"
+                       value="{{ old('proxima_renovacao', optional($plano->proxima_renovacao)->format('Y-m-d')) }}">
+                <div class="field-hint">Avança automaticamente quando uma cobrança é marcada como paga. Corrija esta data apenas com base no histórico do contrato.</div>
+                @error('proxima_renovacao') <div class="field-err">{{ $message }}</div> @enderror
+            </div>
+        @endif
     </div>
 
     <button type="submit" class="pf-submit" id="btnSubmit">{{ $editMode ? 'Guardar alterações' : 'Cadastrar Plano' }}</button>
@@ -149,6 +161,8 @@
 
 <script>
 (function () {
+    var editingPlan = @json($editMode);
+    var currentPlanId = @json($editMode ? $plano->id : null);
 
     /* ── Tipo pills ─────────────────────────────────────────── */
     document.querySelectorAll('.tipo-pill').forEach(function (pill) {
@@ -199,7 +213,7 @@
                 document.getElementById('cicloPlano').value     = t.ciclo       || '';
 
                 /* Actualizar estado se o template tiver default */
-                if (t.estado) document.getElementById('estadoPlano').value = t.estado;
+                if (!editingPlan && t.estado) document.getElementById('estadoPlano').value = t.estado;
 
                 /* Auto-selecionar tipo baseado no template */
                 if (t.tipo) {
@@ -271,6 +285,7 @@
     var planosAlerta   = document.getElementById('planosExistentesAlerta');
     var usernameWrap   = document.getElementById('usernameWrap');
     var usernameInput  = document.getElementById('mikrotikUsername');
+    var usernameHint   = document.getElementById('usernameHint');
     var usernameConf   = document.getElementById('usernameConflito');
     var planosActivos  = []; // cache dos planos carregados
 
@@ -301,12 +316,16 @@
         fetch('/clientes/' + clienteId + '/planos-json', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
             .then(function (r) { return r.json(); })
             .then(function (planos) {
-                var ativos = planos.filter(function (p) { return p.estado !== 'Cancelado'; });
+                var ativos = planos.filter(function (p) {
+                    return p.estado !== 'Cancelado' && String(p.id) !== String(currentPlanId);
+                });
                 planosActivos = ativos;
 
                 if (ativos.length === 0) {
                     planosWrap.style.display = 'none';
-                    usernameWrap.style.display = 'none';
+                    usernameWrap.style.display = editingPlan ? 'block' : 'none';
+                    if (usernameHint) usernameHint.style.display = 'none';
+                    usernameConf.style.display = 'none';
                     return;
                 }
 
@@ -317,9 +336,11 @@
                     var estado = '<span style="color:' + (p.estado === 'Ativo' ? '#1a6b3d' : '#922b21') + '">' + escapeHtml(p.estado) + '</span>';
                     return '<li>' + label + ' · ' + estado + user + '</li>';
                 });
-                planosAlerta.innerHTML = '<strong>Este cliente já tem ' + ativos.length + ' plano(s):</strong><ul style="margin:6px 0 0;padding-left:18px;">' + linhas.join('') + '</ul><div style="margin-top:8px;font-size:.82rem;">Certifica-te de preencher a Localização e um Username PPPoE diferente para este novo plano.</div>';
+                var outrosPlanos = ativos.length === 1 ? ' outro plano:' : ' outros planos:';
+                planosAlerta.innerHTML = '<strong>Este cliente já tem ' + ativos.length + outrosPlanos + '</strong><ul style="margin:6px 0 0;padding-left:18px;">' + linhas.join('') + '</ul><div style="margin-top:8px;font-size:.82rem;">Usa uma Localização e um Username PPPoE diferentes para cada ligação.</div>';
                 planosWrap.style.display = 'block';
                 usernameWrap.style.display = 'block';
+                if (usernameHint) usernameHint.style.display = 'block';
                 verificarUsernameConflito();
             })
             .catch(function () {

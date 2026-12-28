@@ -52,7 +52,7 @@
                 } elseif ($dataAtiv && $plano->ciclo) {
                     $cicloInt = intval(preg_replace('/[^0-9]/','', (string)$plano->ciclo));
                     if ($cicloInt <= 0) { $cicloInt = (int) $plano->ciclo; }
-                    $dataTerm = $dataAtiv->copy()->addDays($cicloInt - 1)->startOfDay();
+                    $dataTerm = $dataAtiv->copy()->addDays($cicloInt)->startOfDay();
                 } else {
                     $dataTerm = null;
                 }
@@ -201,7 +201,7 @@
                                         } elseif (!empty($pl->data_ativacao) && !empty($pl->ciclo)) {
                                             $cicloInt = intval(preg_replace('/\D/', '', (string) $pl->ciclo));
                                             if ($cicloInt <= 0) { $cicloInt = (int) $pl->ciclo ?: 30; }
-                                            $proximaDisplay = \Carbon\Carbon::parse($pl->data_ativacao)->addDays($cicloInt - 1)->format('d/m/Y');
+                                            $proximaDisplay = \Carbon\Carbon::parse($pl->data_ativacao)->addDays($cicloInt)->format('d/m/Y');
                                         }
                                     @endphp
                                     <div class="muted">Ativação: {{ $pl->data_ativacao ? \Carbon\Carbon::parse($pl->data_ativacao)->format('d/m/Y') : '—' }} • Ciclo: {{ $pl->ciclo ?? '—' }} dias • Próx: {{ $proximaDisplay }}</div>

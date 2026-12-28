@@ -344,6 +344,7 @@ class PlanoController extends Controller
             'cliente_id'       => 'sometimes|required|exists:clientes,id',
             'estado'           => 'sometimes|required|string',
             'data_ativacao'    => 'sometimes|required|date',
+            'proxima_renovacao'=> 'sometimes|nullable|date',
             'tipo'             => 'sometimes|required|in:familiar,institucional,empresarial,site',
             'mikrotik_username'=> 'nullable|string|max:100',
         ]);
