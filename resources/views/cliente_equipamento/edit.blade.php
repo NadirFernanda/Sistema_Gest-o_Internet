@@ -3,8 +3,8 @@
 @section('page-title', 'Editar Equipamento do Cliente')
 
 @section('content')
-<div class="container" style="max-width: 600px; margin: 40px auto;">
-    <h2>Editar Vínculo de Equipamento</h2>
+@include('layouts.partials.clientes-hero', ['title' => 'Editar Vínculo de Equipamento', 'subtitle' => $cliente->nome])
+<div class="container sg-legacy-form">
     <div style="margin-bottom: 10px;"><strong>BI do Cliente:</strong> {{ $cliente->bi ?? '-' }}<br><strong>Nome:</strong> {{ $cliente->nome }}</div>
     {{-- back button removed from header area --}}
     <form action="{{ route('cliente_equipamento.update', [$cliente->id, $vinculo->id]) }}" method="POST" style="margin-top: 20px;">

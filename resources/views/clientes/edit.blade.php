@@ -42,7 +42,7 @@
         'heroCtAs' => '<a href="'.route('clientes.show', $cliente->id).'" class="btn btn-ghost">← Ficha do cliente</a>',
     ])
 
-    <div style="max-width:660px; margin:24px auto 56px; padding:0 16px;">
+    <div class="sg-form-layout">
 
         {{-- Client context chip --}}
         <div class="client-chip">

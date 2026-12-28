@@ -13,7 +13,7 @@
         'heroCtAs' => '<a href="'.route('planos.index').'" class="btn btn-ghost">← Planos</a>',
     ])
 
-    <div style="max-width:660px; margin:24px auto 56px; padding:0 16px;">
+    <div class="sg-form-layout">
         @include('planos._form')
     </div>
 

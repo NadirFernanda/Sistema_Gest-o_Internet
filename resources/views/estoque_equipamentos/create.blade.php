@@ -47,12 +47,12 @@
         background: #e0a800;
     }
 </style>
-<div class="container" style="max-width: 500px; margin: 40px auto;">
+@include('layouts.partials.clientes-hero', ['title' => 'Cadastrar Equipamento no Estoque'])
+<div class="container sg-legacy-form">
     {{-- botão-ícone 'Voltar' centralizado acima do formulário --}}
     <div style="text-align:center; max-width:500px; margin:0 auto 12px;">
         <a href="{{ route('estoque_equipamentos.index') }}" class="btn btn-ghost" title="Voltar" aria-label="Voltar" style="display:inline-block; margin:0 auto 12px;">Voltar</a>
     </div>
-    <h2 style="text-align:center;">Cadastrar Equipamento no Estoque</h2>
     <form action="{{ route('estoque_equipamentos.store') }}" method="POST" class="form-modern" enctype="multipart/form-data">
         @csrf
         <div class="form-group">

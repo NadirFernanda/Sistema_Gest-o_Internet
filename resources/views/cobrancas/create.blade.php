@@ -47,7 +47,7 @@
         'heroCtAs' => '<a href="'.route('cobrancas.index').'" class="btn btn-ghost">← Cobranças</a>',
     ])
 
-    <div style="max-width:660px; margin:24px auto 56px; padding:0 16px;">
+    <div class="sg-form-layout">
 
         @if($errors->any())
             <div class="pf-alert pf-alert--warn">

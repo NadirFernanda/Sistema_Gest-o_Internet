@@ -25,9 +25,9 @@
     .form-modern .form-group { margin-bottom: 18px; text-align: left; }
     .form-modern .btn-primary { background: #f7b500; color: #fff; border: none; border-radius: 10px; font-size: 1.2rem; padding: 12px 0; width: 100%; margin-top: 10px; }
 </style>
-<div class="container" style="max-width: 500px; margin: 40px auto;">
+@include('layouts.partials.clientes-hero', ['title' => 'Editar Equipamento'])
+<div class="container sg-legacy-form">
     {{-- back button removed from header area --}}
-    <h2 style="text-align:center;">Editar Equipamento</h2>
     <form action="{{ route('estoque_equipamentos.update', $equipamento->id) }}" method="POST" class="form-modern" enctype="multipart/form-data">
         @csrf
         @method('PUT')

@@ -48,7 +48,7 @@
         'heroCtAs' => '<a href="'.route('clientes').'" class="btn btn-ghost">← Clientes</a>',
     ])
 
-    <div style="max-width:660px; margin:24px auto 56px; padding:0 16px;">
+    <div class="sg-form-layout">
 
         @if(session('success'))
             <div class="pf-alert pf-alert--success">{{ session('success') }}</div>

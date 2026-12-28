@@ -34,11 +34,11 @@
     .form-modern .btn-primary:hover { background: #e0a800; }
     .text-danger { color: #b91c1c; font-size: 0.85rem; margin-top: 2px; display: block; }
 </style>
-<div class="container" style="max-width: 560px; margin: 40px auto;">
+@include('layouts.partials.clientes-hero', ['title' => 'Editar Produto', 'subtitle' => $item->nome])
+<div class="container sg-legacy-form">
     <div style="text-align:center; margin-bottom:12px;">
         <a href="{{ route('catalog_equipamentos.index') }}" class="btn btn-ghost">← Voltar ao catálogo</a>
     </div>
-    <h2 style="text-align:center; margin-bottom:1.5rem;">Editar Produto — {{ $item->nome }}</h2>
 
     @if($errors->any())
         <div class="alert alert-error" style="margin-bottom:1rem;">

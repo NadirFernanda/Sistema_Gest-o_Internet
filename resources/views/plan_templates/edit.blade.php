@@ -3,8 +3,8 @@
 @section('page-title', 'Editar Modelo de Plano')
 
 @section('content')
+  @include('layouts.partials.clientes-hero', ['title' => 'Editar Modelo de Plano'])
   <div class="container">
-    <h1>Editar Plano</h1>
     <form action="{{ route('plan-templates.update', $template) }}" method="POST">
       @csrf
       @method('PUT')

@@ -128,8 +128,9 @@
         'subtitle' => 'Gestão de sites e utilizadores PPPoE',
     ])
 
+    <div class="mkt-filters">
     {{-- ── Barra de pesquisa e filtros (acima dos botões) ── --}}
-    <div style="max-width:1100px; margin:0 auto 8px; display:flex; gap:8px; align-items:center;">
+    <div class="mkt-filter-row" style="max-width:1100px; margin:0 auto 8px; display:flex; gap:8px; align-items:center;">
 
         {{-- Pesquisa por nome / username --}}
         <div style="position:relative; flex:1;">
@@ -163,7 +164,7 @@
     </div>
 
     {{-- ── Linha 2: site picker ── --}}
-    <div style="max-width:1100px; margin:0 auto 8px; display:flex; gap:8px; align-items:center;">
+    <div class="mkt-filter-row" style="max-width:1100px; margin:0 auto 8px; display:flex; gap:8px; align-items:center;">
 
         {{-- Dropdown pesquisável de sites --}}
         <div class="site-picker" id="sitePicker">
@@ -210,6 +211,7 @@
         <a href="{{ route('mikrotik.sites.create') }}" class="btn btn-cta" style="white-space:nowrap;">+ Novo Site</a>
         @endunless
         <a href="{{ route('dashboard') }}" class="btn btn-ghost" style="white-space:nowrap;">Painel</a>
+    </div>
     </div>
 
     <div id="syncResult" style="max-width:1100px; margin:6px auto 0; font-size:0.85rem; color:#555; white-space:pre-line;"></div>

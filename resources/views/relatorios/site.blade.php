@@ -3,7 +3,7 @@
 @section('page-title', 'Relatório do Site')
 
 @section('content')
-<div style="max-width:1150px;margin:22px auto;padding:0 18px;">
+<div class="sg-report-page" style="max-width:1150px;margin:22px auto;padding:0 18px;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
         <div>
             <h1 style="margin:0;">Relatório: {{ $site->nome }}</h1>

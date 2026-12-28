@@ -4,8 +4,8 @@
 @section('page-title', 'Detalhes da Cobrança')
 
   @section('content')
+@include('layouts.partials.clientes-hero', ['title' => 'Detalhes da Cobrança'])
 <div class="container">
-    <h1>Detalhes da Cobrança</h1>
     <div class="card mt-4">
         <div class="card-body">
             <h5 class="card-title">{{ $cobranca->descricao }}</h5>

@@ -10,10 +10,16 @@
     @section('page-title', $title)
 @endif
 
-{{-- Só renderiza algo visível se houver botões de acção ou pesquisa --}}
-@if($heroCtAs || $heroSearch)
-<div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:12px 24px 0;">
-    @if($heroCtAs) {!! $heroCtAs !!} @endif
-    @if($heroSearch) {!! $heroSearch !!} @endif
-</div>
-@endif
+<header class="sg-panel-header">
+    <div class="sg-panel-header__copy">
+        <span class="sg-panel-header__eyebrow">AngolaWiFi · Gestão</span>
+        @if($title)<h1>{{ $title }}</h1>@endif
+        @if($subtitle)<p>{{ $subtitle }}</p>@endif
+    </div>
+    @if($heroCtAs || $heroSearch)
+        <div class="sg-panel-header__actions">
+            @if($heroCtAs) {!! $heroCtAs !!} @endif
+            @if($heroSearch) {!! $heroSearch !!} @endif
+        </div>
+    @endif
+</header>

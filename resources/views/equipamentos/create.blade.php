@@ -3,8 +3,8 @@
 @section('page-title', 'Cadastrar Equipamento')
 
 @section('content')
-<div class="container">
-    <h2>Cadastrar Equipamento para {{ $cliente->nome }}</h2>
+@include('layouts.partials.clientes-hero', ['title' => 'Cadastrar Equipamento', 'subtitle' => $cliente->nome])
+<div class="container sg-legacy-form">
     <form action="{{ route('equipamentos.store', $cliente->id) }}" method="POST">
         @csrf
         <div class="mb-3">

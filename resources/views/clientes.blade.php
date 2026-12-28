@@ -100,13 +100,23 @@
         @endif
 
         @if(isset($cliente))
+        <header class="sg-panel-header">
+            <div class="sg-panel-header__copy">
+                <span class="sg-panel-header__eyebrow">AngolaWiFi · Clientes</span>
+                <h1>{{ $cliente->nome }}</h1>
+                <p>Ficha do cliente e serviços associados</p>
+            </div>
+            <div class="sg-panel-header__actions">
+                <a href="{{ route('clientes') }}" class="btn btn-ghost">← Clientes</a>
+            </div>
+        </header>
         {{-- Barra de ações e busca (padronizada com Planos: pesquisa à esquerda, CTAs à direita) --}}
         <div class="clientes-toolbar" style="max-width:1100px;margin:18px auto;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;">
             <form method="GET" action="{{ url('/clientes') }}" id="formBuscaCliente" style="display:contents;">
                 <input type="search" name="busca" id="buscaClientes" placeholder="Pesquise por nome etc..." value="{{ request('busca') }}"
                        onsearch="this.form.submit()"
                        style="flex:1;min-width:160px;max-width:260px;height:40px;padding:8px 14px;border-radius:8px;border:2px solid var(--yellow-500);background:#fff;font-size:0.95rem;color:#1a1a1a;outline:none;" />
-                <button type="submit" style="flex-shrink:0;white-space:nowrap;height:40px;padding:0 18px;border-radius:8px;border:none;background:var(--yellow-500);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer;">Pesquisar</button>
+                <button type="submit" class="client-toolbar__action">Pesquisar</button>
             </form>
             @can('clientes.create')
                 @php $user = auth()->user(); @endphp
@@ -114,11 +124,11 @@
                     <a href="{{ url('/clientes/create') }}" class="btn btn-cta" style="white-space:nowrap;">Cadastrar</a>
                 @endif
             @endcan
-            <a href="{{ route('clientes.export.excel', request()->only('busca')) }}" class="btn btn-ghost" title="Exportar lista em Excel" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">
+            <a href="{{ route('clientes.export.excel', request()->only('busca')) }}" class="btn client-toolbar__action" title="Exportar lista em Excel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 Excel
             </a>
-            <a href="{{ route('clientes.export.pdf', request()->only('busca')) }}" class="btn" title="Exportar lista em PDF" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:#f7b500;color:#fff;border:none;" target="_blank" rel="noopener">
+            <a href="{{ route('clientes.export.pdf', request()->only('busca')) }}" class="btn client-toolbar__action" title="Exportar lista em PDF" target="_blank" rel="noopener">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 PDF
             </a>
@@ -138,7 +148,7 @@
             <div class="ficha-cliente" style="margin-top:12px;">
                 <div class="ficha-card" style="max-width:980px;margin:0 auto;padding:20px;background:linear-gradient(180deg,#fff9eb, #fffbe7);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
                     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                        <h2 style="margin:0;font-size:1.45rem;">Ficha do Cliente: {{ $cliente->nome }}</h2>
+                        <h2 style="margin:0;font-size:1.45rem;">Dados do cliente</h2>
                     </div>
 
                     <div class="cliente-dados-moderna" style="background:transparent;border-radius:10px;padding:18px 8px 6px 8px;margin-top:16px;">

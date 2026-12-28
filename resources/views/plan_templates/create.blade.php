@@ -3,8 +3,8 @@
 @section('page-title', 'Novo Modelo de Plano')
 
 @section('content')
+  @include('layouts.partials.clientes-hero', ['title' => 'Novo Modelo de Plano'])
   <div class="container">
-    <h1>Novo Plano</h1>
     <form action="{{ route('plan-templates.store') }}" method="POST">
       @csrf
       <div>

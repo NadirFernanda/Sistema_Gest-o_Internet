@@ -22,7 +22,7 @@
         </div>
     @endif
 
-    <div style="max-width:820px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 2px 8px #0001;padding:28px;">
+    <div class="email-settings-card" style="max-width:820px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 2px 8px #0001;padding:28px;">
         <form method="POST" action="{{ route('email-settings.update') }}">
             @csrf @method('PUT')
 

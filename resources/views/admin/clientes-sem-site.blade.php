@@ -3,7 +3,7 @@
 @section('page-title', 'Clientes sem site')
 
 @section('content')
-<div style="max-width:1100px;margin:24px auto;padding:0 18px;">
+<div class="sg-plain-page" style="max-width:1100px;margin:24px auto;padding:0 18px;">
     <h1>Clientes sem site</h1>
     <p>Atribua estes clientes a um site para os incluir na gestão e nos relatórios individuais.</p>
     @if(session('status'))<p class="alert alert-success">{{ session('status') }}</p>@endif

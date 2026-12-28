@@ -3,8 +3,8 @@
 @section('page-title', 'Modelos de Plano')
 
 @section('content')
+  @include('layouts.partials.clientes-hero', ['title' => 'Modelos de Plano', 'subtitle' => 'Configure os modelos usados nos planos dos clientes.'])
   <div class="container">
-    <h1>Planos</h1>
 
     <style>
       /* Toolbar for Planos templates modal — modernized, equal-width buttons */

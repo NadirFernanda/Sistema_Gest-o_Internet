@@ -100,7 +100,7 @@
             </div>
             <div class="alertas-toolbar-actions" style="flex-shrink:0;">
                 <button id="btnLimparFiltros" class="btn btn-ghost" style="height:40px;white-space:nowrap;">Limpar</button>
-                <a href="{{ route('plan-templates.index') }}" id="manageTemplatesBtn" class="btn btn-cta">Planos</a>
+                <a href="{{ route('plan-templates.index') }}" id="manageTemplatesBtn" class="btn btn-ghost">Modelos de plano</a>
                 @if(auth()->user() && (auth()->user()->hasRole('Administrador') || auth()->user()->isSocio()))
                     <a href="{{ route('planos.create') }}" class="btn btn-cta">Cadastrar</a>
                 @endif
