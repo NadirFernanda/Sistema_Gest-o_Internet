@@ -10,7 +10,9 @@ use App\Models\Plano;
 use App\Services\MikroTikService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
 
@@ -126,7 +128,7 @@ class MikroTikAdminController extends Controller
     public function storeSite(Request $request)
     {
         $data = $request->validate([
-            'nome'            => 'required|string|max:100',
+            'nome'            => $this->siteNameRules(),
             'localizacao'     => 'nullable|string|max:255',
             'host'            => 'required|string|max:100',
             'port'            => 'required|integer|min:1|max:65535',
@@ -140,7 +142,11 @@ class MikroTikAdminController extends Controller
         $data['active']      = $request->boolean('active', true);
         $data['user_prefix'] = $data['user_prefix'] ?? '';
 
-        MikroTikSite::create($data);
+        try {
+            MikroTikSite::create($data);
+        } catch (UniqueConstraintViolationException $e) {
+            throw ValidationException::withMessages(['nome' => 'Já existe um site com este nome.']);
+        }
 
         return redirect()->route('mikrotik.sites.create')->with('success', "Site \"{$data['nome']}\" criado. Pode criar o próximo.");
     }
@@ -155,7 +161,7 @@ class MikroTikAdminController extends Controller
     public function updateSite(Request $request, MikroTikSite $site)
     {
         $data = $request->validate([
-            'nome'            => 'required|string|max:100',
+            'nome'            => $this->siteNameRules($site->id),
             'localizacao'     => 'nullable|string|max:255',
             'host'            => 'required|string|max:100',
             'port'            => 'required|integer|min:1|max:65535',
@@ -174,9 +180,31 @@ class MikroTikAdminController extends Controller
             unset($data['password']);
         }
 
-        $site->update($data);
+        try {
+            $site->update($data);
+        } catch (UniqueConstraintViolationException $e) {
+            throw ValidationException::withMessages(['nome' => 'Já existe um site com este nome.']);
+        }
 
         return redirect()->route('mikrotik.sites.edit', $site)->with('success', 'Alterações guardadas.');
+    }
+
+    private function siteNameRules(?int $currentSiteId = null): array
+    {
+        return ['required', 'string', 'max:100', function ($attribute, $value, $fail) use ($currentSiteId) {
+            if (! is_string($value)) {
+                return;
+            }
+
+            $query = DB::table('mikrotik_sites')
+                ->whereRaw('LOWER(TRIM(nome)) = LOWER(TRIM(?))', [$value]);
+            if ($currentSiteId !== null) {
+                $query->where('id', '!=', $currentSiteId);
+            }
+            if ($query->exists()) {
+                $fail('Já existe um site com este nome.');
+            }
+        }];
     }
 
     /** Testar ligação a um site (AJAX). */
