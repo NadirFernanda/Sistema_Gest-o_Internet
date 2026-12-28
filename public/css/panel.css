@@ -31,7 +31,21 @@
         .sg-sb-logo img { width: 38px; height: 38px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
         .sg-sb-logo .sb-name { color: #F5A800; font-size: 1.08em; font-weight: 800; letter-spacing: -.3px; line-height: 1.1; }
         .sg-sb-logo .sb-tag  { color: rgba(255,255,255,.4); font-size: .68em; margin-top: 2px; }
-        .sg-sb-nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+        .sg-sb-nav {
+            flex: 1;
+            padding: 10px 0;
+            overflow-y: auto;
+            scrollbar-color: #f5a800 #1a1e3a;
+            scrollbar-width: thin;
+        }
+        .sg-sb-nav::-webkit-scrollbar { width: 10px; }
+        .sg-sb-nav::-webkit-scrollbar-track { background: #1a1e3a; }
+        .sg-sb-nav::-webkit-scrollbar-thumb {
+            background: #f5a800;
+            border: 2px solid #1a1e3a;
+            border-radius: 999px;
+        }
+        .sg-sb-nav::-webkit-scrollbar-thumb:hover { background: #e49a00; }
         .sg-nav-item {
             display: flex;
             align-items: center;
