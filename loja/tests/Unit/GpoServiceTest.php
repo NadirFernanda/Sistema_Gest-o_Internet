@@ -29,6 +29,7 @@ class GpoServiceTest extends TestCase
             && $request['reference'] === 'AW1234AB'
             && $request['amount'] === '200.00'
             && $request['token'] === 'merchant-frame-token'
+            && $request['mobile'] === 'PAYMENT'
             && $request['callbackUrl'] === 'https://shop.example/callback');
     }
 

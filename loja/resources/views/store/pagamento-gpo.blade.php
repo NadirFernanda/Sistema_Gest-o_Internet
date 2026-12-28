@@ -183,6 +183,15 @@
 .gpo-iframe-wrap {
   padding: 0;
 }
+.gpo-express-help {
+  margin: 1rem 1.25rem;
+  padding: .85rem 1rem;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e3a5f;
+  font-size: .82rem;
+  line-height: 1.5;
+}
 .gpo-iframe-wrap iframe {
   display: block;
   width: 100%;
@@ -524,6 +533,7 @@
             <img src="/img/emis_logo.jpg" alt="EMIS" height="44" style="display:block;width:auto;">
           </span>
         </div>
+        <p class="gpo-express-help">Depois de confirmar o número na EMIS, abra o MULTICAIXA Express e consulte <strong>Operações por Autorizar</strong>. O pedido pode aparecer aí mesmo que não receba uma notificação.</p>
         <div class="gpo-iframe-wrap">
           <iframe
             id="gpoFrame"
