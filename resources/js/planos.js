@@ -463,7 +463,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                         if (dias > 1) vencHtml = `<div class="plan-remaining"><span class="badge">${esc(dias)} dias para vencer</span></div>`;
                         else if (dias === 1) vencHtml = `<div class="plan-remaining"><span class="badge">1 dia para vencer</span></div>`;
                         else if (dias === 0) vencHtml = `<div class="plan-remaining"><span class="badge">Vence hoje</span></div>`;
-                        else vencHtml = `<div class="plan-remaining"><span class="badge badge-danger">Vencido ${esc(Math.abs(dias))} dia(s)</span></div>`;
+                        else vencHtml = `<div class="plan-remaining"><span class="badge badge-danger">Renovação vencida há ${esc(Math.abs(dias))} dia(s)</span></div>`;
                     }
                 } catch (_){ vencHtml = ''; }
 
@@ -477,8 +477,6 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                         statusClass = 'status-archived';
                     } else if (estado === 'suspenso') {
                         statusClass = 'status-red';
-                    } else if (dias !== null && dias <= -90) {
-                        statusClass = 'status-archived';
                     } else if (dias !== null && dias < 0) {
                         statusClass = 'status-expired';
                     } else if (estado === 'em aviso' || (dias !== null && dias <= 5)) {
@@ -488,16 +486,18 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                     }
                 } catch (_) { statusClass = ''; }
 
+                const estadoDivergente = estado === 'ativo' && dias !== null && dias < 0;
                 html += `
                         <article class="plan-card ${statusClass}" data-id="${p.id}">
                             <div class="plan-title">${esc(p.nome||p.name||'')}</div>
-                            <span class="plan-state plan-state--${estadoClass}">${esc(p.estado || 'Sem estado')}</span>
+                            <span class="plan-state plan-state--${estadoClass}">Estado registado: ${esc(p.estado || 'Sem estado')}</span>
                             <div class="plan-client" style="font-size:0.95rem;color:#333;margin-top:6px;font-weight:600">${esc(cliente)}</div>
                             <div class="plan-meta">
                                 <span class="plan-price">${esc(preco)}</span>
                                 <span class="plan-cycle">${esc((p.ciclo !== undefined && p.ciclo !== null && p.ciclo !== '') ? p.ciclo : (p.template && (p.template.ciclo !== undefined && p.template.ciclo !== null && p.template.ciclo !== '') ? p.template.ciclo : ''))}</span>
                             </div>
                             ${vencHtml}
+                            ${estadoDivergente ? '<div class="plan-state-warning">Estado ativo com renovação vencida. Confirme o pagamento e o estado no MikroTik.</div>' : ''}
                             <div class="muted" style="color:#444">${esc(p.description || p.descricao || '')}</div>
 
                             <div class="plan-actions">

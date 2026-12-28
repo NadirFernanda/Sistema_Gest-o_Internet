@@ -36,6 +36,9 @@ test('plan state filter requests the server and restores the colour classes', as
     const active = [{
         id: 201, nome: 'Plano Ativo', estado: 'Ativo',
         diasRestantes: 20, cliente: { nome: 'Zeta' },
+    }, {
+        id: 202, nome: 'Plano Divergente', estado: 'Ativo',
+        diasRestantes: -116, cliente: { nome: 'Yara' },
     }];
 
     const context = {
@@ -68,6 +71,10 @@ test('plan state filter requests the server and restores the colour classes', as
     assert.match(elements.planosLista.innerHTML, /plan-card status-green/);
     assert.match(elements.planosLista.innerHTML, /plan-state--ativo/);
     assert.match(elements.planosLista.innerHTML, /Plano Ativo/);
+    assert.match(elements.planosLista.innerHTML, /plan-card status-expired/);
+    assert.match(elements.planosLista.innerHTML, /Estado registado: Ativo/);
+    assert.match(elements.planosLista.innerHTML, /Renovação vencida há 116 dia\(s\)/);
+    assert.match(elements.planosLista.innerHTML, /Estado ativo com renovação vencida/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Vencido 1/);
 
     elements.btnLimparFiltros.listeners.click();
