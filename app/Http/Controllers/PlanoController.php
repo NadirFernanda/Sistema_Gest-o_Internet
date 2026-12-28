@@ -95,8 +95,13 @@ class PlanoController extends Controller
             }
 
             // Filter by estado (e.g. Ativo, Suspenso, Cancelado…)
-            if ($estado = $request->query('estado')) {
-                $query->where('planos.estado', $estado);
+            $estado = mb_strtolower(trim((string) $request->query('estado', '')));
+            if ($estado !== '') {
+                if (in_array($estado, ['ativo', 'activo'], true)) {
+                    $query->whereRaw('LOWER(TRIM(planos.estado)) IN (?, ?)', ['ativo', 'activo']);
+                } else {
+                    $query->whereRaw('LOWER(TRIM(planos.estado)) = ?', [$estado]);
+                }
             }
 
             // Filter by tipo (familiar, institucional, empresarial, site)
@@ -104,80 +109,77 @@ class PlanoController extends Controller
                 $query->where('planos.tipo', $tipo);
             }
 
-            if ($busca = $request->query('busca')) {
-            $busca = trim($busca);
-            // Use LOWER(... ) LIKE ? to provide case-insensitive search that
-            // works across different database engines (Postgres, MySQL, SQLite).
-            $buscaParam = mb_strtolower($busca);
+            if ($busca = trim((string) $request->query('busca', ''))) {
+                // Use LOWER(... ) LIKE ? to provide case-insensitive search that
+                // works across different database engines (Postgres, MySQL, SQLite).
+                $buscaParam = mb_strtolower($busca);
 
-            $query->where(function ($q) use ($buscaParam) {
-                $q->whereRaw('LOWER(planos.nome) LIKE ?', ["%{$buscaParam}%"])
-                    ->orWhereRaw('LOWER(planos.descricao) LIKE ?', ["%{$buscaParam}%"])
-                    ->orWhereRaw('LOWER(planos.estado) LIKE ?', ["%{$buscaParam}%"]);
-            });
-
-            // Determine DB driver early so it can be used for unaccent detection
-            try {
-                $driver = DB::getDriverName();
-            } catch (\Exception $e) {
-                $driver = config('database.default');
-            }
-
-            // Search related template and cliente fields (and support accent-insensitive search on PG if available)
-            $useUnaccent = false;
-            if ($driver === 'pgsql' || str_contains($driver, 'pgsql')) {
+                // Determine DB driver early so it can be used for unaccent detection
                 try {
-                    $has = DB::select("select extname from pg_extension where extname = 'unaccent'");
-                    $useUnaccent = !empty($has);
+                    $driver = DB::getDriverName();
                 } catch (\Exception $e) {
-                    $useUnaccent = false;
+                    $driver = config('database.default');
                 }
+
+                // Search related template and cliente fields (and support accent-insensitive search on PG if available)
+                $useUnaccent = false;
+                if ($driver === 'pgsql' || str_contains($driver, 'pgsql')) {
+                    try {
+                        $has = DB::select("select extname from pg_extension where extname = 'unaccent'");
+                        $useUnaccent = !empty($has);
+                    } catch (\Exception $e) {
+                        $useUnaccent = false;
+                    }
+                }
+
+                // Also try matching numeric fields using LIKE so partial matches
+                // (this favors user-friendly searches rather than exact numeric match).
+                // Use DB driver-aware CAST because different DBs use different syntax.
+                if ($driver === 'pgsql' || str_contains($driver, 'pgsql')) {
+                    $precoCast = 'CAST(planos.preco AS TEXT)';
+                    $cicloCast = 'CAST(planos.ciclo AS TEXT)';
+                } else {
+                    // MySQL, MariaDB and others: CAST to CHAR
+                    $precoCast = 'CAST(planos.preco AS CHAR)';
+                    $cicloCast = 'CAST(planos.ciclo AS CHAR)';
+                }
+
+                $like = "%{$buscaParam}%";
+                $query->where(function ($search) use ($like, $useUnaccent, $precoCast, $cicloCast) {
+                    $search->whereRaw('LOWER(planos.nome) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(planos.descricao) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(planos.estado) LIKE ?', [$like]);
+
+                    if ($useUnaccent) {
+                        $search->orWhereHas('template', function ($q) use ($like) {
+                            $q->whereRaw('unaccent(lower(name)) LIKE unaccent(lower(?))', [$like])
+                                ->orWhereRaw("unaccent(lower(COALESCE(description, ''))) LIKE unaccent(lower(?))", [$like]);
+                        })->orWhereHas('cliente', function ($q) use ($like) {
+                            $q->whereRaw('unaccent(lower(nome)) LIKE unaccent(lower(?))', [$like])
+                                ->orWhereRaw("unaccent(lower(COALESCE(bi, ''))) LIKE unaccent(lower(?))", [$like]);
+                        });
+                    } else {
+                        $search->orWhereHas('template', function ($q) use ($like) {
+                            $q->whereRaw('LOWER(name) LIKE ?', [$like])
+                                ->orWhereRaw("LOWER(COALESCE(description, '')) LIKE ?", [$like]);
+                        })->orWhereHas('cliente', function ($q) use ($like) {
+                            $q->whereRaw('LOWER(nome) LIKE ?', [$like])
+                                ->orWhereRaw("LOWER(COALESCE(bi, '')) LIKE ?", [$like]);
+                        });
+                    }
+
+                    $search->orWhereRaw("LOWER({$precoCast}) LIKE ?", [$like])
+                        ->orWhereRaw("LOWER({$cicloCast}) LIKE ?", [$like]);
+                });
             }
 
-            if ($useUnaccent) {
-                $query->orWhereHas('template', function ($q) use ($buscaParam) {
-                    $q->whereRaw("unaccent(lower(name)) LIKE unaccent(lower(?))", ["%{$buscaParam}%"]) 
-                      ->orWhereRaw("unaccent(lower(COALESCE(description, ''))) LIKE unaccent(lower(?))", ["%{$buscaParam}%"]);
-                });
-
-                $query->orWhereHas('cliente', function ($q) use ($buscaParam) {
-                    $q->whereRaw("unaccent(lower(nome)) LIKE unaccent(lower(?))", ["%{$buscaParam}%"]) 
-                      ->orWhereRaw("unaccent(lower(COALESCE(bi, ''))) LIKE unaccent(lower(?))", ["%{$buscaParam}%"]);
-                });
-            } else {
-                $query->orWhereHas('template', function ($q) use ($buscaParam) {
-                    $q->whereRaw('LOWER(name) LIKE ?', ["%{$buscaParam}%"]) 
-                      ->orWhereRaw("LOWER(COALESCE(description, '')) LIKE ?", ["%{$buscaParam}%"]);
-                });
-
-                $query->orWhereHas('cliente', function ($q) use ($buscaParam) {
-                    $q->whereRaw('LOWER(nome) LIKE ?', ["%{$buscaParam}%"]) 
-                      ->orWhereRaw("LOWER(COALESCE(bi, '')) LIKE ?", ["%{$buscaParam}%"]);
-                });
-            }
-
-            // Also try matching numeric fields using LIKE so partial matches
-            // (this favors user-friendly searches rather than exact numeric match).
-            // Use DB driver-aware CAST because different DBs use different syntax.
-            if ($driver === 'pgsql' || str_contains($driver, 'pgsql')) {
-                $precoCast = 'CAST(planos.preco AS TEXT)';
-                $cicloCast = 'CAST(planos.ciclo AS TEXT)';
-            } else {
-                // MySQL, MariaDB and others: CAST to CHAR
-                $precoCast = 'CAST(planos.preco AS CHAR)';
-                $cicloCast = 'CAST(planos.ciclo AS CHAR)';
-            }
-
-            $query->orWhereRaw("LOWER({$precoCast}) LIKE ?", ["%{$buscaParam}%"])
-                  ->orWhereRaw("LOWER({$cicloCast}) LIKE ?", ["%{$buscaParam}%"]);
-        }
-
-          // Ordena por nome do cliente em ordem alfabética para consistência
-          // usamos leftJoin para garantir planos sem cliente também apareçam
-            // Faz left join com a tabela de clientes e ordena por clientes.nome
+            // Mostrar primeiro planos ativos, depois os restantes, mantendo
+            // a ordem alfabética dos clientes em cada estado.
             $query->leftJoin('clientes', 'planos.cliente_id', '=', 'clientes.id')
                   ->select('planos.*')
-                  ->orderByRaw("LOWER(COALESCE(clientes.nome, ''))");
+                  ->orderByRaw("CASE WHEN LOWER(TRIM(planos.estado)) IN ('ativo', 'activo') THEN 0 WHEN LOWER(TRIM(planos.estado)) = 'em aviso' THEN 1 ELSE 2 END")
+                  ->orderByRaw("LOWER(COALESCE(clientes.nome, ''))")
+                  ->orderBy('planos.id');
 
             $limit = (int) $request->query('limit', 200);
             $limit = max(1, min($limit, 1000));

@@ -385,6 +385,12 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
         let _page = 1;
         let _hasMore = true;
         const _pageSize = 200;
+        let _requestVersion = 0;
+
+        function normalizedState(value){
+            const state = String(value || '').trim().toLocaleLowerCase('pt');
+            return state === 'activo' ? 'ativo' : state;
+        }
 
         // Aplica todos os filtros localmente e renderiza — igual ao applyFiltersAndRender() do alertas
         function applyFiltersAndRender(){
@@ -404,7 +410,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                     if(!nome.includes(busca) && !cliente.includes(busca) && !descr.includes(busca)) return false;
                 }
                 // estado
-                if(estado && (p.estado || '') !== estado) return false;
+                if(estado && normalizedState(p.estado) !== normalizedState(estado)) return false;
                 // tipo
                 if(tipo && (p.tipo || '') !== tipo) return false;
                 // template
@@ -434,7 +440,11 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
 
         function renderPlans(plans){
             if(!Array.isArray(plans) || !plans.length){
-                lista.innerHTML = `<div style="padding:24px;text-align:center;color:#666"><p style="margin:0 0 8px 0">Nenhum plano encontrado.</p><a href="${window.planosConfig.planosCreateRoute||'/planos/create'}" class="btn btn-cta">Cadastrar Primeiro Plano</a></div>`;
+                const filtered = input.value || document.getElementById('filtroEstado')?.value ||
+                    document.getElementById('filtroTipo')?.value || document.getElementById('filtroVencimento')?.value || _activeTemplateId;
+                const message = filtered ? 'Nenhum plano corresponde aos filtros escolhidos.' : 'Nenhum plano encontrado.';
+                const createLink = filtered ? '' : `<a href="${window.planosConfig.planosCreateRoute||'/planos/create'}" class="btn btn-cta">Cadastrar Primeiro Plano</a>`;
+                lista.innerHTML = `<div style="padding:24px;text-align:center;color:#666"><p style="margin:0 0 8px 0">${message}</p>${createLink}</div>` + renderLoadMore();
                 return;
             }
             function esc(s){ if(s === null || s === undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
@@ -442,7 +452,8 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             plans.forEach(p => {
                 const cliente = p.cliente && (p.cliente.nome || p.cliente.name) ? (p.cliente.nome || p.cliente.name) : '-';
                 const preco = p.preco ? ('Kz ' + Number(p.preco).toLocaleString('pt-AO', {minimumFractionDigits:2, maximumFractionDigits:2})) : '';
-                const estadoClass = (p.estado && p.estado.toLowerCase && p.estado.toLowerCase().includes('ativo')) ? 'ativo' : 'inativo';
+                const estado = normalizedState(p.estado);
+                const estadoClass = estado === 'ativo' ? 'ativo' : (estado === 'em aviso' ? 'aviso' : (estado === 'suspenso' ? 'suspenso' : 'default'));
 
                 // days remaining (diasRestantes) provided by server; render a small badge
                 const dias = (p.diasRestantes !== undefined && p.diasRestantes !== null) ? Number(p.diasRestantes) : null;
@@ -462,22 +473,25 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                 // a cor correta mesmo tendo X dias restantes.
                 let statusClass = '';
                 try {
-                    if (dias !== null) {
-                        if (dias <= -90) {
-                            statusClass = 'status-archived'; // cinza = vencido há 90+ dias
-                        } else if (dias < 0) {
-                            statusClass = 'status-expired';  // vermelho = vencido recente
-                        } else if (dias <= 5) {
-                            statusClass = 'status-yellow';   // amarelo = a vencer
-                        } else {
-                            statusClass = 'status-green';    // verde = vigente
-                        }
+                    if (estado === 'cancelado') {
+                        statusClass = 'status-archived';
+                    } else if (estado === 'suspenso') {
+                        statusClass = 'status-red';
+                    } else if (dias !== null && dias <= -90) {
+                        statusClass = 'status-archived';
+                    } else if (dias !== null && dias < 0) {
+                        statusClass = 'status-expired';
+                    } else if (estado === 'em aviso' || (dias !== null && dias <= 5)) {
+                        statusClass = 'status-yellow';
+                    } else if (estado === 'ativo' || (dias !== null && dias > 5)) {
+                        statusClass = 'status-green';
                     }
                 } catch (_) { statusClass = ''; }
 
                 html += `
                         <article class="plan-card ${statusClass}" data-id="${p.id}">
                             <div class="plan-title">${esc(p.nome||p.name||'')}</div>
+                            <span class="plan-state plan-state--${estadoClass}">${esc(p.estado || 'Sem estado')}</span>
                             <div class="plan-client" style="font-size:0.95rem;color:#333;margin-top:6px;font-weight:600">${esc(cliente)}</div>
                             <div class="plan-meta">
                                 <span class="plan-price">${esc(preco)}</span>
@@ -576,7 +590,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             });
             const bar = document.getElementById('activePlanFilter');
             if(bar) bar.style.display = 'none';
-            applyFiltersAndRender();
+            loadPlanosPage(1, false);
         }
 
         function clearAllFilters(){
@@ -596,7 +610,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             });
             var bar = document.getElementById('activePlanFilter');
             if(bar) bar.style.display = 'none';
-            applyFiltersAndRender();
+            loadPlanosPage(1, false);
         }
 
         // Cards de resumo: clique filtra por template
@@ -620,13 +634,13 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             var inp2 = document.getElementById('filtroDias');
             if(lbl)  lbl.style.display  = show ? 'inline' : 'none';
             if(inp2) inp2.style.display = show ? 'inline-block' : 'none';
-            applyFiltersAndRender();
+            loadPlanosPage(1, false);
         });
 
-        // Todos os outros selects filtram localmente sem nova chamada API
+        // Estado e tipo devem filtrar a base completa, não só a primeira página carregada.
         ['filtroEstado','filtroTipo'].forEach(function(id){
             var el = document.getElementById(id);
-            if(el) el.addEventListener('change', applyFiltersAndRender);
+            if(el) el.addEventListener('change', function(){ loadPlanosPage(1, false); });
         });
         var fDiasEl = document.getElementById('filtroDias');
         if(fDiasEl) fDiasEl.addEventListener('input', applyFiltersAndRender);
@@ -654,18 +668,21 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             return params.toString();
         }
 
-        function loadPlanosPage(page, append){
+        function loadPlanosPage(page, append, requestVersion){
             const base = (window.planosConfig && window.planosConfig.planosApi ? window.planosConfig.planosApi : '/api/planos');
             const query = buildQuery(page);
             if(!append){
+                requestVersion = ++_requestVersion;
                 lista.innerHTML = '<div style="padding:12px 0">A carregar…</div>';
                 _planosData = [];
                 _page = 1;
                 _hasMore = true;
             }
+            requestVersion = requestVersion || _requestVersion;
             fetch(base + (query ? ('?' + query) : ''), { headers: headers, credentials: 'same-origin' })
                 .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
                 .then(function(json){
+                    if(requestVersion !== _requestVersion) return;
                     const items = Array.isArray(json) ? json : [];
                     if(append){
                         _planosData = _planosData.concat(items);
@@ -675,10 +692,16 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                         _page = page;
                     }
                     _hasMore = items.length === _pageSize;
+                    // O filtro de vencimento usa diasRestantes calculados no servidor.
+                    // Carrega as páginas do estado/tipo selecionado antes de aplicar esse filtro.
+                    if(document.getElementById('filtroVencimento')?.value && _hasMore){
+                        loadPlanosPage(_page + 1, true, requestVersion);
+                        return;
+                    }
                     applyFiltersAndRender();
                     attachLoadMore();
                 })
-                .catch(function(){ lista.innerHTML = '<p>Erro ao carregar planos.</p>'; });
+                .catch(function(){ if(requestVersion === _requestVersion) lista.innerHTML = '<p>Erro ao carregar planos.</p>'; });
         }
 
         try{

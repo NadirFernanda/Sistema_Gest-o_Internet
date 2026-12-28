@@ -930,10 +930,15 @@
   border-radius: 14px !important;
   box-shadow: 0 2px 8px rgba(0,0,0,.06) !important;
 }
-.sg-page-body .planos-container #planosLista .plan-card.status-green { border-left-color: #3bb273; }
+.sg-page-body .planos-container #planosLista .plan-card.status-green { background: linear-gradient(180deg, #f1fbf4, #f8fdfa) !important; border-left-color: #3bb273 !important; }
+.sg-page-body .planos-container #planosLista .plan-card.status-yellow { background: linear-gradient(180deg, #fff8e8, #fffcf5) !important; border-left-color: #f1c453 !important; }
 .sg-page-body .planos-container #planosLista .plan-card.status-red,
-.sg-page-body .planos-container #planosLista .plan-card.status-expired { border-left-color: #e05a4f; }
-.sg-page-body .planos-container #planosLista .plan-card.status-archived { border-left-color: #9ca3af; }
+.sg-page-body .planos-container #planosLista .plan-card.status-expired { background: linear-gradient(180deg, #fff3f2, #fffafa) !important; border-left-color: #e05a4f !important; }
+.sg-page-body .planos-container #planosLista .plan-card.status-archived { background: linear-gradient(180deg, #f4f5f7, #fafbfc) !important; border-left-color: #9ca3af !important; opacity: 1 !important; }
+.sg-page-body .planos-container #planosLista .plan-state { display: inline-flex; align-self: flex-start; padding: 4px 9px; border-radius: 999px; background: #eef1f5; color: #4b5563; font-size: .75rem; font-weight: 750; }
+.sg-page-body .planos-container #planosLista .plan-state--ativo { background: #dff4e8; color: #17633c; }
+.sg-page-body .planos-container #planosLista .plan-state--aviso { background: #fff0c5; color: #815800; }
+.sg-page-body .planos-container #planosLista .plan-state--suspenso { background: #fde4e1; color: #a52a20; }
 .sg-page-body .planos-container #planosLista .plan-client { margin-top: 0 !important; color: #6b7280 !important; }
 .sg-page-body .planos-container #planosLista .plan-meta { gap: 8px !important; flex-wrap: wrap !important; }
 .sg-page-body .planos-container #planosLista .plan-actions { margin-top: auto; padding-top: 8px; }
