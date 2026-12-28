@@ -19,7 +19,7 @@
             <input type="search" name="q" value="{{ request('q') }}" placeholder="Pesquisar por nome ou e-mail..." class="search-input" />
             <button type="submit" class="btn btn-search">Pesquisar</button>
             @if(request('q'))
-                <a href="{{ route('admin.users.index') }}" class="btn btn-ghost" style="margin-left:6px;">Limpar</a>
+                <a href="{{ route('admin.users.index') }}" class="btn btn-ghost">Limpar</a>
             @endif
         </form>
         <div class="clientes-toolbar-actions">

@@ -86,7 +86,7 @@
                 <form action="{{ route('planos.destroy', $plano->id) }}" method="POST" onsubmit="return confirm('Apagar plano?');" style="margin:0;display:inline;">
                     @csrf
                     @method('DELETE')
-                    <button class="btn btn-secondary" type="submit">Apagar</button>
+                    <button class="btn btn-danger" type="submit">Apagar</button>
                 </form>
                 @endcan
                 @can('planos.edit')

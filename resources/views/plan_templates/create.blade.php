@@ -27,9 +27,9 @@
         <label>Estado</label>
         <input type="text" name="estado">
       </div>
-      <div style="margin-top:12px">
+      <div class="sg-form-actions">
         <button class="btn btn-primary" type="submit">Salvar Plano</button>
-        <a href="{{ route('plan-templates.index') }}" class="btn">Cancelar</a>
+      <a href="{{ route('plan-templates.index') }}" class="btn btn-ghost">Cancelar</a>
       </div>
     </form>
   </div>

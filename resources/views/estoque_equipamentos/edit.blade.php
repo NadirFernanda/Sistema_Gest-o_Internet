@@ -3,30 +3,11 @@
 @section('page-title', 'Editar Equipamento')
 
 @section('content')
-<style>
-    .form-modern input[type="text"],
-    .form-modern input[type="number"] {
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        padding: 10px 14px;
-        font-size: 1rem;
-        margin-bottom: 12px;
-        width: 100%;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        transition: border-color 0.2s, box-shadow 0.2s;
-        outline: none;
-    }
-    .form-modern input[type="text"]:focus,
-    .form-modern input[type="number"]:focus {
-        border-color: #f7b500;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.10);
-    }
-    .form-modern label { font-size: 0.98rem; color: #222; margin-bottom: 2px; font-weight: 500; }
-    .form-modern .form-group { margin-bottom: 18px; text-align: left; }
-    .form-modern .btn-primary { background: #f7b500; color: #fff; border: none; border-radius: 10px; font-size: 1.2rem; padding: 12px 0; width: 100%; margin-top: 10px; }
-</style>
-@include('layouts.partials.clientes-hero', ['title' => 'Editar Equipamento'])
-<div class="container sg-legacy-form">
+@include('layouts.partials.clientes-hero', [
+    'title' => 'Editar Equipamento',
+    'heroCtAs' => '<a href="'.e(route('estoque_equipamentos.index')).'" class="btn btn-ghost">← Voltar ao estoque</a>',
+])
+<div class="container sg-legacy-form sg-wide-form">
     {{-- back button removed from header area --}}
     <form action="{{ route('estoque_equipamentos.update', $equipamento->id) }}" method="POST" class="form-modern" enctype="multipart/form-data">
         @csrf

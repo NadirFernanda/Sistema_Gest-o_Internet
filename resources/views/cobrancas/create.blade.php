@@ -2,42 +2,10 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-    <style>
-        .pf-card{background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.07);padding:22px 26px 24px;margin-bottom:14px;}
-        .pf-card__header{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
-        .pf-card__step{width:28px;height:28px;border-radius:50%;background:#f5a623;color:#fff;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-        .pf-card__title{font-weight:700;font-size:.97rem;color:#1a1a2e;}
-        .pf-field{margin-bottom:15px;}
-        .pf-field:last-child{margin-bottom:0;}
-        .pf-label{display:block;font-size:.75rem;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;}
-        .pf-input,.pf-select{width:100%;height:46px;padding:0 14px;border:1.5px solid #e8eaf0;border-radius:10px;font-size:.93rem;color:#222;background:#fff;box-sizing:border-box;transition:border-color .15s,box-shadow .15s;appearance:none;-webkit-appearance:none;}
-        .pf-input:focus,.pf-select:focus{outline:none;border-color:#f5a623;box-shadow:0 0 0 3px rgba(245,166,35,.13);}
-        .pf-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px;cursor:pointer;}
-        .pf-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-        @media(max-width:540px){.pf-grid-2{grid-template-columns:1fr;}}
-        .field-err{font-size:.8rem;color:#c0392b;margin-top:5px;}
-        .field-hint{font-size:.78rem;color:#aaa;margin-top:5px;}
-        .pf-alert{padding:12px 16px;border-radius:10px;font-size:.88rem;margin-bottom:14px;}
-        .pf-alert--error{background:#fdecea;border:1px solid #f5bab5;color:#922b21;}
-        .pf-alert--warn{background:#fff8ec;border:1px solid #f5dba0;color:#7a5200;}
-        .pf-alert ul{margin:4px 0 0;padding-left:18px;}
-        .pf-submit{width:100%;height:54px;background:#f5a623;color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.02em;box-shadow:0 6px 22px rgba(245,166,35,.32);transition:opacity .15s,transform .1s;margin-top:6px;}
-        .pf-submit:hover{opacity:.9;}
-        .pf-submit:active{transform:scale(.99);}
-
-        /* Status pills */
-        .status-pills{display:flex;gap:10px;flex-wrap:wrap;}
-        .status-pill{cursor:pointer;border:2px solid #e6e9ef;border-radius:10px;padding:9px 20px;font-size:.88rem;font-weight:600;color:#666;transition:all .15s;user-select:none;flex:1;min-width:90px;text-align:center;}
-        .status-pill input[type=radio]{display:none;}
-        .status-pill:hover{border-color:#f5a623;color:#333;background:#fffbf2;}
-        .status-pill.pill-pendente.selected{border-color:#f5a623;background:#fff8ec;color:#d4820a;}
-        .status-pill.pill-pago.selected{border-color:#3bb273;background:#e8f7ef;color:#1a6b3d;}
-        .status-pill.pill-atrasado.selected{border-color:#e05a4f;background:#fdecea;color:#922b21;}
-    </style>
 @endpush
 
 @section('content')
-<div class="estoque-container-moderna">
+<div class="estoque-container-moderna cobrancas-form-page">
 
     @php $isEdit = isset($cobranca); @endphp
 

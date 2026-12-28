@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         function applyFiltersAndRender() {
             const lista = document.getElementById('alertasLista');
+            const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
             const busca = (document.getElementById('buscaAlerta')?.value || '').toLowerCase().trim();
             const estado = document.getElementById('estadoAlerta')?.value || '';
 
@@ -43,32 +44,28 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            // Use the same styled table wrapper and classes as Estoque de Equipamentos
-            let html = `<div class="estoque-tabela-moderna">` +
-                `<table class="tabela-estoque-moderna" style="width:100%;border-collapse:separate;min-width:640px;font-size:1.07em;">` +
+            let html = `<div class="sg-data-table">` +
+                `<table>` +
                 `<thead>` +
                 `<tr>` +
-                `<th style="text-align:center;vertical-align:middle;"><input type="checkbox" id="selecionarTodosAlertas"></th>` +
-                `<th style="text-align:center;vertical-align:middle;">Cliente</th>` +
-                `<th style="text-align:center;vertical-align:middle;">Plano</th>` +
-                `<th style="text-align:center;vertical-align:middle;">Contacto</th>` +
-                `<th style="text-align:center;vertical-align:middle;">Termina em</th>` +
-                `<th style="text-align:center;vertical-align:middle;">Data de Término</th>` +
-                /* Removida a coluna de ações para alertas (não necessária) */
+                `<th><input type="checkbox" id="selecionarTodosAlertas" aria-label="Selecionar todos"></th>` +
+                `<th>Cliente</th>` +
+                `<th>Plano</th>` +
+                `<th>Contacto</th>` +
+                `<th>Termina em</th>` +
+                `<th>Data de Término</th>` +
                 `</tr>` +
                 `</thead><tbody>`;
 
             alertas.forEach(a => {
-                let destaque = a.diasRestantes <= 2 ? ' style="background:#ffeaea;color:#c0392b;"' : '';
-                // No image column for alerts; keep row minimal
-                html += `<tr data-plano-id="${a.id}"${destaque}>` +
-                    `<td style="text-align:center;vertical-align:middle;"><input type="checkbox" class="chk-alerta" data-plano-id="${a.id}" data-nome="${a.nome}" data-contato="${a.contato}" data-email="${a.email}"></td>` +
-                    `<td style="text-align:center;vertical-align:middle;"><span style="font-weight:500;">${a.nome}</span></td>` +
-                    
-                    `<td style="text-align:center;vertical-align:middle;">${a.plano}</td>` +
-                    `<td style="text-align:center;vertical-align:middle;">${a.contato}</td>` +
-                    `<td style="text-align:center;vertical-align:middle;"><b>${a.diasRestantes} dias</b></td>` +
-                    `<td style="text-align:center;vertical-align:middle;">${a.dataTermino}</td>` +
+                let destaque = a.diasRestantes <= 2 ? ' class="sg-alert-row--urgent"' : '';
+                html += `<tr data-plano-id="${esc(a.id)}"${destaque}>` +
+                    `<td><input type="checkbox" class="chk-alerta" data-plano-id="${esc(a.id)}" data-nome="${esc(a.nome)}" data-contato="${esc(a.contato)}" data-email="${esc(a.email)}" aria-label="Selecionar ${esc(a.nome)}"></td>` +
+                    `<td><strong>${esc(a.nome)}</strong></td>` +
+                    `<td>${esc(a.plano)}</td>` +
+                    `<td>${esc(a.contato)}</td>` +
+                    `<td><b>${esc(a.diasRestantes)} dias</b></td>` +
+                    `<td>${esc(a.dataTermino)}</td>` +
                     `</tr>`;
             });
 

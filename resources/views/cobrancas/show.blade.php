@@ -3,10 +3,10 @@
 
 @section('page-title', 'Detalhes da Cobrança')
 
-  @section('content')
+@section('content')
 @include('layouts.partials.clientes-hero', ['title' => 'Detalhes da Cobrança'])
-<div class="container">
-    <div class="card mt-4">
+<div class="container sg-detail-page">
+    <div class="card sg-detail-card">
         <div class="card-body">
             <h5 class="card-title">{{ $cobranca->descricao }}</h5>
             <p><strong>Cliente:</strong> {{ $cobranca->cliente_nome }}</p>
@@ -24,7 +24,10 @@
             </p>
         </div>
     </div>
-    <a href="{{ route('cobrancas.comprovante', $cobranca->id) }}" class="btn btn-primary mt-3" target="_blank">Gerar Comprovante PDF</a>
+    <div class="sg-detail-actions">
+        <a href="{{ route('cobrancas.comprovante', $cobranca->id) }}" class="btn btn-primary" target="_blank">Gerar Comprovante PDF</a>
+        <a href="{{ route('cobrancas.index') }}" class="btn btn-ghost">Voltar às cobranças</a>
+    </div>
 
     {{-- Downloads adicionais (se existirem anexos) --}}
     @include('partials.downloads', ['files' => $cobranca->files ?? $cobranca->attachments ?? []])

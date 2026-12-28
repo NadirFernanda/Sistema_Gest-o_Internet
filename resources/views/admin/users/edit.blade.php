@@ -6,12 +6,10 @@
         'title' => 'Editar Usuário',
         'subtitle' => '',
         'stackLeft' => true,
+        'heroCtAs' => '<a href="'.route('admin.users.index').'" class="btn btn-ghost">Voltar</a>',
     ])
 
-    <div style="margin-top:8px;"> <!-- back button removed -->
-    </div>
-
-    <div class="container" style="max-width:720px;margin:0 auto;">
+    <div class="sg-user-form">
         <form method="POST" action="{{ route('admin.users.update', $user->id) }}" class="form-modern">
             @csrf
             @method('PUT')

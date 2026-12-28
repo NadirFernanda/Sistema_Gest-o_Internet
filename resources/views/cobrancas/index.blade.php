@@ -3,90 +3,21 @@
 @section('content')
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/relatorio-cobrancas.css') }}">   
 @endpush
 
 
-<div class="d-flex justify-content-center" style="min-height: 100vh;">
-    <div class="relatorio-cobrancas-card" style="background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-radius: 32px; width: 100%; max-width: 1400px; min-height: 700px; margin: 40px auto; padding: 56px 48px; overflow-x: auto;">
+<div class="sg-report-list relatorio-cobrancas-card">
         @include('layouts.partials.clientes-hero', [
             'title' => 'Relatório de Cobranças',
             'subtitle' => '',
         ])
 
 
-    <!-- toolbar removed here: buttons will be placed above the filter fields in
-side the filter box -->                                                         
-    <style>
-    .filtro-modern-cobranca {
-        background: #f8f8f8;
-        border-radius: 12px;
-        padding: 14px 14px 10px 14px;
-        margin-bottom: 24px;
-        box-shadow: 0 1px 8px rgba(0,0,0,0.04);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 14px;
-        align-items: flex-end;
-        justify-content: flex-start;
-    }
-    .filtro-modern-cobranca .filtro-group {
-        display: flex;
-        flex-direction: column;
-        min-width: 120px;
-        flex: 1 1 140px;
-    }
-    .filtro-modern-cobranca label {
-        font-size: 0.97rem;
-        color: #222;
-        margin-bottom: 2px;
-        font-weight: 500;
-    }
-    .filtro-modern-cobranca input,
-    .filtro-modern-cobranca select {
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        padding: 8px 12px;
-        font-size: 1rem;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        transition: border-color 0.2s, box-shadow 0.2s;
-        outline: none;
-        margin-bottom: 0;
-    }
-    .filtro-modern-cobranca input:focus,
-    .filtro-modern-cobranca select:focus {
-        border-color: #f7b500;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.10);
-    }
-    .filtro-modern-cobranca .btn-primary {
-        background: #f7b500;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        font-size: 1rem;
-        padding: 8px 12px;
-        min-width: 88px;
-        margin-top: 0;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.08);
-        transition: background 0.2s;
-    }
-    .filtro-modern-cobranca .btn-primary:hover {
-        background: #e0a800;
-    }
-    @media (max-width: 700px) {
-        .filtro-modern-cobranca {
-            flex-direction: column;
-            gap: 10px 0;
-        }
-        .filtro-modern-cobranca .btn-primary {
-            width: 100%;
-        }
-    }
-    </style>
+
     <form method="GET" action="{{ route('cobrancas.index') }}" class="filtro-modern-cobranca filtro-moderna-extra">
         <div class="filtro-top" style="display:flex;align-items:center;width:100%;margin-bottom:12px;gap:12px;flex-wrap:nowrap;">
             <div class="filtro-top-actions" style="display:flex;gap:12px;align-items:center;">
-                <button type="button" id="filtrar-btn" class="btn btn-primary filtro-btn">Filtrar</button>
+                <button type="submit" id="filtrar-btn" class="btn btn-primary filtro-btn">Filtrar</button>
                 <a href="{{ route('cobrancas.index') }}" class="btn btn-secondary filtro-btn">Limpar</a>
                 @can('cobrancas.create')
                     <a href="{{ route('cobrancas.create') }}" class="btn btn-cta">Cobrança</a>
@@ -134,20 +65,6 @@ side the filter box -->
     </form>
     <div class="tabela-cobrancas-moderna">
     <table class="table table-bordered table-striped mt-4">
-    <style>
-    .relatorio-cobrancas-card table {
-        table-layout: auto;
-        width: auto !important;
-        min-width: 700px;
-        max-width: 100%;
-    }
-    .relatorio-cobrancas-card table th, .relatorio-cobrancas-card table td {    
-        white-space: nowrap;
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        font-size: 0.95rem;
-    }
-    </style>
         <thead>
             <tr>
                 <th>Nº</th>
@@ -207,8 +124,8 @@ side the filter box -->
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" class="text-center">Nenhuma cobrança encontr
-ada.</td>                                                                                       </tr>
+                    <td colspan="8" class="sg-data-table__empty">Nenhuma cobrança encontrada.</td>
+                </tr>
             @endforelse
         </tbody>
     </table>
@@ -216,116 +133,6 @@ ada.</td>                                                                       
         {{ $cobrancas->links() }}
     </div>
     </div>
-    <!-- Botão Voltar movido para cima -->
-    <style>
-    .relatorio-cabecalho-moderna {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 18px;
-    }
-    .relatorio-cabecalho-moderna h1 {
-        color: #f7b500;
-        font-size: 2.1em;
-        font-weight: bold;
-        margin-bottom: 0;
-    }
-    .relatorio-cabecalho-botoes {
-        display: flex;
-        gap: 18px;
-        margin-top: 6px;
-    }
-    .filtro-moderna-extra {
-        margin-bottom: 30px;
-        margin-top: 10px;
-        box-shadow: 0 2px 8px #0001;
-    }
-    .tabela-cobrancas-moderna {
-        background: #fff;
-        border-radius: 16px;
-        box-shadow: 0 2px 8px #0001;
-        padding: 18px 18px 8px 18px;
-        margin-top: 18px;
-    }
-    .tabela-cobrancas-moderna table {
-        width: 100%;
-        min-width: 700px;
-        font-size: 1.01em;
-        background: #fff;
-        border-radius: 8px;
-        overflow: hidden;
-    }
-    .tabela-cobrancas-moderna th {
-        background: #fffbe7;
-        color: #e0a800;
-        font-weight: bold;
-        font-size: 1.07em;
-        border-bottom: 2px solid #ffe6a0;
-    }
-    .tabela-cobrancas-moderna td {
-        background: #fff;
-        color: #222;
-        font-size: 1em;
-    }
-    .tabela-cobrancas-moderna tr {
-        border-bottom: 1px solid #f3e6b0;
-    }
-    .badge.bg-success {
-        /* use project yellow instead of green */
-        background: #f7b500 !important;
-        color: #fff !important;
-        font-weight: 500;
-        border-radius: 6px;
-        padding: 4px 12px;
-        margin: 2px 0;
-        display: inline-block;
-    }
-    .badge.bg-danger {
-        background: #e53935 !important;
-        color: #fff !important;
-        font-weight: 500;
-        border-radius: 6px;
-        padding: 4px 12px;
-        margin: 2px 0;
-        display: inline-block;
-    }
-    .badge.bg-warning {
-        background: #f7b500 !important;
-        color: #222 !important;
-        font-weight: 500;
-        border-radius: 6px;
-        padding: 4px 12px;
-        margin: 2px 0;
-        display: inline-block;
-    }
-    </style>
-</div>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-    const exportBtn = document.getElementById('export-excel');
-    if(!exportBtn) return;
-    const form = document.querySelector('form.filtro-modern-cobranca');
-    const exportBase = exportBtn.getAttribute('href');
-    exportBtn.addEventListener('click', function(e){
-        e.preventDefault();
-        if(!form){
-            window.open(exportBase, '_blank');
-            return;
-        }
-        const params = new URLSearchParams(new FormData(form)).toString();      
-        const url = params ? (exportBase + '?' + params) : exportBase;
-        window.open(url, '_blank');
-    });
 
-    // Filtrar (botão dentro do formulário): submete o formulário
-    const filtrarBtn = document.getElementById('filtrar-btn');
-    if(filtrarBtn && form){
-        filtrarBtn.addEventListener('click', function(){
-            form.submit();
-        });
-    }
-});
-</script>
 </div>
 @endsection

@@ -10,19 +10,14 @@
         'title' => 'Criar Usuário',
         'subtitle' => 'Adicionar novo usuário e atribuir papel',
         'stackLeft' => true,
+        'heroCtAs' => '<a href="'.route('admin.users.index').'" class="btn btn-ghost">Voltar</a>',
     ])
-
-    <div style="margin-top:8px;"> 
-        <div style="position:relative; max-width:720px; margin:0 auto 12px;">
-            <a href="{{ route('admin.users.index') }}" class="btn btn-ghost" title="Voltar" aria-label="Voltar" style="display:inline-block; margin:0 auto;">Voltar</a>
-        </div>
-    </div>
 
     @if(session('status'))
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
 
-    <div class="container" style="max-width:720px;margin:0 auto;">
+    <div class="sg-user-form">
         <form id="create-user-form" method="POST" action="{{ route('admin.users.store') }}" class="form-modern">
             @csrf
             <div class="form-group">

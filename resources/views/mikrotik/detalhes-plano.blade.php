@@ -1,142 +1,16 @@
 @extends('layouts.app')
-@php $hideSidebar = true; @endphp
 
 @section('page-title', 'Detalhes do Cliente')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-    <style>
-        .det-container { padding:0 0 48px; }
-
-        /* Back */
-        .det-back { display:inline-flex; align-items:center; gap:6px; color:#888; font-size:0.88rem; text-decoration:none; margin-bottom:18px; }
-        .det-back:hover { color:#f5a623; }
-
-        /* Header */
-        .det-header { background:#fff; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,.07); padding:22px 26px; margin-bottom:20px; display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-        .det-header__info h2 { font-size:1.4rem; font-weight:800; color:#1a1a2e; margin:0 0 6px; }
-        .det-header__meta { font-size:0.88rem; color:#777; display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:8px; }
-        .det-header__meta span { display:inline-flex; align-items:center; gap:4px; }
-        .det-header__meta code { background:#f4f6f9; padding:1px 7px; border-radius:5px; font-size:0.82rem; color:#444; }
-
-        /* Status badge */
-        .det-status { display:flex; align-items:center; gap:10px; padding:14px 20px; border-radius:12px; font-weight:700; font-size:1rem; white-space:nowrap; }
-        .det-status--online  { background:#d4edda; color:#155724; border:1.5px solid #c3e6cb; }
-        .det-status--offline { background:#f8d7da; color:#721c24; border:1.5px solid #f5c6cb; }
-        .det-status--unknown { background:#e2e3e5; color:#383d41; border:1.5px solid #d6d8db; }
-        .det-status__dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
-        .det-status__dot--on  { background:#28a745; box-shadow:0 0 0 3px rgba(40,167,69,.25); }
-        .det-status__dot--off { background:#dc3545; }
-        .det-status__dot--unk { background:#999; }
-        .det-status__sub { font-size:0.8rem; font-weight:400; opacity:.8; margin-top:3px; }
-
-        /* Session info card */
-        .session-card { background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%); border-radius:14px; padding:20px 26px; margin-bottom:20px; color:#fff; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-        @media(max-width:700px){ .session-card { grid-template-columns:repeat(2,1fr); } }
-        .session-item__lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:.65; margin-bottom:5px; }
-        .session-item__val { font-size:1.05rem; font-weight:800; font-family:monospace; word-break:break-all; }
-        .session-item__val--speed { font-size:0.9rem; font-family:inherit; display:flex; gap:8px; flex-wrap:wrap; }
-        .speed-pill { display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.15); padding:3px 10px; border-radius:20px; font-size:0.82rem; font-weight:700; }
-
-        /* Stats grid */
-        .det-stats { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:20px; }
-        @media(max-width:900px){ .det-stats { grid-template-columns:repeat(3,1fr); } }
-        @media(max-width:540px){ .det-stats { grid-template-columns:repeat(2,1fr); } }
-        .det-stat { background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.06); padding:16px 18px; }
-        .det-stat__val { font-size:1.3rem; font-weight:800; margin-bottom:4px; line-height:1.1; }
-        .det-stat__lbl { font-size:0.73rem; color:#999; font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
-        .det-stat--red    .det-stat__val { color:#c0392b; }
-        .det-stat--green  .det-stat__val { color:#2a8a55; }
-        .det-stat--orange .det-stat__val { color:#e07a20; }
-        .det-stat--blue   .det-stat__val { color:#2563eb; }
-        .det-stat--purple .det-stat__val { color:#7c3aed; }
-        .det-stat--teal   .det-stat__val { color:#0891b2; }
-        .stability-bar { margin-top:6px; height:4px; background:#eee; border-radius:3px; overflow:hidden; }
-        .stability-bar__fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e); }
-
-        /* Card base */
-        .det-card { background:#fff; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,.07); padding:22px 26px; margin-bottom:20px; }
-        .det-card__title { font-size:1rem; font-weight:700; color:#222; margin:0 0 16px; display:flex; align-items:center; gap:8px; }
-        .det-card__title span { font-size:0.78rem; font-weight:500; color:#bbb; }
-
-        /* Chart controls */
-        .chart-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
-        .range-btn { padding:4px 14px; border:1.5px solid #e0e6f0; border-radius:20px; background:#fff; font-size:0.8rem; font-weight:600; color:#777; cursor:pointer; transition:all .15s; }
-        .range-btn:hover  { border-color:#2563eb; color:#2563eb; }
-        .range-btn.active { background:#2563eb; border-color:#2563eb; color:#fff; }
-
-        /* Live stats under bandwidth chart */
-        .bw-live { display:flex; gap:24px; flex-wrap:wrap; margin-bottom:14px; align-items:flex-end; }
-        .bw-live__item { text-align:center; }
-        .bw-live__val { font-size:1.5rem; font-weight:800; line-height:1; }
-        .bw-live__lbl { font-size:0.7rem; color:#aaa; font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-top:3px; }
-        .bw-live__val--dl { color:#2563eb; }
-        .bw-live__val--ul { color:#16a34a; }
-        .bw-live__val--sm { font-size:0.9rem; font-weight:700; color:#555; font-family:monospace; }
-
-        /* Daily usage table */
-        .day-table { width:100%; border-collapse:collapse; font-size:0.84rem; }
-        .day-table th { padding:7px 12px; text-align:left; font-size:0.71rem; font-weight:700; color:#aaa; text-transform:uppercase; letter-spacing:.04em; border-bottom:2px solid #f0f2f5; }
-        .day-table td { padding:9px 12px; border-bottom:1px solid #f5f6f8; vertical-align:middle; }
-        .day-table tbody tr:last-child td { border-bottom:none; }
-        .day-table tbody tr:hover { background:#fafbfd; }
-        .bar-mini { display:inline-block; height:6px; border-radius:3px; vertical-align:middle; margin-right:6px; }
-
-        /* Events table */
-        .det-table { width:100%; border-collapse:collapse; font-size:0.86rem; }
-        .det-table thead { background:#f7f9fb; }
-        .det-table th { padding:9px 12px; text-align:left; font-size:0.73rem; font-weight:700; color:#999; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; border-bottom:2px solid #edf0f4; }
-        .det-table td { padding:10px 12px; border-bottom:1px solid #f2f4f7; vertical-align:middle; }
-        .det-table tbody tr:last-child td { border-bottom:none; }
-        .det-table tbody tr:hover { background:#fafbfd; }
-
-        .ev-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:20px; font-size:0.76rem; font-weight:700; }
-        .ev-online  { background:#d4edda; color:#155724; }
-        .ev-offline { background:#f8d7da; color:#721c24; }
-
-        /* Filter buttons */
-        .det-filters { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
-        .det-filter { padding:5px 16px; border-radius:20px; border:1.5px solid #e0e6f0; background:#fff; font-size:0.82rem; font-weight:600; cursor:pointer; color:#666; transition:all .15s; }
-        .det-filter:hover { border-color:#f5a623; color:#f5a623; }
-        .det-filter.active { background:#f5a623; border-color:#f5a623; color:#fff; }
-
-        /* Timeline */
-        .det-timeline { margin-top:24px; padding-top:20px; border-top:1px solid #f0f2f5; }
-        .det-timeline h4 { font-size:0.92rem; font-weight:700; color:#333; margin:0 0 14px; }
-        .tl-item { display:flex; gap:14px; align-items:flex-start; margin-bottom:10px; }
-        .tl-time { min-width:90px; font-size:0.77rem; font-family:monospace; color:#888; padding-top:4px; }
-        .tl-body { flex:1; }
-        .tl-event { padding:8px 14px; border-radius:8px; font-size:0.83rem; font-weight:600; }
-        .tl-event--online  { background:#d4edda; color:#155724; border-left:4px solid #28a745; }
-        .tl-event--offline { background:#f8d7da; color:#721c24; border-left:4px solid #dc3545; }
-
-        .empty-state { text-align:center; padding:40px; color:#bbb; font-size:0.9rem; }
-        .no-data-msg  { text-align:center; padding:30px; color:#ccc; font-size:0.85rem; }
-
-        /* Diagnostic traffic card */
-        .det-diag { display:flex; align-items:flex-start; gap:16px; border-radius:14px; padding:18px 22px; margin-bottom:20px; }
-        .det-diag--critico { background:#fdf2f2; border:1.5px solid #f5c6cb; }
-        .det-diag--aviso   { background:#fff8ec; border:1.5px solid #f5a62355; }
-        .det-diag--info    { background:#eff6ff; border:1.5px solid #bfdbfe; }
-        .det-diag__icon { font-size:1.5rem; line-height:1; flex-shrink:0; padding-top:2px; }
-        .det-diag__body { flex:1; }
-        .det-diag__title { font-weight:800; font-size:1rem; margin-bottom:6px; }
-        .det-diag--critico .det-diag__title { color:#c0392b; }
-        .det-diag--aviso   .det-diag__title { color:#7a5200; }
-        .det-diag--info    .det-diag__title { color:#1d4ed8; }
-        .det-diag__motivo  { font-size:0.88rem; line-height:1.55; }
-        .det-diag--critico .det-diag__motivo { color:#721c24; }
-        .det-diag--aviso   .det-diag__motivo { color:#7a5200; }
-        .det-diag--info    .det-diag__motivo { color:#1e40af; }
-        .det-diag__detalhe { font-size:0.8rem; margin-top:6px; opacity:.7; }
-    </style>
 @endpush
 
 @section('content')
-<div class="estoque-container-moderna" style="max-width:1200px;padding:28px 32px;">
+<div class="estoque-container-moderna mkt-detail-page">
 <div class="det-container">
 
-        <a href="{{ route('mikrotik.index') }}" class="det-back">← Voltar à lista MikroTik</a>
+        <a href="{{ route('mikrotik.index') }}" class="btn btn-ghost det-back">← Voltar à lista MikroTik</a>
 
         {{-- ── Header ── --}}
         <div class="det-header">
@@ -195,10 +69,10 @@
                            placeholder="Ex: 923456789"
                            style="width:100%;height:42px;padding:0 12px;border:1.5px solid #e0e6f0;border-radius:10px;font-size:0.93rem;box-sizing:border-box;">
                 </div>
-                <button onclick="guardarUsername()" style="height:42px;padding:0 20px;background:#f5a623;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;white-space:nowrap;">
+                <button onclick="guardarUsername()" class="btn btn-primary">
                     Guardar e Sincronizar
                 </button>
-                <button onclick="carregarSecrets()" style="height:42px;padding:0 16px;background:#fff;color:#555;border:1.5px solid #e0e6f0;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap;">
+                <button onclick="carregarSecrets()" class="btn btn-ghost">
                     Ver secrets do router
                 </button>
             </div>
@@ -450,7 +324,7 @@
                         @endforeach
                         @if($siteId)
                         <button onclick="verScheduler({{ $siteId }}, '{{ implode(',', array_column($dropsFixos, 'horario')) }}')"
-                            style="background:#f5a623;color:#fff;border:none;border-radius:6px;padding:4px 14px;font-size:.85rem;font-weight:700;cursor:pointer;">
+                            class="btn btn-primary">
                             Gerir Scheduler
                         </button>
                         @endif
@@ -465,7 +339,7 @@
                     @if($siteId)
                     <div style="margin-top:6px;">
                         <button onclick="verScheduler({{ $siteId }}, '')"
-                            style="background:#e8eaf0;color:#555;border:none;border-radius:6px;padding:4px 14px;font-size:.83rem;font-weight:600;cursor:pointer;">
+                            class="btn btn-ghost">
                             Ver regras do Scheduler
                         </button>
                     </div>
@@ -475,7 +349,7 @@
                     <span style="color:#aaa;margin-left:6px;font-size:.85rem;">Nenhum padrão de queda agendada detectado nos últimos 30 dias.</span>
                     @if($siteId)
                     <button onclick="verScheduler({{ $siteId }}, '')"
-                        style="background:#e8eaf0;color:#555;border:none;border-radius:6px;padding:4px 14px;font-size:.83rem;font-weight:600;cursor:pointer;margin-left:8px;">
+                        class="btn btn-ghost">
                         Ver regras do Scheduler
                     </button>
                     @endif
@@ -568,13 +442,11 @@
                     <input type="date" name="date_to" value="{{ $filterDateTo ?? '' }}"
                            style="border:1.5px solid #e0e6f0;border-radius:8px;padding:.3rem .65rem;font-size:.85rem;color:#333;background:#fff;">
                 </div>
-                <button type="submit"
-                        style="background:#f5a623;color:#fff;border:none;border-radius:8px;padding:.35rem 1rem;font-size:.85rem;font-weight:600;cursor:pointer;">
+                <button type="submit" class="btn btn-search">
                     Filtrar
                 </button>
                 @if($filterDateFrom || $filterDateTo)
-                <a href="{{ request()->url() }}"
-                   style="background:#f5f5f5;color:#666;border-radius:8px;padding:.35rem .9rem;font-size:.85rem;font-weight:600;text-decoration:none;line-height:2;">
+                <a href="{{ request()->url() }}" class="btn btn-ghost">
                     Limpar
                 </a>
                 <span style="font-size:.8rem;color:#888;align-self:center;">

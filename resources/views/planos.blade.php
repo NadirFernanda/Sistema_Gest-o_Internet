@@ -2,35 +2,6 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-    <style>
-        /* Page-specific styles */
-        #templatesModal { position:fixed; inset:0; display:none; background:rgba(0,0,0,0.48); align-items:center; justify-content:center; z-index:1200; }
-        #templatesModal .modal { background:#fff; width:94%; max-width:1200px; border-radius:10px; padding:18px; box-shadow:0 10px 40px rgba(0,0,0,0.16); max-height:80vh; overflow:auto; }
-        #planosLista .action-buttons{ display:flex; gap:8px; align-items:center; }
-        /* Prefer compact icon-only buttons in action columns */
-        #planosLista .action-buttons .btn-icon{ min-width:40px; width:40px; height:40px; padding:6px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
-        #planosLista .action-buttons .btn-icon svg{ width:18px; height:18px; }
-        /* Fallback textual buttons keep reduced footprint */
-        #planosLista .action-buttons .btn{ min-width:0; padding:6px 8px; border-radius:8px; font-weight:700; font-size:0.95rem; }
-        #planosLista .action-buttons .btn-remove{ background: #f3f3f3 !important; color: #222 !important; box-shadow: none !important; border: 1px solid #e6e6e6 !important; }
-        @media (max-width:900px){ #planosLista .action-buttons{ flex-direction:row; } #planosLista .action-buttons .btn{ min-width:0; } }
-        /* Add breathing room between the search bar and the plan cards */
-        #planosLista .plan-grid { margin-top: 18px; display:flex; gap:18px; flex-wrap:wrap; align-items:stretch; }
-          /* Immediate override to force inline alignment of plan meta items
-              Uses high-specificity selectors and !important so it takes effect
-              even if other CSS files are loaded later. */
-          #planosLista .plan-card .plan-meta { display:flex !important; gap:12px !important; align-items:center !important; flex-wrap:nowrap !important; }
-          #planosLista .plan-card .plan-meta > .plan-price,
-          #planosLista .plan-card .plan-meta > .plan-cycle { display:inline-flex !important; align-items:center !important; line-height:1 !important; margin:0 8px 0 0 !important; padding:0 !important; }
-          /* hide any remaining status badges inside cards (status shown in details only) */
-          #planosLista .plan-card .status-badge { display:none !important; visibility:hidden !important; }
-          /* Card layout for plan cards: ensure client name fits and description truncates */
-          #planosLista .plan-card { background:#fff; padding:12px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.04); min-width:200px; max-width:340px; flex:1 1 220px; display:flex; flex-direction:column; justify-content:space-between; }
-          #planosLista .plan-card .plan-title { font-weight:800; font-size:1.06rem; color:#222; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-          #planosLista .plan-card .plan-client { color:#666; font-size:0.95rem; margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-          #planosLista .plan-card .muted { margin-top:8px; color:#444; flex:1 1 auto; overflow:hidden; max-height:3.6em; display:block; }
-          #planosLista .plan-card .plan-actions { margin-top:12px; display:flex; gap:8px; align-items:center; }
-    </style>
 @endpush
 
 @section('content')
@@ -99,7 +70,7 @@
                        style="display:none;width:64px;height:40px;padding:6px 8px;border-radius:8px;border:1px solid #dde3ec;font-size:0.97rem;flex-shrink:0;">
             </div>
             <div class="alertas-toolbar-actions" style="flex-shrink:0;">
-                <button id="btnLimparFiltros" class="btn btn-ghost" style="height:40px;white-space:nowrap;">Limpar</button>
+                <button id="btnLimparFiltros" class="btn btn-ghost">Limpar</button>
                 <a href="{{ route('plan-templates.index') }}" id="manageTemplatesBtn" class="btn btn-ghost">Modelos de plano</a>
                 @if(auth()->user() && (auth()->user()->hasRole('Administrador') || auth()->user()->isSocio()))
                     <a href="{{ route('planos.create') }}" class="btn btn-cta">Cadastrar</a>
@@ -136,7 +107,7 @@
 
         <div id="activePlanFilter" style="display:none;max-width:1100px;margin:10px auto 0;padding:8px 14px;background:#fff8e1;border:1px solid #f7b500;border-radius:8px;align-items:center;gap:10px;">
             <span style="font-size:0.93rem;color:#333;">A mostrar planos de: <strong id="activePlanFilterName"></strong></span>
-            <button id="clearPlanFilter" style="margin-left:auto;background:transparent;border:1px solid #aaa;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:0.88rem;color:#555;">✕ Limpar filtro</button>
+            <button id="clearPlanFilter" class="btn btn-ghost" style="margin-left:auto;">✕ Limpar filtro</button>
         </div>
 
         <div class="planos-lista" id="planosLista">
@@ -149,7 +120,7 @@
         <div class="modal">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <h3 style="margin:0;font-size:1.05rem;">Acesso negado</h3>
-                <button id="noPermClose" style="background:transparent;border:0;font-size:1.1rem;cursor:pointer;">✕</button>
+                <button id="noPermClose" class="btn-icon" type="button" aria-label="Fechar">✕</button>
             </div>
             <p id="noPermBody" style="margin:0 0 12px;">Você não tem permissão para executar esta ação. Por favor contacte o administrador do sistema para obter acesso.</p>
             <p style="margin:0 0 18px;">Enviar e-mail: <a id="noPermMailLink" href="mailto:{{ config('mail.from.address', 'admin@angolawifi.ao') }}">{{ config('mail.from.address', 'admin@angolawifi.ao') }}</a></p>

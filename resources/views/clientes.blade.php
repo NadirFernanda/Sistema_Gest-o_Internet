@@ -187,7 +187,7 @@
                                 @endforeach
                                 @if($siteId)
                                 <button onclick="verScheduler({{ $siteId }}, '{{ implode(',', array_column($dropsFixos, 'horario')) }}')"
-                                    style="background:#f5a623;color:#fff;border:none;border-radius:8px;padding:6px 16px;font-size:.88rem;font-weight:700;cursor:pointer;margin-left:4px;">
+                                    class="btn btn-primary">
                                     Gerir Scheduler
                                 </button>
                                 @endif
@@ -202,7 +202,7 @@
                             @if($siteId)
                             <div style="margin-top:8px;">
                                 <button onclick="verScheduler({{ $siteId }}, '')"
-                                    style="background:#e8eaf0;color:#555;border:none;border-radius:8px;padding:5px 14px;font-size:.85rem;font-weight:600;cursor:pointer;">
+                                    class="btn btn-ghost">
                                     Ver regras do Scheduler
                                 </button>
                             </div>
@@ -357,62 +357,6 @@
                         </div>
                     </div>
                 </form>
-                <style>
-                .form-editar-cliente-moderna {
-                    background: #fffbe7;
-                    border-radius: 10px;
-                    box-shadow: 0 2px 8px #0001;
-                    padding: 24px 32px 18px 32px;
-                    margin-bottom: 24px;
-                    max-width: 900px;
-                    margin-left: auto;
-                    margin-right: auto;
-                    transition: opacity 240ms ease, transform 240ms ease;
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-                .form-editar-grid {
-                    display: grid;
-                    grid-template-columns: 1fr 1fr 1fr 1fr;
-                    gap: 18px 24px;
-                    align-items: end;
-                }
-                .form-editar-campo label {
-                    display: block;
-                    margin-bottom: 4px;
-                    font-size: 1.08em;
-                }
-                .form-editar-campo input {
-                    width: 100%;
-                    padding: 7px 10px;
-                    border-radius: 5px;
-                    border: 1px solid #e0c36a;
-                    font-size: 1.08em;
-                }
-                .form-editar-botoes {
-                    grid-column: 1 / span 4;
-                    display: flex;
-                    align-items: center;
-                    margin-top: 8px;
-                }
-                .form-editar-botoes .btn-primary {
-                    background: #f7b500;
-                    color: #fff;
-                    font-size: 1.15em;
-                    font-weight: bold;
-                    border: none;
-                    border-radius: 6px;
-                    padding: 10px 38px;
-                    transition: background 0.2s;
-                }
-                .form-editar-botoes .btn-primary:hover {
-                    background: #e0a800;
-                }
-                .form-editar-cliente-moderna.closing {
-                    opacity: 0;
-                    transform: translateY(6px);
-                }
-                </style>
                 <h3 style="margin-top:24px;">Equipamentos Instalados</h3>
                     <div style="display:flex;gap:8px;align-items:center;justify-content:center;width:100%;">
                     @unless(auth()->user()->isSocio())

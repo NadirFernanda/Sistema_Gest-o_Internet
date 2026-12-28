@@ -11,19 +11,18 @@
             'subtitle' => ''
         ])
         {{-- Toolbar abaixo do header: busca, filtros, dias e CTAs --}}
-        <div class="alertas-toolbar" style="flex-wrap:wrap;gap:10px;">
-            <div class="alertas-toolbar-left" style="flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <div class="alertas-toolbar">
+            <div class="alertas-toolbar-left">
                 <input type="search" id="buscaAlerta" placeholder="Pesquisar cliente, plano ou contacto…"
-                       class="search-input" style="flex:1;min-width:220px;height:40px;padding:8px 16px;border-radius:8px;border:1px solid #dde3ec;font-size:0.97rem;">
-                <select id="estadoAlerta" style="height:40px;padding:6px 12px;border-radius:8px;border:1px solid #dde3ec;font-size:0.97rem;background:#fff;cursor:pointer;">
+                       class="search-input">
+                <select id="estadoAlerta">
                     <option value="">Todos os estados</option>
                     <option value="vencido">Vencidos</option>
                     <option value="hoje">Vence hoje</option>
                     <option value="avencer">A vencer</option>
                 </select>
-                <label for="diasAlerta" style="white-space:nowrap;font-size:0.95rem;">Dias:</label>
-                <input type="number" id="diasAlerta" value="5" name="dias" min="1" max="365" class="dias-input"
-                       style="width:72px;height:40px;padding:6px 10px;border-radius:8px;border:1px solid #dde3ec;font-size:0.97rem;">
+                <label for="diasAlerta">Dias:</label>
+                <input type="number" id="diasAlerta" value="5" name="dias" min="1" max="365" class="dias-input">
             </div>
             <div class="alertas-toolbar-actions">
                 <button id="btnDispararAlertas" class="btn btn-cta">Disparar</button>

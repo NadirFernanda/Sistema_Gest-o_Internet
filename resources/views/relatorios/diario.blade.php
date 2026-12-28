@@ -3,22 +3,19 @@
 @section('page-title', 'Relatório Diário')
 
 @section('content')
-<div class="d-flex justify-content-center" style="min-height: 100vh;">
-    <div class="relatorio-cobrancas-card" style="background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-radius: 32px; width: 100%; max-width: 1400px; min-height: 700px; margin: 40px auto; padding: 56px 48px; overflow-x: auto;">
-    {{-- layout copied from equipamentos/relatorio.blade.php to ensure identical look --}}
+<div class="sg-report-list">
     @include('layouts.partials.clientes-hero', ['title' => 'Relatório Diário'])
-    <div class="planos-toolbar" style="max-width:1100px;margin:18px auto 32px auto;display:flex;gap:10px;align-items:center;">
-        <form class="search-form-inline" method="GET" action="{{ route('relatorios.diario') }}" style="flex:1;display:flex;gap:8px;align-items:center;">
-            <input type="search" name="q" id="buscaRelatoriosDiario" class="search-input" placeholder="Pesquise por nome do arquivo..." aria-label="Pesquisar relatórios" value="{{ request('q') }}" style="flex:1;padding:10px 12px;border-radius:6px;border:2px solid #e6a248;" />
-            <button type="submit" class="btn btn-search" style="padding:8px 12px;">Pesquisar</button>
+    <div class="sg-action-bar">
+        <form class="search-form-inline" method="GET" action="{{ route('relatorios.diario') }}">
+            <input type="search" name="q" id="buscaRelatoriosDiario" class="search-input" placeholder="Pesquise por nome do arquivo..." aria-label="Pesquisar relatórios" value="{{ request('q') }}">
+            <button type="submit" class="btn btn-search">Pesquisar</button>
         </form>
-        <div style="display:flex;gap:8px;">
-            <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
-        </div>
+        <a href="{{ route('dashboard') }}" class="btn btn-ghost">Painel</a>
     </div>
 
-    <table class="table table-bordered table-striped mt-4" style="width:auto; min-width: 700px; font-size: 1.05rem; margin-bottom:0;">
-        <thead style="background:#f7b500;color:#000;">
+    <div class="sg-data-table">
+    <table>
+        <thead>
             <tr>
                 <th>Período</th>
                 <th>Arquivo</th>
@@ -45,11 +42,11 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 
-    <div class="d-flex justify-content-center" style="margin-top:18px;">
+    <div class="sg-data-table__pagination">
         {{ $paginacao ?? '' }}
     </div>
 
-    </div>
 </div>
 @endsection

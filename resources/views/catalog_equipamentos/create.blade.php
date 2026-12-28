@@ -3,39 +3,8 @@
 @section('page-title', 'Adicionar Produto')
 
 @section('content')
-<style>
-    .form-modern input[type="text"],
-    .form-modern input[type="number"],
-    .form-modern input[type="url"],
-    .form-modern textarea,
-    .form-modern select {
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        padding: 10px 14px;
-        font-size: 1rem;
-        margin-bottom: 4px;
-        width: 100%;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        transition: border-color 0.2s, box-shadow 0.2s;
-        outline: none;
-        font-family: inherit;
-    }
-    .form-modern input:focus, .form-modern textarea:focus, .form-modern select:focus {
-        border-color: #f7b500;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.10);
-    }
-    .form-modern label { font-size: 0.98rem; color: #222; margin-bottom: 2px; font-weight: 500; display: block; }
-    .form-modern .form-group { margin-bottom: 18px; text-align: left; }
-    .form-modern .btn-primary {
-        background: #f7b500; color: #0F172A; border: none; border-radius: 10px;
-        font-size: 1.05rem; padding: 12px 0; width: 100%; margin-top: 10px;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.08); transition: background 0.2s; font-weight: 700; cursor: pointer;
-    }
-    .form-modern .btn-primary:hover { background: #e0a800; }
-    .text-danger { color: #b91c1c; font-size: 0.85rem; margin-top: 2px; display: block; }
-</style>
 @include('layouts.partials.clientes-hero', ['title' => 'Adicionar Produto ao Catálogo'])
-<div class="container sg-legacy-form">
+<div class="container sg-legacy-form sg-wide-form">
     <div style="text-align:center; margin-bottom:12px;">
         <a href="{{ route('catalog_equipamentos.index') }}" class="btn btn-ghost">← Voltar ao catálogo</a>
     </div>

@@ -79,17 +79,9 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                     <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <h3 style="margin:0">Planos</h3>
                     </div>
-                    <style>
-                      /* Modal-specific toolbar: three equal buttons inline */
-                      #templatesModal .controls { display:flex !important; gap:12px !important; margin-bottom:12px !important; }
-                      #templatesModal .controls .ctrl-btn { flex:1 !important; padding:10px 12px !important; height:44px !important; border-radius:8px !important; font-weight:700 !important; text-align:center !important; }
-                      #templatesModal .controls .ctrl-btn.positive { background:#f7b500 !important; color:#fff !important; box-shadow:0 6px 18px rgba(247,181,0,0.18) !important; border:0 !important; }
-                      #templatesModal .controls .ctrl-btn.ghost { background:transparent !important; border:1px solid #e6e6e6 !important; color:#222 !important; }
-                      @media (max-width:640px){ #templatesModal .controls { flex-direction:column; } }
-                    </style>
                     <div class="controls">
                         <button id="newTemplateBtn" class="ctrl-btn positive">Novo Plano</button>
-                        <button id="reloadTemplatesBtn" class="ctrl-btn">Recarregar</button>
+                        <button id="reloadTemplatesBtn" class="ctrl-btn ghost">Recarregar</button>
                         <button id="closeTemplatesModalBottom" class="ctrl-btn ghost">Fechar</button>
                     </div>
                     <div id="templatesListContainer"><em>Carregando...</em></div>

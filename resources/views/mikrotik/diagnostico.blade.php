@@ -4,133 +4,6 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-<style>
-.diag-wrap  { max-width:1140px; margin:0 auto; padding:0 16px 48px; }
-.diag-header {
-    display:flex; align-items:center; justify-content:space-between;
-    padding:24px 0 18px;
-}
-.diag-header h1 { font-size:1.35rem; font-weight:800; color:#1a1a2e; margin:0; }
-.diag-header p  { font-size:0.83rem; color:#999; margin:4px 0 0; }
-.back-link { font-size:0.83rem; color:#888; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
-.back-link:hover { color:#444; }
-
-/* ─── Site block ─── */
-.site-block { margin-bottom:32px; }
-.site-banner {
-    background:#fff; border-radius:12px 12px 0 0;
-    border-left:5px solid #f5a623;
-    box-shadow:0 2px 12px rgba(0,0,0,.07);
-    padding:14px 20px;
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-}
-.site-banner__name { font-weight:800; font-size:1rem; color:#1a1a2e; }
-.site-banner__host { font-size:0.78rem; color:#aaa; font-family:monospace; }
-.site-banner__stats { display:flex; gap:10px; flex-wrap:wrap; margin-left:auto; align-items:center; }
-.stat-pill {
-    display:inline-flex; align-items:center; gap:5px;
-    padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;
-}
-.sp-total   { background:#f0f4f9; color:#555; }
-.sp-ok      { background:#e8f7ef; color:#2a8a55; }
-.sp-warn    { background:#fdecea; color:#c0392b; }
-.sp-neutral { background:#f7f8fa; color:#888; }
-
-.btn-check-router {
-    display:inline-flex; align-items:center; gap:6px;
-    padding:7px 16px; border-radius:8px;
-    background:#4a90d9; color:#fff; font-size:0.83rem; font-weight:700;
-    border:none; cursor:pointer; transition:opacity .15s; white-space:nowrap;
-}
-.btn-check-router:hover { opacity:.85; }
-.btn-check-router:disabled { opacity:.5; cursor:default; }
-
-/* ─── Tables ─── */
-.diag-section { background:#fff; border-top:1px solid #f0f2f6; }
-.diag-section:last-child { border-radius:0 0 12px 12px; }
-.diag-section-head {
-    display:flex; align-items:center; gap:10px;
-    padding:12px 20px; border-bottom:1px solid #f2f4f7;
-}
-.diag-section-head h4 { font-size:0.88rem; font-weight:700; color:#333; margin:0; }
-.count-badge {
-    background:#f0f2f6; color:#666; font-size:0.74rem; font-weight:700;
-    padding:2px 9px; border-radius:12px;
-}
-.count-badge.red   { background:#fdecea; color:#c0392b; }
-.count-badge.green { background:#e8f7ef; color:#2a8a55; }
-
-.diag-table { width:100%; border-collapse:collapse; font-size:0.85rem; }
-.diag-table thead { background:#f7f9fb; }
-.diag-table th {
-    padding:8px 14px; text-align:left; font-size:0.71rem; font-weight:700;
-    color:#aaa; text-transform:uppercase; letter-spacing:.05em;
-    border-bottom:2px solid #edf0f4; white-space:nowrap;
-}
-.diag-table td { padding:9px 14px; border-bottom:1px solid #f2f4f7; vertical-align:middle; }
-.diag-table tbody tr:last-child td { border-bottom:none; }
-.diag-table tbody tr:hover { background:#fafbfd; }
-.diag-table tbody tr.selected { background:#f0f6ff; }
-
-.empty-note { padding:20px 14px; text-align:center; color:#bbb; font-size:0.85rem; }
-
-.ebadge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:700; }
-.eb-ativo    { background:#e8f7ef; color:#2a8a55; }
-.eb-suspenso { background:#fdecea; color:#c0392b; }
-.eb-aviso    { background:#fef9e7; color:#b7770d; }
-
-code.uname {
-    background:#f4f6f9; padding:2px 8px; border-radius:5px;
-    font-size:0.82rem; color:#555; font-family:monospace;
-}
-code.uname.missing { background:#fdecea; color:#c0392b; font-style:italic; }
-code.uname.orphan  { background:#fff8e1; color:#7a5c00; }
-
-/* ─── Router check loading/error ─── */
-.router-check-area { padding:0; }
-.router-loading { padding:16px 20px; font-size:0.84rem; color:#888; display:none; }
-.router-error   { padding:12px 20px; font-size:0.83rem; color:#c0392b; background:#fdecea; display:none; }
-
-/* ─── Bulk fix ─── */
-.fix-cb {
-    width:16px; height:16px; cursor:pointer;
-    accent-color:#4a90d9; flex-shrink:0;
-}
-.fix-input {
-    width:150px; padding:5px 8px;
-    border:1px solid #dde1e9; border-radius:6px;
-    font-size:0.82rem; font-family:monospace; color:#333; background:#f9fafc;
-    transition:border-color .12s;
-}
-.fix-input:focus { outline:none; border-color:#4a90d9; background:#fff; box-shadow:0 0 0 2px rgba(74,144,217,.12); }
-.fix-input::placeholder { color:#ccc; }
-.fix-select {
-    padding:5px 8px; border:1px solid #dde1e9; border-radius:6px;
-    font-size:0.82rem; color:#333; background:#f9fafc;
-    min-width:150px; max-width:220px;
-}
-.fix-select:focus { outline:none; border-color:#4a90d9; }
-
-.bulk-bar {
-    display:none; align-items:center; justify-content:space-between;
-    padding:10px 20px; background:#eef5ff;
-    border-top:1px solid #cde0f9; flex-wrap:wrap; gap:10px;
-}
-.bulk-bar.visible { display:flex; }
-.bulk-bar-left { display:flex; align-items:center; gap:12px; }
-.bulk-count { font-size:0.83rem; color:#4a90d9; font-weight:700; }
-.btn-bulk-fix {
-    display:inline-flex; align-items:center; gap:6px;
-    padding:7px 18px; border-radius:8px;
-    background:#27ae60; color:#fff; font-size:0.83rem; font-weight:700;
-    border:none; cursor:pointer; transition:opacity .15s;
-}
-.btn-bulk-fix:hover:not(:disabled) { opacity:.85; }
-.btn-bulk-fix:disabled { opacity:.6; cursor:default; background:#aaa; }
-.bulk-result { font-size:0.82rem; font-weight:700; padding:4px 12px; border-radius:6px; display:none; }
-.bulk-result.ok  { background:#e8f7ef; color:#2a8a55; }
-.bulk-result.err { background:#fdecea; color:#c0392b; }
-</style>
 @endpush
 
 @section('content')
@@ -140,7 +13,7 @@ code.uname.orphan  { background:#fff8e1; color:#7a5c00; }
             <h1>Diagnóstico PPPoE — Associação de Usernames</h1>
             <p>Clientes sem username configurado não podem ser suspensos/reactivados automaticamente.</p>
         </div>
-        <a href="{{ route('mikrotik.index') }}" class="back-link">&#8592; Voltar ao painel</a>
+        <a href="{{ route('mikrotik.index') }}" class="btn btn-ghost back-link">&#8592; Voltar ao painel</a>
     </div>
 
     @php $bulkUrl = route('mikrotik.diagnostico.bulk-fix') @endphp
@@ -169,7 +42,7 @@ code.uname.orphan  { background:#fff8e1; color:#7a5c00; }
                 @else
                     <span class="stat-pill sp-ok">&#10003; Todos com username</span>
                 @endif
-                <button class="btn-check-router"
+                <button class="btn btn-primary btn-check-router"
                         onclick="verificarRouter({{ $site->id }}, '{{ $routerUrl }}')"
                         id="btn-router-{{ $site->id }}">
                     &#128268; Verificar no router
@@ -239,7 +112,7 @@ code.uname.orphan  { background:#fff8e1; color:#7a5c00; }
             <div class="bulk-bar" id="bulk-bar-sem-{{ $site->id }}">
                 <div class="bulk-bar-left">
                     <span class="bulk-count" id="bulk-count-sem-{{ $site->id }}">0 seleccionados</span>
-                    <button class="btn-bulk-fix" id="btn-bulk-sem-{{ $site->id }}"
+                        <button class="btn btn-primary btn-bulk-fix" id="btn-bulk-sem-{{ $site->id }}"
                             onclick="corrigirSeleccionados('sem', {{ $site->id }}, '{{ $bulkUrl }}')">
                         &#10003; Corrigir seleccionados
                     </button>
@@ -287,7 +160,7 @@ code.uname.orphan  { background:#fff8e1; color:#7a5c00; }
                 <div class="bulk-bar" id="bulk-bar-inv-{{ $site->id }}">
                     <div class="bulk-bar-left">
                         <span class="bulk-count" id="bulk-count-inv-{{ $site->id }}">0 seleccionados</span>
-                        <button class="btn-bulk-fix" id="btn-bulk-inv-{{ $site->id }}"
+                        <button class="btn btn-primary btn-bulk-fix" id="btn-bulk-inv-{{ $site->id }}"
                                 onclick="corrigirSeleccionados('inv', {{ $site->id }}, '{{ $bulkUrl }}')">
                             &#10003; Corrigir seleccionados
                         </button>

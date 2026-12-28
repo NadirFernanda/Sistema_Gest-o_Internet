@@ -3,44 +3,24 @@
 @section('content')
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-    <style>
-        .comunicado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; }
-        @media (max-width: 768px) { .comunicado-grid { grid-template-columns: 1fr; } }
-        .card-comunicado { background: #fff; border-radius: 16px; box-shadow: 0 2px 8px #0001; padding: 24px; }
-        .card-comunicado h3 { font-size: 1em; font-weight: 700; color: #333; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid #F5A800; }
-        .modo-radio { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        .modo-radio label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.95em; padding: 10px 14px; border-radius: 10px; border: 1px solid #e0e0e0; transition: background 0.15s; }
-        .modo-radio label:has(input:checked) { background: #fff8e6; border-color: #F5A800; }
-        .cliente-lista { max-height: 320px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 10px; padding: 6px; }
-        .cliente-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 0.88em; }
-        .cliente-item:hover { background: #f8f8f8; }
-        .cliente-item input[type=checkbox] { accent-color: #F5A800; width: 15px; height: 15px; flex-shrink: 0; }
-        .custo-bar { background: #fff8e6; border: 1px solid #F5A800; border-radius: 10px; padding: 12px 16px; font-size: 0.9em; color: #7a5000; display: flex; justify-content: space-between; align-items: center; }
-        #filtro-clientes { width: 100%; margin-bottom: 8px; }
-        .alerta-saldo { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 10px 14px; font-size: 0.88em; color: #7a5000; }
-        .resultado-box { max-width: 1100px; margin: 16px auto 0; }
-        .resultado-box .ok  { background: #e6f9ec; border: 1px solid #34c759; border-radius: 10px; padding: 14px 18px; color: #136c34; }
-        .resultado-box .err { background: #fff0f0; border: 1px solid #e74c3c; border-radius: 10px; padding: 14px 18px; color: #c0392b; margin-top: 8px; }
-        .resultado-box ul { margin: 8px 0 0; padding-left: 18px; font-size: 0.88em; }
-    </style>
 @endpush
 
-<div class="estoque-container-moderna">
+<div class="estoque-container-moderna whatsapp-page">
     @include('layouts.partials.clientes-hero', [
         'title'    => 'Comunicados WhatsApp',
         'subtitle' => 'Escreva uma mensagem livre e envie para todos os clientes ou para números específicos.',
         'stackLeft' => true,
     ])
 
-    <div style="max-width:1100px;margin:18px auto;padding:0 8px;display:flex;gap:8px;">
-        <a href="{{ route('dashboard') }}" class="btn btn-ghost" style="width:auto;display:inline-block;">← Painel</a>
-        <a href="{{ route('saldo-whatsapp.index') }}" class="btn btn-ghost" style="width:auto;display:inline-block;">Ver saldo WhatsApp</a>
+    <div class="sg-action-bar">
+        <a href="{{ route('dashboard') }}" class="btn btn-ghost">← Painel</a>
+        <a href="{{ route('saldo-whatsapp.index') }}" class="btn btn-ghost">Ver saldo WhatsApp</a>
     </div>
 
     {{-- Resultado do envio --}}
     @if (session('resultado'))
         @php $r = session('resultado'); @endphp
-        <div class="resultado-box" style="padding:0 8px;">
+        <div class="resultado-box">
             <div class="{{ ($r['falhados'] === 0 && !$r['sem_saldo']) ? 'ok' : 'err' }}">
                 <strong>{{ $r['resumo'] }}</strong>
                 @if (! empty($r['erros']))
@@ -55,7 +35,7 @@
     @endif
 
     @if ($errors->any())
-        <div class="resultado-box" style="padding:0 8px;">
+        <div class="resultado-box">
             <div class="err">{{ $errors->first() }}</div>
         </div>
     @endif
@@ -63,38 +43,38 @@
     <form method="POST" action="{{ route('whatsapp-comunicado.enviar') }}" id="form-comunicado">
         @csrf
 
-        <div class="comunicado-grid" style="margin-top:20px;padding:0 8px;">
+        <div class="comunicado-grid">
 
             {{-- Coluna esquerda: mensagem --}}
             <div class="card-comunicado">
                 <h3>Mensagem</h3>
 
-                <label style="font-size:0.85em;color:#666;display:block;margin-bottom:4px;">Texto da mensagem</label>
+                <label >Texto da mensagem</label>
                 <textarea name="mensagem" id="mensagem" rows="12"
                           maxlength="4000" placeholder="Escreva a sua mensagem aqui…"
-                          class="search-input" style="width:100%;resize:vertical;font-family:inherit;line-height:1.5;"
+                          class="search-input"
                           required>{{ old('mensagem') }}</textarea>
-                <div style="text-align:right;font-size:0.78em;color:#999;margin-top:4px;">
+                <div class="comunicado-counter">
                     <span id="char-count">0</span>/4000 caracteres
                 </div>
 
-                <div class="custo-bar" style="margin-top:16px;" id="custo-bar">
+                <div class="custo-bar" id="custo-bar">
                     <span>Destinatários seleccionados: <strong id="total-dest">0</strong></span>
                     <span>Custo estimado: <strong id="custo-total">0,00 Kz</strong></span>
                 </div>
 
                 @php $saldoNum = (float) $saldo; $alertaSaldo = $saldoNum < 500; @endphp
                 @if ($alertaSaldo)
-                    <div class="alerta-saldo" style="margin-top:10px;">
+                    <div class="alerta-saldo">
                         ⚠️ Saldo disponível: <strong>{{ number_format($saldo, 2, ',', '.') }} Kz</strong>. Recarregue antes de enviar.
                     </div>
                 @else
-                    <div style="margin-top:10px;font-size:0.85em;color:#555;">
+                    <div class="comunicado-saldo">
                         Saldo disponível: <strong>{{ number_format($saldo, 2, ',', '.') }} Kz</strong>
                     </div>
                 @endif
 
-                <button type="submit" class="btn btn-search" style="width:100%;margin-top:20px;" id="btn-enviar">
+                <button type="submit" class="btn btn-search" id="btn-enviar">
                     Enviar mensagem
                 </button>
             </div>
@@ -109,7 +89,7 @@
                                {{ old('modo', 'todos') === 'todos' ? 'checked' : '' }}>
                         <span>
                             <strong>Todos os clientes activos</strong>
-                            <span style="display:block;font-size:0.82em;color:#888;">{{ $clientes->count() }} cliente(s) com número de telefone</span>
+                            <span class="comunicado-option-help">{{ $clientes->count() }} cliente(s) com número de telefone</span>
                         </span>
                     </label>
 
@@ -118,7 +98,7 @@
                                {{ old('modo') === 'seleccionados' ? 'checked' : '' }}>
                         <span>
                             <strong>Seleccionar clientes específicos</strong>
-                            <span style="display:block;font-size:0.82em;color:#888;">Escolha da lista de clientes</span>
+                            <span class="comunicado-option-help">Escolha da lista de clientes</span>
                         </span>
                     </label>
 
@@ -127,17 +107,17 @@
                                {{ old('modo') === 'manuais' ? 'checked' : '' }}>
                         <span>
                             <strong>Números manuais</strong>
-                            <span style="display:block;font-size:0.82em;color:#888;">Cole ou escreva números separados por vírgula ou linha</span>
+                            <span class="comunicado-option-help">Cole ou escreva números separados por vírgula ou linha</span>
                         </span>
                     </label>
                 </div>
 
                 {{-- Painel: seleccionar clientes --}}
-                <div id="painel-seleccionados" style="display:none;">
+                <div id="painel-seleccionados">
                     <input type="text" id="filtro-clientes" class="search-input" placeholder="Filtrar clientes…" autocomplete="off">
-                    <div style="display:flex;gap:10px;margin-bottom:8px;font-size:0.82em;">
-                        <button type="button" onclick="selectAll(true)"  class="btn btn-ghost" style="padding:4px 12px;">Todos</button>
-                        <button type="button" onclick="selectAll(false)" class="btn btn-ghost" style="padding:4px 12px;">Nenhum</button>
+                    <div class="comunicado-selection-actions">
+                        <button type="button" onclick="selectAll(true)" class="btn btn-ghost">Todos</button>
+                        <button type="button" onclick="selectAll(false)" class="btn btn-ghost">Nenhum</button>
                     </div>
                     <div class="cliente-lista" id="lista-clientes">
                         @foreach ($clientes as $c)
@@ -147,7 +127,7 @@
                                        {{ is_array(old('cliente_ids')) && in_array($c->id, old('cliente_ids')) ? 'checked' : '' }}>
                                 <span>
                                     <strong>{{ $c->nome }}</strong>
-                                    <span style="color:#888;font-size:0.9em;margin-left:6px;">{{ $c->contato }}</span>
+                                    <span class="comunicado-contact">{{ $c->contato }}</span>
                                 </span>
                             </label>
                         @endforeach
@@ -155,19 +135,19 @@
                 </div>
 
                 {{-- Painel: números manuais --}}
-                <div id="painel-manuais" style="display:none;">
-                    <label style="font-size:0.85em;color:#666;display:block;margin-bottom:6px;">
+                <div id="painel-manuais">
+                    <label >
                         Um número por linha, ou separados por vírgula. <br>
                         Formato local (9XXXXXXXX) ou internacional (244XXXXXXXXX).
                     </label>
                     <textarea name="numeros" id="numeros" rows="10"
-                              class="search-input" style="width:100%;resize:vertical;font-family:monospace;font-size:0.9em;"
+                              class="search-input"
                               placeholder="912345678&#10;923456789&#10;244912345678">{{ old('numeros') }}</textarea>
                 </div>
 
                 {{-- Modo todos: informativo --}}
-                <div id="painel-todos" style="">
-                    <div style="background:#f0fff4;border:1px solid #34c759;border-radius:10px;padding:14px 16px;font-size:0.9em;color:#136c34;">
+                <div id="painel-todos">
+                    <div class="comunicado-all-note">
                         A mensagem será enviada a <strong>{{ $clientes->count() }}</strong> cliente(s) que têm número de telefone registado.
                     </div>
                 </div>

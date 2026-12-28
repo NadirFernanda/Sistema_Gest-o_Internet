@@ -3,13 +3,6 @@
 @section('content')
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/clientes.css') }}?v={{ filemtime(public_path('css/clientes.css')) }}">
-    <style>
-        /* Alinhar o logo (e o bloco de título) à esquerda só nesta página —
-           o clientes.css centra o logo (margin:auto) para todas as outras. */
-        .saldo-whatsapp-page .clientes-hero .hero-left { justify-content: flex-start; }
-        .saldo-whatsapp-page .clientes-hero .logo { margin: 12px 0 !important; }
-        .saldo-whatsapp-page .clientes-hero .hero-titles { align-items: flex-start !important; text-align: left; }
-    </style>
 @endpush
 
 <div class="estoque-container-moderna saldo-whatsapp-page">
@@ -21,7 +14,7 @@
 
     <div class="clientes-toolbar" style="max-width:1100px;margin:18px auto;display:flex;justify-content:space-between;align-items:center;padding:0 8px;">
         <a href="{{ route('dashboard') }}" class="btn btn-ghost">← Painel</a>
-        <button type="button" onclick="toggleEstado()" class="btn btn-search" id="btn-estado" style="white-space:nowrap;">
+        <button type="button" onclick="toggleEstado()" class="btn btn-search" id="btn-estado">
             Estado WhatsApp
         </button>
     </div>
@@ -44,7 +37,7 @@
                 <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
                     <input type="tel" id="pairing-phone" placeholder="244XXXXXXXXX"
                            style="padding:8px 12px;border:1px solid #ddd;border-radius:8px;font-size:1em;width:200px;">
-                    <button type="button" onclick="pedirCodigo()" class="btn btn-search" style="white-space:nowrap;">
+                    <button type="button" onclick="pedirCodigo()" class="btn btn-search">
                         Obter código
                     </button>
                 </div>
@@ -141,9 +134,9 @@
             <input type="date" name="data_fim" value="{{ $dataFim ?? '' }}"
                    style="border:1.5px solid #e0e6f0;border-radius:8px;padding:6px 10px;font-size:0.88rem;color:#333;">
         </div>
-        <button type="submit" style="height:36px;padding:0 18px;background:#f5a623;color:#fff;border:none;border-radius:8px;font-size:0.88rem;font-weight:700;cursor:pointer;">Filtrar</button>
+        <button type="submit" class="btn btn-search">Filtrar</button>
         @if($dataInicio || $dataFim)
-            <a href="{{ request()->url() }}" style="height:36px;line-height:36px;padding:0 14px;background:#f0f2f5;color:#555;border-radius:8px;font-size:0.88rem;font-weight:600;text-decoration:none;">Limpar</a>
+            <a href="{{ request()->url() }}" class="btn btn-ghost">Limpar</a>
             <span style="font-size:0.82rem;color:#888;align-self:center;">
                 Extrato filtrado — {{ $movimentos->total() }} movimento(s)
             </span>
@@ -183,7 +176,7 @@
                                 <div style="font-size:0.82em;color:#999;">por {{ $m->registadoPor->name }}</div>
                             @endif
                             @if ($eEstorno && $m->erro_detalhes)
-                                <button type="button"
+                                <button type="button" class="btn btn-danger btn-sm"
                                         onclick="verFalha(this)"
                                         data-erro="{{ e($m->erro_detalhes) }}"
                                         style="margin-top:4px;display:inline-block;padding:2px 10px;font-size:0.8em;font-weight:600;color:#fff;background:#e74c3c;border:none;border-radius:6px;cursor:pointer;">
@@ -215,8 +208,7 @@
      style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;"
      onclick="if(event.target===this)fecharModal()">
     <div style="background:#fff;border-radius:16px;padding:28px 28px 24px;max-width:620px;width:92%;max-height:80vh;overflow-y:auto;position:relative;box-shadow:0 8px 40px rgba(0,0,0,0.22);">
-        <button type="button" onclick="fecharModal()"
-                style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.6em;line-height:1;cursor:pointer;color:#999;"
+        <button type="button" onclick="fecharModal()" class="saldo-modal-close"
                 aria-label="Fechar">×</button>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
             <span style="font-size:1.5em;">⚠️</span>

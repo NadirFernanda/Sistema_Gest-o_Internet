@@ -103,7 +103,7 @@
             </div>
 
             <div style="margin-top:22px;">
-                <button type="submit" class="btn btn-cta" style="height:40px;font-size:0.93rem;">
+                <button type="submit" class="btn btn-cta">
                     {{ $site->exists ? 'Guardar alterações' : 'Criar site' }}
                 </button>
             </div>

@@ -6,20 +6,13 @@
   @include('layouts.partials.clientes-hero', ['title' => 'Modelos de Plano', 'subtitle' => 'Configure os modelos usados nos planos dos clientes.'])
   <div class="container">
 
-    <style>
-      /* Toolbar for Planos templates modal — modernized, equal-width buttons */
-      .templates-toolbar { display:flex; gap:12px; align-items:center; margin:8px 0 18px; }
-      .templates-toolbar .template-btn { flex:1; min-width:0; padding:12px 14px; height:44px; border-radius:8px; text-align:center; font-weight:700; }
-      @media (max-width:640px) { .templates-toolbar { flex-direction:column; } .templates-toolbar .template-btn { width:100%; } }
-    </style>
-
     <div class="templates-toolbar" role="toolbar" aria-label="Ações de planos">
       @can('planos.create')
       @unless(auth()->user()->isSocio())
       <a href="{{ route('plan-templates.create') }}" class="btn btn-cta template-btn">Novo Plano</a>
       @endunless
       @endcan
-      <button id="reloadTemplatesBtn" type="button" class="btn btn-cta template-btn">Recarregar</button>
+      <button id="reloadTemplatesBtn" type="button" class="btn btn-ghost template-btn">Recarregar</button>
       <button id="closeTemplatesBtn" type="button" class="btn btn-ghost template-btn">Fechar</button>
     </div>
 

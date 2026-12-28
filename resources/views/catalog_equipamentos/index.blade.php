@@ -17,7 +17,7 @@
             <input type="search" name="busca" value="{{ $busca ?? '' }}" placeholder="Pesquisar por nome ou categoria..." class="search-input" />
             <button type="submit" class="btn btn-search">Pesquisar</button>
             @if(!empty($busca))
-                <a href="{{ route('catalog_equipamentos.index') }}" class="btn btn-ghost" style="margin-left:6px;">Limpar</a>
+                <a href="{{ route('catalog_equipamentos.index') }}" class="btn btn-ghost">Limpar</a>
             @endif
         </form>
         <div style="display:flex;gap:8px;">

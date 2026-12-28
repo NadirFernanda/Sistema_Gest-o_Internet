@@ -35,5 +35,4 @@
     </div>
     <div style="margin-top:16px;">{{ $clientes->links() }}</div>
 </div>
-<style>table th,table td{border:1px solid #e5e7eb;padding:9px;text-align:left}table th{background:#f8fafc}</style>
 @endsection

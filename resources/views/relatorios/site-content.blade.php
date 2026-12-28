@@ -1,4 +1,4 @@
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:22px;">
+<div class="sg-report-summary">
     @foreach([
         'Clientes' => $resumo['clientes'],
         'Planos' => $resumo['planos'],
@@ -8,16 +8,16 @@
         'Valor pago' => number_format($resumo['valor_pago'], 2, ',', '.').' Kz',
         'Valor pendente' => number_format($resumo['valor_pendente'], 2, ',', '.').' Kz',
     ] as $label => $value)
-        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;">
-            <div style="color:#666;font-size:13px;">{{ $label }}</div>
-            <strong style="display:block;margin-top:5px;font-size:20px;">{{ $value }}</strong>
+        <div class="sg-report-stat">
+            <span>{{ $label }}</span>
+            <strong>{{ $value }}</strong>
         </div>
     @endforeach
 </div>
 
 <h2>Clientes</h2>
-<div style="overflow-x:auto;margin-bottom:25px;">
-    <table style="width:100%;border-collapse:collapse;background:#fff;">
+<div class="sg-report-table">
+    <table>
         <thead><tr><th>ID</th><th>Nome</th><th>Contacto</th><th>Email</th></tr></thead>
         <tbody>
             @forelse($clientes as $cliente)
@@ -30,8 +30,8 @@
 </div>
 
 <h2>Planos</h2>
-<div style="overflow-x:auto;margin-bottom:25px;">
-    <table style="width:100%;border-collapse:collapse;background:#fff;">
+<div class="sg-report-table">
+    <table>
         <thead><tr><th>ID</th><th>Cliente</th><th>Plano</th><th>Estado</th><th>Preço</th><th>Próxima renovação</th></tr></thead>
         <tbody>
             @forelse($planos as $plano)
@@ -48,8 +48,8 @@
 </div>
 
 <h2>Cobranças</h2>
-<div style="overflow-x:auto;margin-bottom:25px;">
-    <table style="width:100%;border-collapse:collapse;background:#fff;">
+<div class="sg-report-table">
+    <table>
         <thead><tr><th>ID</th><th>Cliente</th><th>Descrição</th><th>Estado</th><th>Valor</th><th>Vencimento</th></tr></thead>
         <tbody>
             @forelse($cobrancas as $cobranca)
@@ -64,9 +64,3 @@
         </tbody>
     </table>
 </div>
-
-<style>
-    table th, table td { border:1px solid #e5e7eb; padding:8px 10px; text-align:left; font-size:13px; }
-    table th { background:#f8fafc; }
-    h2 { font-size:19px; margin:20px 0 9px; }
-</style>

@@ -3,56 +3,11 @@
 @section('page-title', 'Cadastrar Equipamento')
 
 @section('content')
-<style>
-    .form-modern input[type="text"],
-    .form-modern input[type="number"] {
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        padding: 10px 14px;
-        font-size: 1rem;
-        margin-bottom: 12px;
-        width: 100%;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        transition: border-color 0.2s, box-shadow 0.2s;
-        outline: none;
-    }
-    .form-modern input[type="text"]:focus,
-    .form-modern input[type="number"]:focus {
-        border-color: #f7b500;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.10);
-    }
-    .form-modern label {
-        font-size: 0.98rem;
-        color: #222;
-        margin-bottom: 2px;
-        font-weight: 500;
-    }
-    .form-modern .form-group {
-        margin-bottom: 18px;
-        text-align: left;
-    }
-    .form-modern .btn-primary {
-        background: #f7b500;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        font-size: 1.2rem;
-        padding: 12px 0;
-        width: 100%;
-        margin-top: 10px;
-        box-shadow: 0 2px 8px rgba(247,181,0,0.08);
-        transition: background 0.2s;
-    }
-    .form-modern .btn-primary:hover {
-        background: #e0a800;
-    }
-</style>
-@include('layouts.partials.clientes-hero', ['title' => 'Cadastrar Equipamento no Estoque'])
-<div class="container sg-legacy-form">
-    {{-- botão-ícone 'Voltar' centralizado acima do formulário --}}
-    <div style="text-align:center; max-width:500px; margin:0 auto 12px;">
-        <a href="{{ route('estoque_equipamentos.index') }}" class="btn btn-ghost" title="Voltar" aria-label="Voltar" style="display:inline-block; margin:0 auto 12px;">Voltar</a>
-    </div>
+@include('layouts.partials.clientes-hero', [
+    'title' => 'Cadastrar Equipamento no Estoque',
+    'heroCtAs' => '<a href="'.e(route('estoque_equipamentos.index')).'" class="btn btn-ghost">← Voltar ao estoque</a>',
+])
+<div class="container sg-legacy-form sg-wide-form">
     <form action="{{ route('estoque_equipamentos.store') }}" method="POST" class="form-modern" enctype="multipart/form-data">
         @csrf
         <div class="form-group">
