@@ -19,7 +19,10 @@ class MikroTikAdminController extends Controller
     /** Painel principal — lista todos os sites e planos sincronizados. */
     public function index(Request $request)
     {
-        $sites = MikroTikSite::withCount('clientes')->orderBy('nome')->get();
+        $sites = MikroTikSite::withoutGlobalScope('current_site')
+            ->whereIn('id', $request->user()->availableSiteIds())
+            ->withCount(['clientes' => fn ($query) => $query->withoutGlobalScope('current_site')])
+            ->orderBy('nome')->get();
 
         $selectedSiteId = $request->user()->activeSiteId();
         $selectedSite   = $selectedSiteId ? $sites->firstWhere('id', (int) $selectedSiteId) : null;

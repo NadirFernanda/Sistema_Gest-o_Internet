@@ -79,6 +79,29 @@ class PanelAuthorizationTest extends TestCase
         $this->assertSame([$site->id], $user->availableSiteIds());
     }
 
+    public function test_admin_with_one_assignment_can_see_and_select_every_site(): void
+    {
+        $firstSite = $this->site('Site Um');
+        $secondSite = $this->site('Site Dois');
+        Cliente::create([
+            'mikrotik_site_id' => $secondSite->id, 'nome' => 'Cliente Dois',
+            'bi' => 'BI-DOIS', 'email' => 'dois@example.test', 'contato' => '923000001',
+        ]);
+        $role = Role::firstOrCreate(['name' => 'Administrador', 'guard_name' => 'web']);
+        $admin = User::create(['name' => 'Admin', 'email' => 'admin-sites@example.test', 'password' => 'password']);
+        $admin->assignRole($role);
+        $admin->sites()->attach($firstSite->id);
+
+        $this->assertSame([$firstSite->id, $secondSite->id], $admin->availableSiteIds());
+        $this->actingAs($admin)->get('/mikrotik')->assertOk()
+            ->assertSee('data-name="Site Um"', false)
+            ->assertSee('data-name="Site Dois"', false)
+            ->assertSee('data-clients="1"', false);
+        $this->get('/mikrotik?site_id='.$secondSite->id)->assertOk()
+            ->assertSessionHas('active_site_id', $secondSite->id)
+            ->assertSee('value="Site Dois"', false);
+    }
+
     public function test_admin_cannot_create_non_admin_account_without_site_assignment(): void
     {
         $site = $this->site('Site');

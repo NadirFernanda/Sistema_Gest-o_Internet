@@ -48,6 +48,14 @@ class RestrictUserToSite
             return $next($request);
         }
 
+        if ($request->routeIs('mikrotik.index') && $request->query('site_id') !== null) {
+            $requestedSiteId = (int) $request->query('site_id');
+            if (! in_array($requestedSiteId, $siteIds, true)) {
+                abort(403);
+            }
+            $request->session()->put('active_site_id', $requestedSiteId);
+        }
+
         if ($request->routeIs('password.change', 'password.update')) {
             return $next($request);
         }
