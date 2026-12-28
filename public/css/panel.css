@@ -939,7 +939,7 @@
 .sg-page-body .planos-container #planosLista .plan-state--ativo { background: #dff4e8; color: #17633c; }
 .sg-page-body .planos-container #planosLista .plan-state--aviso { background: #fff0c5; color: #815800; }
 .sg-page-body .planos-container #planosLista .plan-state--suspenso { background: #fde4e1; color: #a52a20; }
-.sg-page-body .planos-container #planosLista .plan-state-warning { padding: 9px 11px; border: 1px solid #f1c453; border-radius: 9px; background: #fff8e8; color: #684b00; font-size: .82rem; line-height: 1.4; }
+.sg-page-body .planos-container #planosLista .plan-renewal { color: #626a79; font-size: .82rem; font-weight: 600; }
 .sg-page-body .planos-container #planosLista .plan-client { margin-top: 0 !important; color: #6b7280 !important; }
 .sg-page-body .planos-container #planosLista .plan-meta { gap: 8px !important; flex-wrap: wrap !important; }
 .sg-page-body .planos-container #planosLista .plan-actions { margin-top: auto; padding-top: 8px; }

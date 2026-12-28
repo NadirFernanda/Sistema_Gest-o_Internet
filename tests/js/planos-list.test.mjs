@@ -79,8 +79,8 @@ test('plan state filter requests the server and restores the colour classes', as
     assert.match(elements.planosLista.innerHTML, /<article class="plan-card status-green" data-id="202">/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /plan-card status-expired/);
     assert.match(elements.planosLista.innerHTML, /Estado registado: Ativo/);
-    assert.match(elements.planosLista.innerHTML, /Renovação vencida há 116 dia\(s\)/);
-    assert.match(elements.planosLista.innerHTML, /Estado ativo com renovação vencida/);
+    assert.match(elements.planosLista.innerHTML, /Renovação: vencida há 116 dia\(s\)/);
+    assert.doesNotMatch(elements.planosLista.innerHTML, /Estado ativo com renovação vencida|badge-danger|plan-state-warning/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Vencido 1/);
 
     elements.filtroVencimento.value = 'vigente';

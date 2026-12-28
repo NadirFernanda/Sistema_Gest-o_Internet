@@ -455,15 +455,15 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                 const estado = normalizedState(p.estado);
                 const estadoClass = estado === 'ativo' ? 'ativo' : (estado === 'em aviso' ? 'aviso' : (estado === 'suspenso' ? 'suspenso' : 'default'));
 
-                // days remaining (diasRestantes) provided by server; render a small badge
+                // A data de renovação é informação separada do estado do plano.
                 const dias = (p.diasRestantes !== undefined && p.diasRestantes !== null) ? Number(p.diasRestantes) : null;
                 let vencHtml = '';
                 try {
                     if (dias !== null) {
-                        if (dias > 1) vencHtml = `<div class="plan-remaining"><span class="badge">${esc(dias)} dias para vencer</span></div>`;
-                        else if (dias === 1) vencHtml = `<div class="plan-remaining"><span class="badge">1 dia para vencer</span></div>`;
-                        else if (dias === 0) vencHtml = `<div class="plan-remaining"><span class="badge">Vence hoje</span></div>`;
-                        else vencHtml = `<div class="plan-remaining"><span class="badge badge-danger">Renovação vencida há ${esc(Math.abs(dias))} dia(s)</span></div>`;
+                        if (dias > 1) vencHtml = `<div class="plan-renewal">Renovação: vence em ${esc(dias)} dias</div>`;
+                        else if (dias === 1) vencHtml = '<div class="plan-renewal">Renovação: vence amanhã</div>';
+                        else if (dias === 0) vencHtml = '<div class="plan-renewal">Renovação: vence hoje</div>';
+                        else vencHtml = `<div class="plan-renewal">Renovação: vencida há ${esc(Math.abs(dias))} dia(s)</div>`;
                     }
                 } catch (_){ vencHtml = ''; }
 
@@ -475,7 +475,6 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                     cancelado: 'status-archived',
                 }[estado] || '';
 
-                const estadoDivergente = estado === 'ativo' && dias !== null && dias < 0;
                 html += `
                         <article class="plan-card ${statusClass}" data-id="${p.id}">
                             <div class="plan-title">${esc(p.nome||p.name||'')}</div>
@@ -486,7 +485,6 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                                 <span class="plan-cycle">${esc((p.ciclo !== undefined && p.ciclo !== null && p.ciclo !== '') ? p.ciclo : (p.template && (p.template.ciclo !== undefined && p.template.ciclo !== null && p.template.ciclo !== '') ? p.template.ciclo : ''))}</span>
                             </div>
                             ${vencHtml}
-                            ${estadoDivergente ? '<div class="plan-state-warning">Estado ativo com renovação vencida. Confirme o pagamento e o estado no MikroTik.</div>' : ''}
                             <div class="muted" style="color:#444">${esc(p.description || p.descricao || '')}</div>
 
                             <div class="plan-actions">
