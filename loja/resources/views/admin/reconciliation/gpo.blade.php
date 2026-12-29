@@ -123,7 +123,7 @@
   <div class="rg-actions">
     <a href="{{ route('admin.reconciliation.gpo.export', request()->only(['type','q','date_from','date_to'])) }}"
        class="rg-btn rg-btn-export rg-btn-sm">
-      &#8595; Exportar CSV
+      <i class="bi bi-download" aria-hidden="true"></i> Exportar CSV
     </a>
   </div>
 

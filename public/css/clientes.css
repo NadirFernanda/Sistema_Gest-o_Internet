@@ -363,7 +363,7 @@ h1{ font-size:1.6rem; margin:0 0 6px 0; color:var(--gray-700); }
 a:focus, button:focus, input:focus{ outline:3px solid rgba(154,86,0,0.18); outline-offset:2px; }
 
 /* make action buttons look modern */
-.cliente-botoes-moderna .btn-sm svg{ vertical-align:middle; margin-right:6px; }
+.cliente-botoes-moderna .btn-sm .bi{ vertical-align:middle; margin-right:6px; }
 
 /* reduce yellow saturation on large surfaces */
 body .bg-yellow-heavy{ background:var(--yellow-500); }

@@ -18,7 +18,7 @@ class MikroTikCheckOnlineStatus extends Command
 
     public function handle(): int
     {
-        $this->info('🔍 Verificando status online dos clientes MikroTik...');
+        $this->info('Verificando status online dos clientes MikroTik...');
 
         $siteId = $this->option('site');
         $sites  = $siteId
@@ -26,7 +26,7 @@ class MikroTikCheckOnlineStatus extends Command
             : MikroTikSite::where('active', true)->get();
 
         if ($sites->isEmpty()) {
-            $this->warn('⚠️  Nenhum site MikroTik ativo encontrado.');
+            $this->warn(' Nenhum site MikroTik ativo encontrado.');
             return 0;
         }
 
@@ -43,7 +43,7 @@ class MikroTikCheckOnlineStatus extends Command
                 $test    = $service->testConnection();
 
                 if (! $test['ok']) {
-                    $this->warn("⚠️  Router inacessível ({$site->nome}): " . ($test['error'] ?? 'sem resposta'));
+                    $this->warn(" Router inacessível ({$site->nome}): " . ($test['error'] ?? 'sem resposta'));
                     Log::warning('MikroTik: check-online-status ignorado — router inacessível', [
                         'site_id' => $site->id, 'site' => $site->nome, 'error' => $test['error'] ?? '',
                     ]);
@@ -65,7 +65,7 @@ class MikroTikCheckOnlineStatus extends Command
                 if ($sessions === null) {
                     // API falhou ou resposta incompleta — não actualizar status deste site
                     // para evitar marcar clientes como Offline por falha de ligação ao router
-                    $this->warn("⚠️  {$site->nome}: listActiveSessions falhou (resposta incompleta) — status não actualizado.");
+                    $this->warn(" {$site->nome}: listActiveSessions falhou (resposta incompleta) — status não actualizado.");
                     Log::warning('MikroTik: check-online-status ignorado para site — listActiveSessions null', [
                         'site_id' => $site->id, 'site' => $site->nome,
                     ]);
@@ -87,12 +87,12 @@ class MikroTikCheckOnlineStatus extends Command
                 $accessibleSiteIds[]      = $site->id;
                 $siteServices[$site->id]  = $service;
 
-                $this->line("📡 {$site->nome}: {$count} sessões activas, " . count($logs) . " entradas de log PPP");
+                $this->line("{$site->nome}: {$count} sessões activas, " . count($logs) . " entradas de log PPP");
                 Log::info('MikroTik: sessões activas recolhidas', [
                     'site' => $site->nome, 'count' => $count,
                 ]);
             } catch (\Throwable $e) {
-                $this->error("❌ Erro ao ligar a {$site->nome}: {$e->getMessage()}");
+                $this->error("Erro ao ligar a {$site->nome}: {$e->getMessage()}");
                 Log::error('MikroTik: falha ao recolher sessões', [
                     'site_id' => $site->id, 'error' => $e->getMessage(),
                 ]);
@@ -100,12 +100,12 @@ class MikroTikCheckOnlineStatus extends Command
         }
 
         if (empty($accessibleSiteIds)) {
-            $this->warn('⚠️  Nenhum router acessível. Status não actualizado.');
+            $this->warn(' Nenhum router acessível. Status não actualizado.');
             return 0;
         }
 
         $totalActive = array_sum(array_map('count', $activeUsersBySite));
-        $this->line("📊 Total de usernames activos (todos os routers): {$totalActive}");
+        $this->line("Total de usernames activos (todos os routers): {$totalActive}");
 
         // Passo 2: verificar cada plano — primeiro no router do seu site,
         // depois nos outros routers (topologia real: Camama serve clientes de ambos os sites)
@@ -169,7 +169,7 @@ class MikroTikCheckOnlineStatus extends Command
                     $plano->estado = 'Ativo';
                     $plano->save();
                     $this->updateStatus($plano, $site, true, null);
-                    $this->warn("  ♻  Plano #{$plano->id} ({$username}) reactivado automaticamente — proxima_renovacao no futuro.");
+                    $this->warn("   Plano #{$plano->id} ({$username}) reactivado automaticamente — proxima_renovacao no futuro.");
                     continue;
                 }
 
@@ -180,7 +180,7 @@ class MikroTikCheckOnlineStatus extends Command
                         'plano_id' => $plano->id,
                         'username' => $username,
                     ]);
-                    $this->error("  ⚠ Plano #{$plano->id} ({$username}) CONFLITO: outro plano Ativo usa o mesmo username! Corrigir no Diagnóstico PPPoE.");
+                    $this->error("  Plano #{$plano->id} ({$username}) CONFLITO: outro plano Ativo usa o mesmo username! Corrigir no Diagnóstico PPPoE.");
                     // Marcar como online (é a sessão do Ativo que está activa)
                     $this->updateStatus($plano, $site, true, null);
                     continue;
@@ -211,7 +211,7 @@ class MikroTikCheckOnlineStatus extends Command
                         'routers'  => $routersUsados,
                     ]);
                     $label = implode(' + ', $routersUsados);
-                    $this->warn("  🔒 Plano #{$plano->id} ({$username}) suspenso em: {$label}.");
+                    $this->warn("  Plano #{$plano->id} ({$username}) suspenso em: {$label}.");
                 } else {
                     // Suspensão falhou em todos os routers — gravar como Online com aviso
                     $this->updateStatus($plano, $site, true, null);
@@ -220,7 +220,7 @@ class MikroTikCheckOnlineStatus extends Command
                         'username' => $username,
                         'site'     => $site->nome,
                     ]);
-                    $this->error("  ✗ Plano #{$plano->id} ({$username}) — FALHOU suspender em todos os routers. Ir ao Diagnóstico PPPoE.");
+                    $this->error("  Plano #{$plano->id} ({$username}) — FALHOU suspender em todos os routers. Ir ao Diagnóstico PPPoE.");
                 }
                 continue;
             }
@@ -234,9 +234,9 @@ class MikroTikCheckOnlineStatus extends Command
         }
 
         if ($forcedSuspend > 0) {
-            $this->warn("🔒 {$forcedSuspend} plano(s) suspenso(s) à força (estavam online indevidamente).");
+            $this->warn("{$forcedSuspend} plano(s) suspenso(s) à força (estavam online indevidamente).");
         }
-        $this->info("✨ Verificação completa! {$totalChecked} clientes verificados.");
+        $this->info("Verificação completa! {$totalChecked} clientes verificados.");
         return 0;
     }
 

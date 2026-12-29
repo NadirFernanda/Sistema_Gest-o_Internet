@@ -134,7 +134,7 @@
   font-size: .74rem;
   color: #94a3b8;
 }
-.ck-security svg { flex-shrink: 0; color: #16a34a; }
+.ck-security .bi { flex-shrink: 0; color: #16a34a; }
 .ck-bonus{margin:0 0 1rem;padding:.85rem 1rem;border:1px solid #86efac;border-radius:10px;background:#f0fdf4;color:#166534;font-size:.84rem;line-height:1.5}
 .ck-bonus strong{display:block;margin-bottom:.2rem}
 
@@ -304,7 +304,7 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
-.ck-payment-secure svg { flex-shrink: 0; }
+.ck-payment-secure .bi { flex-shrink: 0; }
 
 /* ── Submit button ────────────────────────────── */
 .ck-submit {
@@ -360,7 +360,7 @@
 <div class="ck-wrap">
 
   <a href="/" class="ck-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:16px"></i>
     Voltar à loja
   </a>
 
@@ -419,7 +419,7 @@
         </div>
 
         <div class="ck-security">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <i class="bi bi-shield-lock" aria-hidden="true" style="font-size:14px"></i>
           Pagamento seguro processado pela EMIS
         </div>
 
@@ -450,7 +450,7 @@
               <label for="customer_name" class="ck-label">Nome completo</label>
               <div class="ck-input-wrap">
                 <span class="ck-input-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                  <i class="bi bi-person" aria-hidden="true" style="font-size:16px"></i>
                 </span>
                 <input type="text" id="customer_name" name="customer_name" class="ck-input"
                   placeholder="Ex: João Silva"
@@ -463,7 +463,7 @@
               <label for="customer_email" class="ck-label">E-mail</label>
               <div class="ck-input-wrap">
                 <span class="ck-input-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+                  <i class="bi bi-envelope" aria-hidden="true" style="font-size:16px"></i>
                 </span>
                 <input type="email" id="customer_email" name="customer_email" class="ck-input"
                   placeholder="Ex: joao@exemplo.com"
@@ -476,7 +476,7 @@
               <label for="customer_phone" class="ck-label">Telemóvel (obrigatório)</label>
               <div class="ck-input-wrap">
                 <span class="ck-input-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 1.18 2 2 0 013.16 2l3.78-.84a2 2 0 012 1.32 12.74 12.74 0 001.24 3 2 2 0 01-.45 2.11L8.09 9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.74 12.74 0 003 1.24 2 2 0 011.32 1.98z"/></svg>
+                  <i class="bi bi-telephone" aria-hidden="true" style="font-size:16px"></i>
                 </span>
                 <input type="tel" id="customer_phone" name="customer_phone" class="ck-input"
                   placeholder="9XXXXXXXX"
@@ -500,7 +500,7 @@
                 <div class="ck-payment-desc">Cartão bancário · Multicaixa Express</div>
               </div>
               <span class="ck-payment-secure">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <i class="bi bi-lock" aria-hidden="true" style="font-size:11px"></i>
                 Seguro
               </span>
             </label>
@@ -508,10 +508,10 @@
 
           {{-- Botão --}}
           <button type="submit" id="btnSubmit" class="ck-submit">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:18px"></i>
             <span id="btnTexto">Prosseguir para pagamento</span>
             <span id="btnSpinner" style="display:none;" class="ck-spinning">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <i class="bi bi-arrow-repeat" aria-hidden="true" style="font-size:17px"></i>
             </span>
           </button>
 
@@ -529,7 +529,7 @@
     <div style="background:#fff;border-radius:20px;padding:2.5rem;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.08);">
       <p style="color:#6b7280;margin-bottom:1rem;">Não foi possível identificar o plano selecionado.</p>
       <a href="{{ url('/') }}" style="display:inline-flex;align-items:center;gap:.5rem;background:#1a202c;color:#f7b500;padding:.85rem 1.5rem;border-radius:12px;font-weight:700;text-decoration:none;font-size:.95rem;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:16px"></i>
         Voltar à loja
       </a>
     </div>

@@ -100,12 +100,12 @@
 
             @if (session('teste_ok'))
                 <div class="pf-alert pf-alert--success">
-                    ✅ {{ session('teste_ok') }}
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ session('teste_ok') }}
                 </div>
             @endif
             @if (session('teste_erro'))
                 <div class="pf-alert pf-alert--error">
-                    ❌ {{ session('teste_erro') }}
+                    <i class="bi bi-x-circle-fill" aria-hidden="true"></i> {{ session('teste_erro') }}
                 </div>
             @endif
 

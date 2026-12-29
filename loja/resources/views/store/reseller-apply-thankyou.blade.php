@@ -8,7 +8,7 @@
 .ty-modal{background:#fff;border-radius:20px;padding:2.5rem 2rem;max-width:480px;width:100%;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.18);animation:ty-pop .35s cubic-bezier(.34,1.56,.64,1) both;}
 @keyframes ty-pop{from{opacity:0;transform:scale(.88) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .ty-icon{width:72px;height:72px;background:linear-gradient(135deg,#f7b500,#ff9500);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem;box-shadow:0 8px 20px rgba(247,181,0,.35);}
-.ty-icon svg{width:36px;height:36px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ty-icon .bi{font-size:36px;color:#fff;line-height:1;}
 .ty-title{font-size:1.45rem;font-weight:800;color:#1a202c;margin:0 0 .6rem;letter-spacing:-.02em;}
 .ty-sub{font-size:.95rem;color:#64748b;line-height:1.65;margin:0 0 .5rem;}
 .ty-steps{background:#f8fafc;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0 1.5rem;text-align:left;}
@@ -28,7 +28,7 @@
   <div class="ty-modal" role="dialog" aria-modal="true" aria-labelledby="ty-title">
 
     <div class="ty-icon">
-      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      <i class="bi bi-check-circle" aria-hidden="true"></i>
     </div>
 
     <h1 class="ty-title" id="ty-title">Pedido enviado com sucesso!</h1>

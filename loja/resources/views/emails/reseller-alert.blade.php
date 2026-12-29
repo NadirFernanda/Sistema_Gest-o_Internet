@@ -20,7 +20,7 @@
 
   @if($alertType === 'maintenance')
     <div class="alert-box alert-maintenance">
-      <p>⚠️ <strong>A sua taxa de manutenção mensal está em atraso.</strong></p>
+      <p> <strong>A sua taxa de manutenção mensal está em atraso.</strong></p>
       <p>
         Valor a pagar:
         <span class="amount">{{ number_format($application->maintenanceFeeAoa(), 0, ',', '.') }} Kz</span>
@@ -37,7 +37,7 @@
 
   @elseif($alertType === 'target')
     <div class="alert-box alert-target">
-      <p>⚠️ <strong>A meta mensal de vendas ainda não foi atingida.</strong></p>
+      <p> <strong>A meta mensal de vendas ainda não foi atingida.</strong></p>
       @php
         $spend     = $application->monthlySales();
         $target    = $application->monthly_target_aoa;

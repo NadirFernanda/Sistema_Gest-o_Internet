@@ -38,7 +38,7 @@
   transition: color .15s;
 }
 .co-back:hover { color: #1a202c; }
-.co-back svg { flex-shrink: 0; }
+.co-back .bi { flex-shrink: 0; }
 
 /* ── Main card ── */
 .co-card {
@@ -135,7 +135,7 @@
   color: #64748b;
   font-weight: 500;
 }
-.co-trust-item svg { flex-shrink: 0; color: #16a34a; }
+.co-trust-item .bi { flex-shrink: 0; color: #16a34a; }
 .co-trust-emis {
   margin-left: auto;
   background: #fff;
@@ -268,7 +268,7 @@
   justify-content: center;
   flex-shrink: 0;
 }
-.co-confirm-icon svg { color: #fff; }
+.co-confirm-icon .bi { color: #fff; }
 .co-confirm-name {
   font-size: .95rem;
   font-weight: 700;
@@ -323,7 +323,7 @@
 }
 .co-pay-btn:hover  { filter: brightness(.95); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(247,181,0,.45); }
 .co-pay-btn:active { transform: translateY(0); filter: brightness(.92); }
-.co-pay-btn svg { flex-shrink: 0; }
+.co-pay-btn .bi { flex-shrink: 0; }
 
 /* Banners */
 .co-banner {
@@ -411,7 +411,7 @@
 <div class="co-wrap">
 
   <a href="/" class="co-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:16px"></i>
     Voltar à loja
   </a>
 
@@ -437,27 +437,27 @@
       <div class="co-plan-pills">
         @if(!empty($plan['ciclo']))
           <span class="co-pill">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <i class="bi bi-calendar-event" aria-hidden="true" style="font-size:13px"></i>
             {{ $plan['ciclo'] }} dias
           </span>
         @endif
         <span class="co-pill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <i class="bi bi-lightning" aria-hidden="true" style="font-size:13px"></i>
           Activação imediata
         </span>
         <span class="co-pill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <i class="bi bi-shield-lock" aria-hidden="true" style="font-size:13px"></i>
           Pagamento seguro
         </span>
       </div>
 
       <div class="co-trust-row">
         <span class="co-trust-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <i class="bi bi-check-lg" aria-hidden="true" style="font-size:14px"></i>
           Sem fidelização
         </span>
         <span class="co-trust-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <i class="bi bi-headset" aria-hidden="true" style="font-size:14px"></i>
           Suporte 24/7
         </span>
         <span class="co-trust-emis">

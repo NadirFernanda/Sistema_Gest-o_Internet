@@ -14,12 +14,12 @@
 
       @if(session('status'))
         <div style="background:#f0fdf4;border:1.5px solid #86efac;color:#15803d;border-radius:8px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.92rem;">
-          ✅ {{ session('status') }}
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ session('status') }}
         </div>
       @endif
       @if(session('error'))
         <div style="background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;border-radius:8px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.92rem;">
-          ⚠️ {{ session('error') }}
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ session('error') }}
         </div>
       @endif
 
@@ -80,7 +80,7 @@
 
           @elseif($otpPending)
             <p class="auth-footer-note" style="color:#92400e;">
-              🔒 Acesso bloqueado até confirmar o código enviado para <strong>{{ $otpEmail }}</strong>.
+              <i class="bi bi-lock" aria-hidden="true"></i> Acesso bloqueado até confirmar o código enviado para <strong>{{ $otpEmail }}</strong>.
             </p>
 
           @else

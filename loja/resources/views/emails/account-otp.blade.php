@@ -31,7 +31,7 @@
 
       <div class="otp-box">
         <div class="otp-code">{{ $otp }}</div>
-        <div class="otp-note">⏱ Válido durante <strong>10 minutos</strong></div>
+        <div class="otp-note">Válido durante <strong>10 minutos</strong></div>
       </div>
 
       <p>Se não pediu este código, ignore este email. A sua conta não foi acedida.</p>

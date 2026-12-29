@@ -112,7 +112,7 @@
           @csrf @method('PATCH')
           <input type="hidden" name="status" value="approved">
           <button type="submit" class="ap-btn" style="background:#16a34a;color:#fff;gap:.4rem;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <i class="bi bi-check-lg" aria-hidden="true" style="font-size:15px"></i>
             Aprovar e enviar contrato
           </button>
         </form>
@@ -121,7 +121,7 @@
         <button type="button" class="ap-btn" id="btn-rejeitar"
                 style="background:#fee2e2;color:#b91c1c;gap:.4rem;"
                 onclick="document.getElementById('reject-panel').style.display='block';this.style.display='none';">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <i class="bi bi-x-lg" aria-hidden="true" style="font-size:15px"></i>
           Rejeitar candidatura
         </button>
       </div>
@@ -267,10 +267,10 @@
           <span class="badge {{ $sub['badge'] }}">{{ $sub['text'] }}</span>
           @if($submittedMode !== $currentMode)
             <p style="font-size:.77rem;color:var(--a-red);margin:.3rem 0 0;">
-              ⚠ Tipo activo difere do solicitado
+              <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Tipo activo difere do solicitado
             </p>
           @else
-            <p style="font-size:.77rem;color:var(--a-green);margin:.3rem 0 0;">✔ Coincide com o tipo activo</p>
+            <p style="font-size:.77rem;color:var(--a-green);margin:.3rem 0 0;"><i class="bi bi-check-lg" aria-hidden="true"></i> Coincide com o tipo activo</p>
           @endif
         @else
           <span style="font-size:.82rem;color:var(--a-faint);">—</span>
@@ -298,7 +298,7 @@
           </select>
         </div>
         <button type="submit" class="ap-btn ap-btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <i class="bi bi-arrow-repeat" aria-hidden="true" style="font-size:14px"></i>
           Alterar tipo de internet
         </button>
       </div>
@@ -512,7 +512,7 @@
     @if($allMonths->isNotEmpty())
     <div class="ap-card" style="margin-bottom:1.25rem;">
       <p class="ap-card-title" style="display:flex;align-items:center;justify-content:space-between;">
-        <span>📅 Evolução Mensal — Compras vs Vendas</span>
+        <span><i class="bi bi-calendar-event" aria-hidden="true"></i> Evolução Mensal — Compras vs Vendas</span>
         <span style="font-size:.76rem;font-weight:500;color:var(--a-muted);">últimos 12 meses</span>
       </p>
       <div style="overflow-x:auto;">
@@ -626,7 +626,7 @@
                   @if($remaining > 0)
                     <span class="badge" style="background:#fef3c7;color:#b45309;">{{ $remaining }}</span>
                   @elseif($purchase->codes_count > 0)
-                    <span class="badge bg-green">✔ 0</span>
+                    <span class="badge bg-green"><i class="bi bi-check-lg" aria-hidden="true"></i> 0</span>
                   @else
                     <span class="dim">—</span>
                   @endif

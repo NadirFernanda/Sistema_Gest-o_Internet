@@ -179,7 +179,7 @@
   align-items: center;
   gap: .4rem;
 }
-.fgpo-iframe-note svg { flex-shrink: 0; color: #16a34a; }
+.fgpo-iframe-note .bi { flex-shrink: 0; color: #16a34a; }
 
 /* ── Success panel ─────────────────────────── */
 .fgpo-success {
@@ -199,7 +199,7 @@
   align-items: center;
   justify-content: center;
 }
-.fgpo-success-icon svg { color: #fff; }
+.fgpo-success-icon .bi { color: #fff; }
 .fgpo-success-title {
   font-size: 1.15rem;
   font-weight: 800;
@@ -248,7 +248,7 @@
   align-items: center;
   justify-content: center;
 }
-.fgpo-error-icon svg { color: #dc2626; }
+.fgpo-error-icon .bi { color: #dc2626; }
 .fgpo-timeout-icon {
   width: 3.5rem;
   height: 3.5rem;
@@ -259,7 +259,7 @@
   align-items: center;
   justify-content: center;
 }
-.fgpo-timeout-icon svg { color: #d97706; }
+.fgpo-timeout-icon .bi { color: #d97706; }
 .fgpo-error-title {
   font-size: 1.05rem;
   font-weight: 800;
@@ -335,7 +335,7 @@
 <div class="fgpo-wrap">
 
   <a href="{{ url('/') }}" class="fgpo-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:16px"></i>
     Voltar à loja
   </a>
 
@@ -401,7 +401,7 @@
           ></iframe>
         </div>
         <div class="fgpo-iframe-note">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <i class="bi bi-shield-lock" aria-hidden="true" style="font-size:13px"></i>
           Os dados do cartão são processados directamente pela EMIS e nunca passam pelos nossos servidores.
         </div>
       </div>
@@ -410,14 +410,14 @@
       <div id="painelAprovado" style="display:none;">
         <div class="fgpo-success">
           <div class="fgpo-success-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <i class="bi bi-check-lg" aria-hidden="true" style="font-size:28px"></i>
           </div>
           <div>
             <p class="fgpo-success-title">Pagamento confirmado!</p>
             <p class="fgpo-success-sub">O seu plano está a ser activado.<br>Receberá uma confirmação por e-mail em breve.</p>
           </div>
           <a href="#" id="linkAprovado" class="fgpo-success-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:16px"></i>
             Ver confirmação
           </a>
         </div>
@@ -427,7 +427,7 @@
       <div id="painelRecusado" style="display:none;">
         <div class="fgpo-error">
           <div class="fgpo-error-icon" id="errorIcon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <i class="bi bi-x-circle" aria-hidden="true" style="font-size:24px"></i>
           </div>
           <p class="fgpo-error-title" id="errorTitle">Pagamento não concluído</p>
           <p class="fgpo-error-sub" id="errorSub">O pagamento foi recusado ou cancelado. Pode tentar com outro método de pagamento.</p>
@@ -435,12 +435,12 @@
             <form method="POST" action="{{ route('family.payment.gpo.cancel', $familyRequest->id) }}" style="width:100%;">
               @csrf
               <button type="submit" class="fgpo-cancel-btn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+                <i class="bi bi-arrow-repeat" aria-hidden="true" style="font-size:15px"></i>
                 Tentar outro método
               </button>
             </form>
             <a href="{{ url('/') }}" class="fgpo-back-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:15px"></i>
               Voltar à loja
             </a>
           </div>
@@ -524,7 +524,7 @@
     var icon  = document.getElementById('errorIcon');
     var title = document.getElementById('errorTitle');
     var sub   = document.getElementById('errorSub');
-    if (icon)  { icon.className = 'fgpo-timeout-icon'; icon.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'; }
+    if (icon)  { icon.className = 'fgpo-timeout-icon'; icon.innerHTML = '<i class="bi bi-clock" aria-hidden="true" style="font-size:24px"></i>'; }
     if (title) { title.className = 'fgpo-timeout-title'; title.textContent = 'Tempo limite atingido'; }
     if (sub)   { sub.textContent = 'Se completou o pagamento aguarde a confirmação por e-mail. Caso contrário, tente outro método.'; }
   }

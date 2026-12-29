@@ -158,11 +158,11 @@
 
   {{-- ── Alertas ──────────────────────────────────────────── --}}
   @if(session('success'))
-    <div class="ap-ok">&#10003; {{ session('success') }}</div>
+    <div class="ap-ok"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('success') }}</div>
   @endif
   @if($errors->any())
     <div class="ap-err">
-      @foreach($errors->all() as $e)<div>&#10007; {{ $e }}</div>@endforeach
+      @foreach($errors->all() as $e)<div><i class="bi bi-x-lg" aria-hidden="true"></i> {{ $e }}</div>@endforeach
     </div>
   @endif
 
@@ -203,14 +203,14 @@
   @if($reserved > 0)
   <div style="background:#fefce8;border:1.5px solid #fde68a;border-radius:.6rem;padding:.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
     <div style="font-size:.88rem;color:#92400e;">
-      <strong>⚠️ {{ $reserved }} código(s) reservado(s)</strong> — bloqueados por compras de revendedores não concluídas.
+      <strong><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ $reserved }} código(s) reservado(s)</strong> — bloqueados por compras de revendedores não concluídas.
       Estes códigos não aparecem como disponíveis. Se as compras foram canceladas, liberte-os para repor o stock.
     </div>
     <form method="POST" action="{{ route('admin.wifi_codes.release_stuck') }}"
           onsubmit="return confirm('Libertar todos os códigos reservados ligados a compras canceladas/falhadas?')">
       @csrf
       <button type="submit" style="padding:.45rem 1rem;background:#d97706;color:#fff;border:none;border-radius:.5rem;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;">
-        🔓 Libertar reservas canceladas
+        <i class="bi bi-unlock" aria-hidden="true"></i> Libertar reservas canceladas
       </button>
     </form>
   </div>
@@ -228,8 +228,8 @@
         <p class="ap-plan-val {{ $cls }}">{{ $n }}</p>
         <p class="ap-plan-note {{ $cls }}">
           @if($n === 0) &otimes; Stock esgotado
-          @elseif($n < 5) &#9651; Stock baixo
-          @else &#10003; Dispon&iacute;vel
+          @elseif($n < 5) <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Stock baixo
+          @else <i class="bi bi-check-lg" aria-hidden="true"></i> Dispon&iacute;vel
           @endif
         </p>
         @if($n > 0)
@@ -239,7 +239,7 @@
             @csrf
             <input type="hidden" name="plan_id" value="{{ $pid }}">
             <button type="submit" class="ap-btn ap-btn-sm ap-btn-danger-outline" style="width:100%;justify-content:center;">
-              🗑 Eliminar todos ({{ $n }})
+              <i class="bi bi-trash" aria-hidden="true"></i> Eliminar todos ({{ $n }})
             </button>
           </form>
         @endif
@@ -306,7 +306,7 @@
                      onchange="
                        var n = this.files[0] ? this.files[0].name : '';
                        var cn = document.getElementById('chosenName');
-                       cn.textContent = n ? '&#10003; ' + n : '';
+                       cn.textContent = n ? '<i class="bi bi-check-lg" aria-hidden="true"></i> ' + n : '';
                        cn.style.display = n ? 'block' : 'none';
                        document.getElementById('dropZone').classList.toggle('ready', !!n);">
             </label>
@@ -363,7 +363,7 @@
       <span id="bulkCount">0 selecionados</span>
       <button type="submit" class="ap-btn ap-btn-sm ap-btn-danger"
               onclick="return confirm('Eliminar os códigos selecionados?')">
-        🗑 Eliminar selecionados
+        <i class="bi bi-trash" aria-hidden="true"></i> Eliminar selecionados
       </button>
       <button type="button" class="ap-btn ap-btn-sm ap-btn-outline" onclick="clearSelection()">Cancelar</button>
     </div>
@@ -430,7 +430,7 @@
               <td class="dim">{{ optional($code->created_at)->format('d/m/Y H:i') }}</td>
               <td>
                 @if($code->status === 'available')
-                  <button type="submit" form="singleDel{{ $code->id }}" class="ap-btn-del" title="Eliminar">&#128465;</button>
+                  <button type="submit" form="singleDel{{ $code->id }}" class="ap-btn-del" title="Eliminar"><i class="bi bi-trash" aria-hidden="true"></i></button>
                 @endif
               </td>
             </tr>

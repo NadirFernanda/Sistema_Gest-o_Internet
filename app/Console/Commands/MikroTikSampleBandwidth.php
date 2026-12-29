@@ -60,7 +60,7 @@ class MikroTikSampleBandwidth extends Command
                     }
                     $noQueue = array_diff(array_keys($sessionMap), array_keys($queueMap));
                     if ($noQueue) {
-                        $this->line("\n⚠️  Sessões SEM queue (perfil PPPoE sem Rate Limit): " . implode(', ', $noQueue));
+                        $this->line("\n Sessões SEM queue (perfil PPPoE sem Rate Limit): " . implode(', ', $noQueue));
                         $this->line("   → Configure Rate Limit no WinBox: PPP > Profiles > [perfil] > Rate Limit");
                     }
                 }
@@ -149,7 +149,7 @@ class MikroTikSampleBandwidth extends Command
             }
         }
 
-        $this->line("✅ Bandwidth amostrado: {$sampled} clientes");
+        $this->line("Bandwidth amostrado: {$sampled} clientes");
         return 0;
     }
 

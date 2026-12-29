@@ -38,7 +38,7 @@
     {{-- Grid de produtos --}}
     @if ($products->isEmpty())
       <div class="equip-empty">
-        <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path stroke-linecap="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        <i class="bi bi-box-seam" aria-hidden="true" style="font-size:64px"></i>
         <p>Nenhum produto disponível de momento.</p>
       </div>
     @else
@@ -52,7 +52,7 @@
                 <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="equipment-card__img" loading="lazy">
               @else
                 <div class="equipment-card__placeholder">
-                  <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path stroke-linecap="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                  <i class="bi bi-box-seam" aria-hidden="true" style="font-size:52px"></i>
                 </div>
               @endif
               <div class="equipment-card__overlay"></div>
@@ -90,7 +90,7 @@
                 </div>
                 <a href="{{ route('equipment.show', $product->slug) }}" class="equipment-card__cta" aria-label="Ver detalhes de {{ $product->name }}">
                   Ver
-                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:13px"></i>
                 </a>
               </div>
             </div>

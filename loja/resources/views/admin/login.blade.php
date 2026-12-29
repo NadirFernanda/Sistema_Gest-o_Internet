@@ -108,7 +108,7 @@
 <div class="adm-login-page">
   <div class="adm-login-card">
     <div class="adm-login-header">
-      <div class="adm-login-logo">🔐</div>
+      <div class="adm-login-logo"><i class="bi bi-lock-fill" aria-hidden="true"></i></div>
       <h1>Painel Administrativo</h1>
       <p>AngolaWiFi · Acesso restrito</p>
     </div>
@@ -116,7 +116,7 @@
     <div class="adm-login-body">
       @if(session('error'))
         <div class="adm-login-error">
-          <span>⚠</span> {{ session('error') }}
+          <span><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span> {{ session('error') }}
         </div>
       @endif
 

@@ -67,7 +67,7 @@ class MikroTikFixUsernames extends Command
                     $disabled = $s['disabled'] ?? $s['=disabled'] ?? '?';
                     $profile  = $s['profile']  ?? $s['=profile']  ?? '?';
                     $comment  = $s['comment']  ?? $s['=comment']  ?? '';
-                    $linked   = isset($usedUsernames[$name]) ? ' [SGA ✓]' : ' [SEM PLANO]';
+                    $linked   = isset($usedUsernames[$name]) ? ' [SGA ]' : ' [SEM PLANO]';
                     $this->line("  {$name} | disabled={$disabled} | profile={$profile} | {$comment}{$linked}");
                 }
                 $this->line('');
@@ -98,7 +98,7 @@ class MikroTikFixUsernames extends Command
 
                 if ($found !== null) {
                     $old = $plano->mikrotik_username ?? '(null)';
-                    $this->line("  ✓ Plano #{$plano->id} | {$cliente->nome}");
+                    $this->line("  Plano #{$plano->id} | {$cliente->nome}");
                     $this->line("    {$old} → {$found}" . ($dryRun ? ' [dry-run, não gravado]' : ''));
 
                     if (! $dryRun) {
@@ -125,7 +125,7 @@ class MikroTikFixUsernames extends Command
             if (! empty($notFound)) {
                 $this->warn('Sem correspondência (verificar manualmente no WinBox):');
                 foreach ($notFound as $line) {
-                    $this->warn("  ✗ {$line}");
+                    $this->warn("  {$line}");
                 }
             }
         }

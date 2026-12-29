@@ -60,7 +60,7 @@
         }
         .sg-nav-item:hover  { background: rgba(255,255,255,.07); color: #fff; }
         .sg-nav-item.active { background: rgba(245,168,0,.13); color: #F5A800; border-right-color: #F5A800; }
-        .sg-nav-item svg    { width: 17px; height: 17px; flex-shrink: 0; fill: currentColor; }
+        .sg-nav-item > .bi { display: inline-flex; align-items: center; justify-content: center; width: 17px; min-width: 17px; font-size: 17px; line-height: 1; }
         .sg-sb-foot {
             border-top: 1px solid rgba(255,255,255,.08);
             padding: 10px 0 8px;
@@ -560,7 +560,7 @@
 .sg-sb-logo { padding: 22px 20px 18px; }
 .sg-sb-logo img { width: 40px; height: 40px; }
 .sg-nav-item { padding: 11px 20px; font-size: .88rem; }
-.sg-nav-item svg { width: 18px; height: 18px; }
+.sg-nav-item > .bi { width: 18px; min-width: 18px; font-size: 18px; }
 
 /* The old pages used several unrelated, narrow outer cards. */
 .sg-page-body :is(
@@ -1128,7 +1128,7 @@
   box-shadow: none !important;
   cursor: pointer;
 }
-.sg-page-body .btn-icon svg { width: 17px; height: 17px; }
+.sg-page-body .btn-icon .bi { font-size: 17px; line-height: 1; }
 .sg-page-body .btn-icon:hover { background: #fff8e8 !important; border-color: var(--sg-action) !important; color: #8a5700 !important; }
 .sg-page-body .btn-icon.btn-danger { color: #b42318 !important; border-color: #f1c7c3 !important; }
 .sg-page-body .btn-icon.btn-danger:hover { background: #fff1f0 !important; border-color: #b42318 !important; }

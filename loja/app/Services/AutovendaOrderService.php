@@ -247,21 +247,21 @@ class AutovendaOrderService
         $ref      = $order->payment_reference ?? "#{$order->id}";
 
         $mensagem =
-            "✅ *Pagamento Confirmado — AngolaWiFi*\n\n" .
+            "*Pagamento Confirmado — AngolaWiFi*\n\n" .
             $nome .
             "O seu pagamento foi processado com sucesso.\n\n" .
-            "📋 *Detalhes:*\n" .
+            "*Detalhes:*\n" .
             "• Plano: *{$plano}*\n" .
             "• Referência: {$ref}\n\n" .
-            "📶 *O seu código WiFi é:*\n\n" .
+            "*O seu código WiFi é:*\n\n" .
             "```{$codigo}```\n\n" .
             ($order->bonus_wifi_code
-                ? "🎁 *Bónus promocional — {$order->bonus_plan_name} ({$order->bonus_plan_validity}):*\n\n```{$order->bonus_wifi_code}```\n\n"
+                ? "*Bónus promocional — {$order->bonus_plan_name} ({$order->bonus_plan_validity}):*\n\n```{$order->bonus_wifi_code}```\n\n"
                 : ($order->bonus_delivery_status === 'stock_unavailable'
-                    ? "⚠️ O bónus promocional {$order->bonus_plan_name} está a ser verificado pela equipa AngolaWiFi, que entrará em contacto para concluir a entrega.\n\n"
+                    ? "O bónus promocional {$order->bonus_plan_name} está a ser verificado pela equipa AngolaWiFi, que entrará em contacto para concluir a entrega.\n\n"
                     : '')) .
-            "⚠️ *Guarde este código* — a AngolaWiFi não armazena dados pessoais para planos individuais.\n\n" .
-            "Em caso de dúvidas: 📞 (+244) 949 364 505\n\n" .
+            "*Guarde este código* — a AngolaWiFi não armazena dados pessoais para planos individuais.\n\n" .
+            "Em caso de dúvidas: (+244) 949 364 505\n\n" .
             "*AngolaWiFi – Conectando você sempre!*";
 
         $response = Http::withHeaders([

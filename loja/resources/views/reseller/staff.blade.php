@@ -81,17 +81,17 @@
   </div>
 
   @if(session('success'))
-    <div class="rv-alert-ok"><span>✅</span><div>{{ session('success') }}</div></div>
+    <div class="rv-alert-ok"><span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></span><div>{{ session('success') }}</div></div>
   @endif
   @if(session('error'))
-    <div class="rv-alert-err"><span>⚠️</span><div>{{ session('error') }}</div></div>
+    <div class="rv-alert-err"><span><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span><div>{{ session('error') }}</div></div>
   @endif
   @if($errors->any())
-    <div class="rv-alert-err"><span>⚠️</span><div>{{ $errors->first() }}</div></div>
+    <div class="rv-alert-err"><span><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span><div>{{ $errors->first() }}</div></div>
   @endif
 
   <div class="rv-info">
-    <strong>📋 Como funciona a equipa de revenda?</strong><br>
+    <strong><i class="bi bi-clipboard" aria-hidden="true"></i> Como funciona a equipa de revenda?</strong><br>
     Pode registar até <strong>{{ \App\Models\ResellerStaff::MAX_PER_RESELLER }} membros</strong> de equipa. Cada membro faz login em
     <strong><a href="{{ route('staff.panel') }}" style="color:#92400e;" target="_blank">/painel-equipa</a></strong>
     com o seu número de telemóvel + PIN que define aqui.<br>
@@ -102,7 +102,7 @@
   {{-- Membros existentes --}}
   <div class="rv-panel">
     <div class="rv-panel-title">
-      <span>👥 Membros da equipa ({{ $staff->count() }}/{{ \App\Models\ResellerStaff::MAX_PER_RESELLER }})</span>
+      <span><i class="bi bi-people" aria-hidden="true"></i> Membros da equipa ({{ $staff->count() }}/{{ \App\Models\ResellerStaff::MAX_PER_RESELLER }})</span>
     </div>
 
     @if($staff->isEmpty())
@@ -129,9 +129,9 @@
                 <div class="rv-staff-phone">{{ $member->phone }}{{ $member->email ? ' · ' . $member->email : '' }}</div>
                 <div style="margin-top:.35rem;">
                   @if($member->status === 'active')
-                    <span class="rv-badge rv-badge-green">✔ Activo</span>
+                    <span class="rv-badge rv-badge-green"><i class="bi bi-check-lg" aria-hidden="true"></i> Activo</span>
                   @else
-                    <span class="rv-badge rv-badge-gray">⏸ Suspenso</span>
+                    <span class="rv-badge rv-badge-gray"><i class="bi bi-pause" aria-hidden="true"></i> Suspenso</span>
                   @endif
                 </div>
               </div>
@@ -165,7 +165,8 @@
                 <form action="{{ route('reseller.staff.toggle', $member) }}" method="POST" style="display:inline;">
                   @csrf @method('PATCH')
                   <button type="submit" class="rv-btn rv-btn-outline rv-btn-sm">
-                    {{ $member->status === 'active' ? '⏸ Suspender' : '▶ Activar' }}
+                    <i class="bi {{ $member->status === 'active' ? 'bi-pause' : 'bi-play' }}" aria-hidden="true"></i>
+                    {{ $member->status === 'active' ? 'Suspender' : 'Activar' }}
                   </button>
                 </form>
 
@@ -173,7 +174,7 @@
                 <form action="{{ route('reseller.staff.destroy', $member) }}" method="POST" style="display:inline;"
                       onsubmit="return confirm('Remover {{ $member->full_name }} da equipa?')">
                   @csrf @method('DELETE')
-                  <button type="submit" class="rv-btn rv-btn-danger rv-btn-sm">✕ Remover</button>
+                  <button type="submit" class="rv-btn rv-btn-danger rv-btn-sm"><i class="bi bi-x-lg" aria-hidden="true"></i> Remover</button>
                 </form>
               </div>
             </div>
@@ -187,7 +188,7 @@
   @if($staff->count() < \App\Models\ResellerStaff::MAX_PER_RESELLER)
   <div class="rv-panel">
     <div class="rv-panel-title">
-      <span>➕ Registar novo membro</span>
+      <span><i class="bi bi-plus-lg" aria-hidden="true"></i> Registar novo membro</span>
       <span style="font-size:.78rem;font-weight:500;color:#64748b;">
         {{ \App\Models\ResellerStaff::MAX_PER_RESELLER - $staff->count() }} lugar(es) disponível(eis)
       </span>
@@ -233,12 +234,12 @@
         </div>
       </div>
 
-      <button type="submit" class="rv-btn rv-btn-primary">➕ Adicionar à equipa</button>
+      <button type="submit" class="rv-btn rv-btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Adicionar à equipa</button>
     </form>
   </div>
   @else
     <div class="rv-alert-err">
-      <span>🚫</span>
+      <span><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
       <div>Limite de <strong>{{ \App\Models\ResellerStaff::MAX_PER_RESELLER }} membros</strong> atingido. Remova ou suspenda um membro para libertar um lugar.</div>
     </div>
   @endif

@@ -66,10 +66,10 @@
                            min="1" value="{{ old('quantidade', 1) }}" style="max-width:160px;">
                     <div id="quantidade-error" class="field-err" style="display:none;"></div>
                     <div id="stock-badge" class="stock-badge" style="display:none;">
-                        📦 Disponível em estoque: <strong id="estoque-quant">—</strong>
+                        <i class="bi bi-box-seam" aria-hidden="true"></i> Disponível em estoque: <strong id="estoque-quant">—</strong>
                     </div>
                     <div id="stock-unavail" class="stock-badge unavailable" style="display:none;">
-                        ✕ Equipamento sem stock disponível
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Equipamento sem stock disponível
                     </div>
                     @if($errors->has('quantidade'))
                         <div class="field-err">{{ $errors->first('quantidade') }}</div>
@@ -169,20 +169,20 @@
                             <td style="white-space:nowrap;">
                                 <a href="{{ route('cliente_equipamento.edit', [$cliente->id, $v->id]) }}"
                                    class="abtn abtn-edit" title="Editar">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                                    <i class="bi bi-pencil" aria-hidden="true"></i>
                                 </a>
                                 <form action="{{ route('cliente_equipamento.destroy', [$cliente->id, $v->id]) }}"
                                       method="POST" style="display:inline-block; margin-left:4px;">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="abtn abtn-del" title="Remover"
                                         onclick="return confirm('Remover este equipamento do cliente?')">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </form>
                                 <button type="button" class="abtn abtn-hist" title="Histórico"
                                     style="margin-left:4px;"
                                     onclick="var r=document.getElementById('audit-{{ $v->id }}');r.style.display=r.style.display==='none'?'table-row':'none';">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 @if(isset($v->status) && $v->status === 'devolucao_solicitada')
                                     <span class="badge-dev badge-warn" style="margin-left:6px;">Devolução pendente</span>
@@ -192,7 +192,7 @@
                                             @csrf
                                             <button type="submit" class="abtn abtn-check" title="Confirmar devolução"
                                                 onclick="return confirm('Registar devolução recebida?')">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                                             </button>
                                         </form>
                                     @endcan

@@ -51,7 +51,7 @@
   <a href="{{ route('reseller.panel') }}" class="rv-back-link">← Voltar ao painel</a>
 
   <div class="rv-pay-header">
-    <h1>🔔 Taxa de Manutenção Mensal</h1>
+    <h1><i class="bi bi-bell" aria-hidden="true"></i> Taxa de Manutenção Mensal</h1>
     <p>Regularize a sua taxa de manutenção para continuar a utilizar o painel de revendedor sem restrições.</p>
   </div>
 
@@ -77,7 +77,7 @@
 
   {{-- Info sobre a taxa --}}
   <div class="rv-panel">
-    <div class="rv-panel-title">ℹ️ Detalhes da taxa</div>
+    <div class="rv-panel-title"><i class="bi bi-info-circle" aria-hidden="true"></i> Detalhes da taxa</div>
     <div class="rv-detail-row">
       <span class="rv-detail-label">Tipo de taxa</span>
       <span class="rv-detail-value" style="font-family:inherit;font-size:.9rem;">
@@ -97,7 +97,7 @@
 
   {{-- Payment form --}}
   <div class="rv-panel">
-    <div class="rv-panel-title">💳 Meio de pagamento</div>
+    <div class="rv-panel-title"><i class="bi bi-credit-card" aria-hidden="true"></i> Meio de pagamento</div>
 
     <form id="maintForm" action="{{ route('reseller.maintenance.payment.confirm') }}" method="POST">
       @csrf
@@ -109,7 +109,7 @@
         <label class="rv-method-card active" id="card-mcx"
                onclick="selectMethod('multicaixa', '{{ $mcxRef }}', 'mcx')">
           <input type="radio" name="_ui_method" value="multicaixa" checked>
-          <div class="rv-method-icon">🏧</div>
+          <div class="rv-method-icon"><i class="bi bi-bank" aria-hidden="true"></i></div>
           <div class="rv-method-name">Multicaixa / ATM</div>
           <div class="rv-method-desc">Pague em qualquer caixa ATM com a referência gerada.</div>
         </label>
@@ -117,7 +117,7 @@
         <label class="rv-method-card" id="card-bank"
                onclick="selectMethod('transferencia', 'TRF-MAINT-{{ now()->format('mY') }}-{{ $application->id }}', 'bank')">
           <input type="radio" name="_ui_method" value="transferencia">
-          <div class="rv-method-icon">🏦</div>
+          <div class="rv-method-icon"><i class="bi bi-bank" aria-hidden="true"></i></div>
           <div class="rv-method-name">Transferência Bancária</div>
           <div class="rv-method-desc">Transfira para a conta da AngolaWiFi e envie o comprovativo.</div>
         </label>
@@ -125,7 +125,7 @@
         <label class="rv-method-card" id="card-mobile"
                onclick="selectMethod('multicaixa_express', 'MCX-MAINT-{{ now()->format('mY') }}-{{ $application->id }}', 'mobile')">
           <input type="radio" name="_ui_method" value="multicaixa_express">
-          <div class="rv-method-icon">📱</div>
+          <div class="rv-method-icon"><i class="bi bi-phone" aria-hidden="true"></i></div>
           <div class="rv-method-name">Multicaixa Express</div>
           <div class="rv-method-desc">Pague pelo telemóvel via mPay.</div>
         </label>
@@ -169,7 +169,7 @@
           <span class="rv-detail-value">{{ number_format($amount, 0, ',', '.') }} Kz</span>
         </div>
         <div class="rv-detail-note">
-          📎 Envie o comprovativo para <strong>financeiro@angolawifi.ao</strong> com o assunto
+          <i class="bi bi-paperclip" aria-hidden="true"></i> Envie o comprovativo para <strong>financeiro@angolawifi.ao</strong> com o assunto
           <em>"Taxa Manutenção {{ now()->format('m/Y') }} — {{ $application->full_name }}"</em>.
         </div>
       </div>
@@ -185,14 +185,14 @@
           <span class="rv-detail-value">{{ number_format($amount, 0, ',', '.') }} Kz</span>
         </div>
         <div class="rv-detail-note">
-          📲 Após confirmar, receberá uma notificação no telemóvel para autorizar o débito.
+          <i class="bi bi-phone" aria-hidden="true"></i> Após confirmar, receberá uma notificação no telemóvel para autorizar o débito.
         </div>
       </div>
 
 
       <button type="submit" class="rv-btn-confirm"
               onclick="return confirm('Confirmar o pagamento de {{ number_format($amount, 0, ',', '.') }} Kz referente à taxa de manutenção de {{ now()->format('m/Y') }}?')">
-        ✅ Confirmar Pagamento — {{ number_format($amount, 0, ',', '.') }} Kz
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Confirmar Pagamento — {{ number_format($amount, 0, ',', '.') }} Kz
       </button>
 
     </form>

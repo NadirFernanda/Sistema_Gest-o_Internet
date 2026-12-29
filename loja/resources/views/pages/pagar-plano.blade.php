@@ -26,7 +26,7 @@
 
     {{-- ── ESTADO: ACTIVADO ──────────────────────────────────────────────── --}}
     @if($isActivated)
-      <div class="solicitar-confirmacao-icon">✅</div>
+      <div class="solicitar-confirmacao-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Plano Activado!</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu plano <strong>{{ $familyRequest->plan_name }}</strong> foi activado com sucesso.
@@ -45,7 +45,7 @@
 
     {{-- ── ESTADO: PENDING (pagamento confirmado, SG falhou) ────────────── --}}
     @elseif($isPending)
-      <div class="solicitar-confirmacao-icon">⏳</div>
+      <div class="solicitar-confirmacao-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">A Processar…</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu pagamento foi recebido. Estamos a activar o acesso no sistema.
@@ -57,7 +57,7 @@
 
     {{-- ── ESTADO: CANCELADO ─────────────────────────────────────────────── --}}
     @elseif($isCancelled)
-      <div class="solicitar-confirmacao-icon">❌</div>
+      <div class="solicitar-confirmacao-icon"><i class="bi bi-x-circle-fill" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Pedido Cancelado</h1>
       <p class="solicitar-confirmacao-subtitulo">
         Este pedido foi cancelado. Se tiver alguma dúvida, contacte o suporte.
@@ -68,7 +68,7 @@
 
     {{-- ── ESTADO: AWAITING PAYMENT (estado normal — cliente acabou de submeter) ── --}}
     @else
-      <div class="solicitar-confirmacao-icon">💳</div>
+      <div class="solicitar-confirmacao-icon"><i class="bi bi-credit-card" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Como Pagar</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu pedido foi registado. Complete o pagamento para activar o plano.
@@ -85,7 +85,7 @@
       </div>
 
       <div class="pagar-plano-instrucoes">
-        <h2>💳 Pagar via EMIS GPO</h2>
+        <h2><i class="bi bi-credit-card" aria-hidden="true"></i> Pagar via EMIS GPO</h2>
         <p>O pagamento é processado pela gateway segura EMIS (Multicaixa Express e cartão bancário).</p>
         <div class="pagar-plano-aviso">
           <strong>Activação automática:</strong> assim que o pagamento for confirmado, o seu
@@ -96,7 +96,7 @@
       {{-- Botão de simulação (apenas em local/dev) --}}
       @if(app()->environment('local', 'testing'))
         <div style="margin-top:2rem;padding:1rem;background:#fef9c3;border:1px dashed #ca8a04;border-radius:8px;font-size:0.85rem;">
-          <strong>🧪 Ambiente de Desenvolvimento</strong><br>
+          <strong><i class="bi bi-beaker" aria-hidden="true"></i> Ambiente de Desenvolvimento</strong><br>
           Simule a confirmação do gateway de pagamento:
           <a href="{{ route('family.payment.simulate', $familyRequest->id) }}"
              class="checkout-btn"

@@ -169,13 +169,13 @@
                 <div style="display:flex;flex-direction:column;gap:.45rem;">
                   <p style="font-size:.78rem;font-weight:700;color:#374151;margin:0 0 .1rem;">Dados do cliente</p>
                   @if($appt->email)
-                    <p style="font-size:.83rem;color:#4b5563;margin:0;">&#128231; {{ $appt->email }}</p>
+                    <p style="font-size:.83rem;color:#4b5563;margin:0;"><i class="bi bi-envelope" aria-hidden="true"></i> {{ $appt->email }}</p>
                   @endif
                   @if($appt->nif)
                     <p style="font-size:.83rem;color:#4b5563;margin:0;">NIF: {{ $appt->nif }}</p>
                   @endif
                   @if($appt->morada)
-                    <p style="font-size:.83rem;color:#4b5563;margin:0;">&#128205; {{ $appt->morada }}</p>
+                    <p style="font-size:.83rem;color:#4b5563;margin:0;"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ $appt->morada }}</p>
                   @endif
                   @if($appt->message)
                     <p style="font-size:.78rem;font-weight:700;color:#374151;margin:.5rem 0 .1rem;">Mensagem</p>

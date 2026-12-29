@@ -17,7 +17,7 @@ class MikroTikBackfillDisconnectReasons extends Command
 
     public function handle(): int
     {
-        $this->info('🔍 Backfill de razões de desconexão PPPoE...');
+        $this->info('Backfill de razões de desconexão PPPoE...');
 
         $sites = MikroTikSite::where('active', true)->get();
 
@@ -33,13 +33,13 @@ class MikroTikBackfillDisconnectReasons extends Command
             $test    = $service->testConnection();
 
             if (! $test['ok']) {
-                $this->warn("⚠️  {$site->nome} inacessível: " . ($test['error'] ?? ''));
+                $this->warn(" {$site->nome} inacessível: " . ($test['error'] ?? ''));
                 continue;
             }
 
             $logs     = $service->getRecentPppLogs();
             $allLogs  = array_merge($allLogs, $logs);
-            $this->line("📡 {$site->nome}: " . count($logs) . " entradas de log PPP recolhidas");
+            $this->line("{$site->nome}: " . count($logs) . " entradas de log PPP recolhidas");
         }
 
         if (empty($allLogs)) {
@@ -47,7 +47,7 @@ class MikroTikBackfillDisconnectReasons extends Command
             return 0;
         }
 
-        $this->line('📊 Total de entradas de log: ' . count($allLogs));
+        $this->line('Total de entradas de log: ' . count($allLogs));
 
         // Encontrar eventos offline sem razão ou com razão genérica
         $eventos = MikroTikOnlineStatusEvent::where('event_type', 'offline')
@@ -57,7 +57,7 @@ class MikroTikBackfillDisconnectReasons extends Command
             ->orderBy('occurred_at', 'desc')
             ->get();
 
-        $this->line("📋 {$eventos->count()} eventos offline sem razão definida");
+        $this->line("{$eventos->count()} eventos offline sem razão definida");
 
         $updated = 0;
         foreach ($eventos as $evento) {
@@ -76,11 +76,11 @@ class MikroTikBackfillDisconnectReasons extends Command
                 }
 
                 $updated++;
-                $this->line("  ✅ {$username}: {$reason}");
+                $this->line("  {$username}: {$reason}");
             }
         }
 
-        $this->info("✨ Backfill completo. {$updated}/{$eventos->count()} eventos actualizados.");
+        $this->info("Backfill completo. {$updated}/{$eventos->count()} eventos actualizados.");
 
         if ($updated === 0) {
             $this->warn('Nenhum evento actualizado — os logs do router provavelmente já não têm entradas antigas suficientes (buffer circular ~1000 entradas).');

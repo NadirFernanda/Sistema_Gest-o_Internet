@@ -1,4 +1,5 @@
 import './bootstrap';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 // Escape HTML to prevent XSS when rendering server data into the DOM
 function esc(str) {
@@ -8,9 +9,9 @@ function esc(str) {
 // Render one family/business plan card (mirrors the Blade template CSS classes)
 function renderFamilyCard(plan) {
 	var tipo = (plan.tipo || plan.category || '').toLowerCase();
-	var emoji = '\uD83C\uDFE0'; // 🏠 familia
-	if (tipo.indexOf('empresa') !== -1) emoji = '\uD83C\uDFE2'; // 🏢
-	if (tipo.indexOf('institucional') !== -1) emoji = '\uD83C\uDFDB'; // 🏛
+	var iconClass = 'bi-house';
+	if (tipo.indexOf('empresa') !== -1) iconClass = 'bi-building';
+	if (tipo.indexOf('institucional') !== -1) iconClass = 'bi-bank';
 	var badge = plan.is_popular ? '<div class="plan-badge">Mais Popular</div>' : '';
 	var featuredClass = plan.is_popular ? ' plan-card--featured' : '';
 	var body = '';
@@ -33,7 +34,7 @@ function renderFamilyCard(plan) {
 		+ '<div class="plan-card-modern-inner">'
 		+ badge
 		+ '<div class="plan-card-modern-header">'
-		+ '<span class="plan-emoji" aria-hidden="true">' + emoji + '</span>'
+		+ '<span class="plan-emoji" aria-hidden="true"><i class="bi ' + iconClass + '"></i></span>'
 		+ '<h3 class="plan-title">' + esc(plan.name || 'Plano') + '</h3>'
 		+ '</div>'
 		+ '<div class="plan-card-modern-body">' + body + '</div>'
@@ -59,7 +60,7 @@ function familyPlanBucket(plan) {
 function renderEquipmentCard(item) {
 	var imgHtml = item.imagem_url
 		? '<img src="' + esc(item.imagem_url) + '" alt="' + esc(item.nome) + '" class="product-img">'
-		: '<div class="product-placeholder">\uD83D\uDCE6</div>'; // 📦
+		: '<div class="product-placeholder"><i class="bi bi-box-seam" aria-hidden="true"></i></div>';
 	var stockBadge = item.em_stock ? '' : '<p class="product-stock-warn">Sem stock</p>';
 	var catBadge   = item.categoria ? '<span class="plan-feature" style="margin-bottom:0.5rem;">' + esc(item.categoria) + '</span>' : '';
 	var desc       = item.descricao ? '<p class="plan-desc">' + esc(item.descricao) + '</p>' : '';
@@ -80,7 +81,7 @@ function renderEquipmentCard(item) {
 		+ '</div>'
 		+ '<div class="product-actions">'
 		+ (item.em_stock
-			? '<button type="button" class="btn-modern" onclick="sgAddToCart(' + item.id + ', this)">&#x1F6D2; Adicionar</button>'
+			? '<button type="button" class="btn-modern" onclick="sgAddToCart(' + item.id + ', this)"><i class="bi bi-cart" aria-hidden="true"></i> Adicionar</button>'
 			: '<span class="btn-modern" style="opacity:0.45;cursor:not-allowed;">Sem stock</span>')
 		+ '</div>'
 		+ '</div></div>';
@@ -88,14 +89,14 @@ function renderEquipmentCard(item) {
 
 var EQUIPMENT_EMPTY_HTML =
 	'<div class="family-empty-state" style="grid-column:1/-1">'
-	+ '<div class="family-empty-state__icon">\uD83D\uDCE6</div>'
+	+ '<div class="family-empty-state__icon"><i class="bi bi-box-seam" aria-hidden="true"></i></div>'
 	+ '<h3 class="family-empty-state__title">Sem produtos dispon\u00edveis</h3>'
 	+ '<p class="family-empty-state__text">O cat\u00e1logo de equipamentos ser\u00e1 actualizado em breve. Contacte-nos para consultar disponibilidade.</p>'
 	+ '</div>';
 
 var EQUIPMENT_ERROR_HTML =
 	'<div class="family-empty-state" style="grid-column:1/-1">'
-	+ '<div class="family-empty-state__icon">\u26A0\uFE0F</div>'
+	+ '<div class="family-empty-state__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div>'
 	+ '<h3 class="family-empty-state__title">Cat\u00e1logo indispon\u00edvel</h3>'
 	+ '<p class="family-empty-state__text">N\u00e3o foi poss\u00edvel carregar os equipamentos. Tente novamente mais tarde.</p>'
 	+ '</div>';
@@ -119,7 +120,7 @@ window.sgAddToCart = function(productId, btn) {
 
 var FAMILY_EMPTY_HTML =
 	'<div class="family-empty-state">'
-	+ '<div class="family-empty-state__icon">\uD83D\uDCF6</div>'  // 📶
+	+ '<div class="family-empty-state__icon"><i class="bi bi-wifi" aria-hidden="true"></i></div>'
 	+ '<h3 class="family-empty-state__title">Planos sob consulta</h3>'
 	+ '<p class="family-empty-state__text">Os nossos planos familiares e empresariais s\u00e3o configurados de acordo com as necessidades de cada cliente. Contacte-nos para obter uma proposta personalizada.</p>'
 	+ '<a href="/quero-ser-revendedor" class="btn-cta">Falar com a equipa &rarr;</a>'
@@ -127,7 +128,7 @@ var FAMILY_EMPTY_HTML =
 
 var FAMILY_ERROR_HTML =
 	'<div class="family-empty-state">'
-	+ '<div class="family-empty-state__icon">\u26A0\uFE0F</div>'  // ⚠️
+	+ '<div class="family-empty-state__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div>'
 	+ '<h3 class="family-empty-state__title">Servi\u00e7o temporariamente indispon\u00edvel</h3>'
 	+ '<p class="family-empty-state__text">N\u00e3o foi poss\u00edvel carregar os planos de momento. Por favor tente mais tarde ou contacte-nos directamente.</p>'
 	+ '<a href="/quero-ser-revendedor" class="btn-cta">Falar com a equipa &rarr;</a>'

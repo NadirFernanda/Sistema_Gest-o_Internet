@@ -32,15 +32,15 @@ class MikroTikSetRateLimit extends Command
             $result = $service->applyRateLimitViaProfile($username, $rateLimit);
 
             if ($result['ok']) {
-                $this->info("✅ [{$site->host}] Perfil '{$result['profile']}' → rate-limit={$rateLimit}");
+                $this->info("[{$site->host}] Perfil '{$result['profile']}' → rate-limit={$rateLimit}");
                 $this->info("   Sessão de '{$username}' desconectada — aguarda 10s para reconectar.");
                 $this->line("   Depois corre:");
                 $this->line("   php artisan mikrotik:sample-bandwidth --debug 2>&1 | grep QUEUES -A12");
                 return 0;
             } elseif (str_contains($result['message'], 'não encontrado') && str_contains($result['message'], 'Secret')) {
-                $this->warn("⚠️  [{$site->host}] username '{$username}' não encontrado.");
+                $this->warn(" [{$site->host}] username '{$username}' não encontrado.");
             } else {
-                $this->error("❌ [{$site->host}] {$result['message']}");
+                $this->error("[{$site->host}] {$result['message']}");
             }
         }
 

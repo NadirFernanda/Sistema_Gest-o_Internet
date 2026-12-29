@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const id = linha.querySelector('.btn-editar-plano, .btn-remover-plano').getAttribute('data-id') || null;
                 if (!id) return;
                 if (e.target.classList.contains('btn-remover-plano')) {
-                    if (confirm('⚠️ Esta ação é irreversível!\n\nDeseja realmente remover este plano?')) {
+                    if (confirm('Esta ação é irreversível!\n\nDeseja realmente remover este plano?')) {
                         const btn = e.target;
                         btn.disabled = true;
                         btn.textContent = 'Removendo...';

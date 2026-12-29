@@ -4,7 +4,7 @@
 <div class="page-hero">
   <div class="container">
     <span class="page-hero__eyebrow">Equipamentos</span>
-    <h1 class="page-hero__title">Carrinho de Compras 🛒</h1>
+    <h1 class="page-hero__title">Carrinho de Compras <i class="bi bi-cart" aria-hidden="true"></i></h1>
   </div>
 </div>
 
@@ -55,7 +55,7 @@
                     <form method="POST" action="{{ route('equipment.cart.remove') }}">
                       @csrf
                       <input type="hidden" name="product_id" value="{{ $item['product_id'] }}">
-                      <button type="submit" class="cart-remove-btn" aria-label="Remover {{ $item['product_name'] }}">✕</button>
+                      <button type="submit" class="cart-remove-btn" aria-label="Remover {{ $item['product_name'] }}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                     </form>
                   </td>
                 </tr>
@@ -77,7 +77,7 @@
           <a href="{{ route('equipment.index') }}" class="btn-ghost--light">← Continuar a comprar</a>
           <form method="POST" action="{{ route('equipment.cart.clear') }}">
             @csrf
-            <button type="submit" class="btn-ghost--danger">🗑 Limpar carrinho</button>
+            <button type="submit" class="btn-ghost--danger"><i class="bi bi-trash" aria-hidden="true"></i> Limpar carrinho</button>
           </form>
         </div>
         <a href="{{ route('equipment.checkout') }}" class="btn-primary">Finalizar Encomenda →</a>

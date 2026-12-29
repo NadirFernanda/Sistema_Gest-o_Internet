@@ -79,7 +79,7 @@ class ClienteVencimentoWhatsApp extends Notification
             "4. Clique em *\"Pagar Agora\"*;\n" .
             "5. Insira o número associado ao *Multicaixa Express* e finalize a compra.\n\n" .
             "Em caso de dúvidas ou suporte adicional, a nossa equipa encontra-se à disposição através do contacto:\n" .
-            "📞 (+244) 949 364 505\n\n" .
+            "(+244) 949 364 505\n\n" .
             "Atenciosamente,\n" .
             "*AngolaWiFi – Conectando você sempre!*";
         $service = new WhatsAppService();

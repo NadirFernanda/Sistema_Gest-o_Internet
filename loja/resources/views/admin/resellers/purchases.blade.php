@@ -101,12 +101,10 @@ tr.pending-row td{border-bottom:1px solid #fde68a;}
       <tbody>
         @foreach($ranking as $i => $row)
           @php
-            $medals  = ['🥇','🥈','🥉'];
-            $medal   = $medals[$i] ?? '';
             $pct     = $totalRevenue > 0 ? round(($row->total_net / $totalRevenue) * 100, 1) : 0;
           @endphp
           <tr>
-            <td style="font-weight:700;font-size:.95rem;text-align:center;">{{ $medal ?: ($i + 1) }}</td>
+            <td style="font-weight:700;font-size:.95rem;text-align:center;">@if($i < 3)<i class="bi bi-award-fill" role="img" aria-label="{{ $i + 1 }}.º lugar" style="color:{{ ['#d4a017', '#94a3b8', '#b77942'][$i] }}"></i>@else{{ $i + 1 }}@endif</td>
             <td>
               @if($row->application)
                 <a href="{{ route('admin.resellers.show', $row->application) }}" style="color:var(--a-text);font-weight:600;text-decoration:none;">
@@ -140,7 +138,7 @@ tr.pending-row td{border-bottom:1px solid #fde68a;}
 
   @if($pendingCount > 0)
   <div class="ap-alert-pending">
-    <span style="font-size:1.4rem;">⏳</span>
+    <span style="font-size:1.4rem;"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
     <div>
       <strong>{{ $pendingCount }}</strong> compra{{ $pendingCount > 1 ? 's' : '' }} aguarda{{ $pendingCount > 1 ? 'm' : '' }} confirmação de pagamento.
       <a href="{{ route('admin.resellers.purchases.index', ['status' => 'pending_confirmation']) }}" style="margin-left:.5rem;font-weight:700;color:#92400e;text-decoration:underline;">Ver pendentes →</a>
@@ -153,15 +151,15 @@ tr.pending-row td{border-bottom:1px solid #fde68a;}
 
     <strong>O que é uma compra em bloco?</strong> Um revendedor aprovado compra um lote de códigos Wi-Fi a preço de revendedor (com desconto sobre o preço de tabela). Os códigos são atribuídos e entregues automaticamente após confirmação do pagamento.<br><br>
 
-    <strong>📊 Ranking por volume de vendas</strong> — aparece automaticamente no topo quando há pelo menos uma compra registada. Colunas:<br>
-    &bull; <strong>#</strong> — posição no ranking (🥇🥈🥉 para o top 3, número simples a partir do 4.º lugar).<br>
+    <strong><i class="bi bi-bar-chart" aria-hidden="true"></i> Ranking por volume de vendas</strong> — aparece automaticamente no topo quando há pelo menos uma compra registada. Colunas:<br>
+    &bull; <strong>#</strong> — posição no ranking (<i class="bi bi-award-fill" aria-hidden="true"></i><i class="bi bi-award-fill" aria-hidden="true"></i><i class="bi bi-award-fill" aria-hidden="true"></i> para o top 3, número simples a partir do 4.º lugar).<br>
     &bull; <strong>Revendedor</strong> — nome clicável que abre a ficha completa do revendedor + número de telemóvel.<br>
     &bull; <strong>Compras</strong> — número de vezes que esse revendedor fez uma compra em bloco.<br>
     &bull; <strong>Códigos</strong> — total de vouchers Wi-Fi adquiridos em todas as compras somadas.<br>
     &bull; <strong>Receita líquida</strong> — total em AOA já com o desconto de revendedor descontado (o que a AngolaWiFi recebeu efectivamente).<br>
     &bull; <strong>Quota</strong> — percentagem da receita líquida total gerada por esse revendedor, com barra visual proporcional.<br><br>
 
-    <strong>📋 Tabela de transacções</strong> — lista individual de cada compra em bloco. Colunas:<br>
+    <strong><i class="bi bi-clipboard" aria-hidden="true"></i> Tabela de transacções</strong> — lista individual de cada compra em bloco. Colunas:<br>
     &bull; <strong>Valor bruto</strong> — total antes de qualquer desconto.<br>
     &bull; <strong>Desconto</strong> — redução aplicada ao preço de revendedor.<br>
     &bull; <strong>Valor líquido</strong> — receita real recebida pela AngolaWiFi (bruto − desconto).<br>
@@ -181,9 +179,9 @@ tr.pending-row td{border-bottom:1px solid #fde68a;}
       <label class="ap-label">Estado</label>
       <select name="status" class="ap-ctrl" style="min-width:160px;">
         <option value="">Todos</option>
-        <option value="pending_confirmation" @selected(request('status') === 'pending_confirmation')>⏳ A aguardar</option>
-        <option value="completed" @selected(request('status') === 'completed')>✓ Concluídas</option>
-        <option value="cancelled" @selected(request('status') === 'cancelled')>✗ Canceladas</option>
+        <option value="pending_confirmation" @selected(request('status') === 'pending_confirmation')>A aguardar</option>
+        <option value="completed" @selected(request('status') === 'completed')>Concluídas</option>
+        <option value="cancelled" @selected(request('status') === 'cancelled')>Canceladas</option>
         <option value="pending" @selected(request('status') === 'pending')>Pendentes (sem ref.)</option>
       </select>
     </div>
@@ -247,11 +245,11 @@ tr.pending-row td{border-bottom:1px solid #fde68a;}
             </td>
             <td>
               @if($isPending)
-                <span class="ap-badge ap-badge-pending">⏳ A aguardar</span>
+                <span class="ap-badge ap-badge-pending"><i class="bi bi-hourglass-split" aria-hidden="true"></i> A aguardar</span>
               @elseif($purchase->status === 'completed')
-                <span class="ap-badge ap-badge-completed">✓ Concluída</span>
+                <span class="ap-badge ap-badge-completed"><i class="bi bi-check-lg" aria-hidden="true"></i> Concluída</span>
               @elseif($purchase->status === 'cancelled')
-                <span class="ap-badge ap-badge-cancelled">✗ Cancelada</span>
+                <span class="ap-badge ap-badge-cancelled"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancelada</span>
               @else
                 <span class="ap-badge ap-badge-other">{{ $purchase->status }}</span>
               @endif
@@ -261,11 +259,11 @@ tr.pending-row td{border-bottom:1px solid #fde68a;}
               @if($isPending)
                 <form action="{{ route('admin.resellers.purchases.approve', $purchase) }}" method="POST" style="display:inline;" onsubmit="return confirm('Aprovar esta compra e entregar os vouchers ao revendedor?')">
                   @csrf
-                  <button type="submit" class="ap-action-btn ap-btn-approve">✓ Aprovar</button>
+                  <button type="submit" class="ap-action-btn ap-btn-approve"><i class="bi bi-check-lg" aria-hidden="true"></i> Aprovar</button>
                 </form>
                 <form action="{{ route('admin.resellers.purchases.reject', $purchase) }}" method="POST" style="display:inline;" onsubmit="return confirm('Rejeitar e cancelar esta compra?')">
                   @csrf
-                  <button type="submit" class="ap-action-btn ap-btn-reject">✗ Rejeitar</button>
+                  <button type="submit" class="ap-action-btn ap-btn-reject"><i class="bi bi-x-lg" aria-hidden="true"></i> Rejeitar</button>
                 </form>
               @else
                 <span class="dim" style="font-size:.78rem;">—</span>

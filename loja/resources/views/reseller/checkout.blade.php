@@ -258,7 +258,7 @@
 
     {{-- Header --}}
     <div class="rv-pay-header">
-      <h1>💳 Pagamento</h1>
+      <h1><i class="bi bi-credit-card" aria-hidden="true"></i> Pagamento</h1>
       <p>Reveja os detalhes da encomenda e escolha o meio de pagamento para desbloquear os seus vouchers.</p>
     </div>
 
@@ -271,7 +271,7 @@
 
     {{-- Payment process notice --}}
     <div class="rv-sim-notice">
-      ℹ️ Após clicar em <strong>"Confirmar Pagamento"</strong>, o seu pedido fica em espera de verificação. Os vouchers são entregues assim que o pagamento for confirmado pelo admin — normalmente em menos de 24 horas úteis.
+      <i class="bi bi-info-circle" aria-hidden="true"></i> Após clicar em <strong>"Confirmar Pagamento"</strong>, o seu pedido fica em espera de verificação. Os vouchers são entregues assim que o pagamento for confirmado pelo admin — normalmente em menos de 24 horas úteis.
     </div>
 
     {{-- Total bar --}}
@@ -290,7 +290,7 @@
 
     {{-- Order summary --}}
     <div class="rv-panel">
-      <div class="rv-panel-title">📦 Resumo da encomenda</div>
+      <div class="rv-panel-title"><i class="bi bi-box-seam" aria-hidden="true"></i> Resumo da encomenda</div>
       <div style="overflow-x:auto;">
         <table class="rv-sum-table">
           <thead>
@@ -335,7 +335,7 @@
 
     {{-- Payment form --}}
     <div class="rv-panel">
-      <div class="rv-panel-title">💳 Meio de pagamento</div>
+      <div class="rv-panel-title"><i class="bi bi-credit-card" aria-hidden="true"></i> Meio de pagamento</div>
 
       <form id="paymentForm" action="{{ route('reseller.panel.payment.confirm') }}" method="POST">
         @csrf
@@ -349,7 +349,7 @@
           <label class="rv-method-card active" id="card-mcx"
                  onclick="selectMethod('multicaixa', '{{ $mcxRef }}', 'mcx')">
             <input type="radio" name="_ui_method" value="multicaixa" checked>
-            <div class="rv-method-icon">🏧</div>
+            <div class="rv-method-icon"><i class="bi bi-bank" aria-hidden="true"></i></div>
             <div class="rv-method-name">Multicaixa / ATM</div>
             <div class="rv-method-desc">Pague em qualquer caixa ATM ou via banca online com a referência gerada.</div>
           </label>
@@ -358,7 +358,7 @@
           <label class="rv-method-card" id="card-bank"
                  onclick="selectMethod('transferencia', 'TRF-{{ now()->format("YmdHi") }}-{{ $application->id }}', 'bank')">
             <input type="radio" name="_ui_method" value="transferencia">
-            <div class="rv-method-icon">🏦</div>
+            <div class="rv-method-icon"><i class="bi bi-bank" aria-hidden="true"></i></div>
             <div class="rv-method-name">Transferência Bancária</div>
             <div class="rv-method-desc">Transfira para a conta da AngolaWiFi e envie o comprovativo por email.</div>
           </label>
@@ -367,7 +367,7 @@
           <label class="rv-method-card" id="card-mobile"
                  onclick="selectMethod('multicaixa_express', 'MCX-{{ now()->format("YmdHi") }}-{{ $application->id }}', 'mobile')">
             <input type="radio" name="_ui_method" value="multicaixa_express">
-            <div class="rv-method-icon">📱</div>
+            <div class="rv-method-icon"><i class="bi bi-phone" aria-hidden="true"></i></div>
             <div class="rv-method-name">Multicaixa Express</div>
             <div class="rv-method-desc">Pague directamente pelo telemóvel via Multicaixa Express (mPay).</div>
           </label>
@@ -389,7 +389,7 @@
             <span class="rv-detail-value">{{ number_format($total, 0, ',', '.') }} Kz</span>
           </div>
           <div class="rv-detail-note">
-            ⏱ Esta referência reserva o stock por <strong>30 minutos</strong>. Após este prazo os vouchers são libertados automaticamente.
+            <i class="bi bi-clock" aria-hidden="true"></i> Esta referência reserva o stock por <strong>30 minutos</strong>. Após este prazo os vouchers são libertados automaticamente.
           </div>
         </div>
 
@@ -412,7 +412,7 @@
             <span class="rv-detail-value">{{ number_format($total, 0, ',', '.') }} Kz</span>
           </div>
           <div class="rv-detail-note">
-            📎 Envie o comprovativo para <strong>financeiro@angolawifi.ao</strong> com o assunto
+            <i class="bi bi-paperclip" aria-hidden="true"></i> Envie o comprovativo para <strong>financeiro@angolawifi.ao</strong> com o assunto
             <em>"Revendedor #{{ $application->id }} — {{ $purchases->first()->plan_name ?? '' }}"</em>.
           </div>
         </div>
@@ -428,13 +428,13 @@
             <span class="rv-detail-value">{{ number_format($total, 0, ',', '.') }} Kz</span>
           </div>
           <div class="rv-detail-note">
-            📲 Após clicar em "Confirmar Pagamento", receberá uma notificação no telemóvel para autorizar o débito.
+            <i class="bi bi-phone" aria-hidden="true"></i> Após clicar em "Confirmar Pagamento", receberá uma notificação no telemóvel para autorizar o débito.
           </div>
         </div>
 
         {{-- Confirm button --}}
         <button type="submit" class="rv-btn-confirm">
-          ✅ Confirmar Pagamento — {{ number_format($total, 0, ',', '.') }} Kz (incl. impostos)
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Confirmar Pagamento — {{ number_format($total, 0, ',', '.') }} Kz (incl. impostos)
         </button>
 
       </form>
@@ -444,7 +444,7 @@
         @csrf
         <button type="submit" class="rv-btn-cancel"
                 onclick="return confirm('Cancelar a compra? Os vouchers reservados serão libertados e poderá voltar a encomendá-los.')">
-          ❌ Cancelar e voltar ao painel
+          <i class="bi bi-x-circle-fill" aria-hidden="true"></i> Cancelar e voltar ao painel
         </button>
       </form>
 

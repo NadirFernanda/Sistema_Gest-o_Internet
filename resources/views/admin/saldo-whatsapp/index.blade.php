@@ -22,12 +22,12 @@
     <div id="painel-estado" style="display:none;max-width:1100px;margin:0 auto 18px;background:#fff;border-radius:16px;box-shadow:0 2px 8px #0001;padding:28px;text-align:center;">
         <div id="estado-loading" style="color:#888;font-size:1.05em;">A verificar ligação...</div>
         <div id="estado-ok" style="display:none;">
-            <div style="font-size:3em;">✅</div>
+            <div style="font-size:3em;"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
             <div style="font-weight:700;font-size:1.2em;color:#1c8a3c;margin-top:8px;">WhatsApp ligado</div>
             <div id="estado-texto" style="color:#888;margin-top:4px;font-size:0.9em;"></div>
         </div>
         <div id="estado-qr" style="display:none;">
-            <div style="font-size:2em;">📵</div>
+            <div style="font-size:2em;"><i class="bi bi-phone" aria-hidden="true"></i></div>
             <div style="font-weight:700;font-size:1.1em;color:#e74c3c;margin-top:8px;">WhatsApp desligado</div>
             <div style="color:#888;margin:8px 0 16px;font-size:0.9em;">Leia o QR code com o WhatsApp no telemóvel para reconectar</div>
             <img id="qr-img" src="" alt="QR Code" style="width:220px;height:220px;border:2px solid #eee;border-radius:12px;display:block;margin:0 auto;">
@@ -208,9 +208,9 @@
      onclick="if(event.target===this)fecharModal()">
     <div style="background:#fff;border-radius:16px;padding:28px 28px 24px;max-width:620px;width:92%;max-height:80vh;overflow-y:auto;position:relative;box-shadow:0 8px 40px rgba(0,0,0,0.22);">
         <button type="button" onclick="fecharModal()" class="saldo-modal-close"
-                aria-label="Fechar">×</button>
+                aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-            <span style="font-size:1.5em;">⚠️</span>
+            <span style="font-size:1.5em;"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
             <span style="font-weight:700;font-size:1.1em;color:#c0392b;">Detalhe da falha</span>
         </div>
         <pre id="modal-falha-texto"

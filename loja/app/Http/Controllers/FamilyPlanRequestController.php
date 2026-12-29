@@ -248,7 +248,7 @@ class FamilyPlanRequestController extends Controller
         if (empty($req->customer_email)) return;
 
         $body = "Olá {$req->customer_name},\n\n"
-            . "O seu plano AngolaWiFi foi activado! ✅\n\n"
+            . "O seu plano AngolaWiFi foi activado! \n\n"
             . "Plano: {$req->plan_name}\n"
             . ($req->plan_preco ? "Valor: " . number_format($req->plan_preco, 0, ',', '.') . " AOA\n" : '')
             . "Ref. do pedido: {$req->payment_reference}\n\n"

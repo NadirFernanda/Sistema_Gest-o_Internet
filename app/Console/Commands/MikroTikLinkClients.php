@@ -74,7 +74,7 @@ class MikroTikLinkClients extends Command
 
                 $this->line(sprintf(
                     "  [%s] %s (%s): %s",
-                    $fix ? '✅ CORRIGIDO' : '⚠️  FALTA',
+                    $fix ? 'CORRIGIDO' : ' FALTA',
                     $cliente->nome,
                     $plano->nome,
                     implode(', ', $status)
@@ -96,14 +96,14 @@ class MikroTikLinkClients extends Command
         }
 
         if (! empty($unmatched)) {
-            $this->line("\n⚠️  Sessões sem plano correspondente no sistema:");
+            $this->line("\n Sessões sem plano correspondente no sistema:");
             foreach ($unmatched as $u) {
                 $this->line("  [{$u['site']}] username={$u['username']} ip={$u['ip']} comment={$u['comment']}");
             }
         }
 
         if ($fix) {
-            $this->info("\n✅ {$fixed} cliente(s) corrigido(s).");
+            $this->info("\n{$fixed} cliente(s) corrigido(s).");
         } else {
             $this->line("\nCorre com --fix para aplicar as correcções:");
             $this->line("  php artisan mikrotik:link-clients --fix");

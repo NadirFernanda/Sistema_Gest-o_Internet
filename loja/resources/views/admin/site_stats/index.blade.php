@@ -55,7 +55,7 @@
 
             <details style="margin-bottom:1rem;">
               <summary style="font-size:.82rem;color:#888;cursor:pointer;user-select:none;">
-                ⚙️ Configuração da animação de contagem
+                <i class="bi bi-gear" aria-hidden="true"></i> Configuração da animação de contagem
               </summary>
               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:.75rem;padding:.75rem;background:#f9f9f9;border-radius:8px;">
                 <div>

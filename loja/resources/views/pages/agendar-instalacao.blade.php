@@ -125,7 +125,7 @@
               <input type="radio" id="type_familia" name="type" value="familia"
                 {{ old('type', 'familia') === 'familia' ? 'checked' : '' }}>
               <label for="type_familia">
-                <span class="ai-type-icon">🏠</span>
+                <span class="ai-type-icon"><i class="bi bi-house" aria-hidden="true"></i></span>
                 Família
               </label>
             </div>
@@ -133,7 +133,7 @@
               <input type="radio" id="type_empresa" name="type" value="empresa"
                 {{ old('type') === 'empresa' ? 'checked' : '' }}>
               <label for="type_empresa">
-                <span class="ai-type-icon">🏢</span>
+                <span class="ai-type-icon"><i class="bi bi-building" aria-hidden="true"></i></span>
                 Empresa
               </label>
             </div>
@@ -141,7 +141,7 @@
               <input type="radio" id="type_instituicao" name="type" value="instituicao"
                 {{ old('type') === 'instituicao' ? 'checked' : '' }}>
               <label for="type_instituicao">
-                <span class="ai-type-icon">🏛️</span>
+                <span class="ai-type-icon"><i class="bi bi-bank" aria-hidden="true"></i></span>
                 Instituição
               </label>
             </div>

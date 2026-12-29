@@ -33,10 +33,10 @@ class ComprovantePagamentoWhatsApp extends Notification implements ShouldQueue
             : '—';
 
         $mensagem =
-            "✅ *Pagamento Confirmado – AngolaWiFi*\n\n" .
+            "*Pagamento Confirmado – AngolaWiFi*\n\n" .
             "Prezado(a) *{$this->cliente->nome}*,\n\n" .
             "O seu pagamento foi processado com sucesso.\n\n" .
-            "📋 *Detalhes:*\n" .
+            "*Detalhes:*\n" .
             "• Referência: #{$this->cobranca->id}\n" .
             "• Serviço: {$descricao}\n" .
             "• Valor: *{$valor} Kz*\n" .

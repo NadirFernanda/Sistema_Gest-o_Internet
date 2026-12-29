@@ -207,7 +207,7 @@
   align-items: center;
   gap: .4rem;
 }
-.gpo-iframe-note svg { flex-shrink: 0; color: #16a34a; }
+.gpo-iframe-note .bi { flex-shrink: 0; color: #16a34a; }
 
 /* ── Success panel ─────────────────────────── */
 .gpo-success {
@@ -227,7 +227,7 @@
   align-items: center;
   justify-content: center;
 }
-.gpo-success-icon svg { color: #fff; }
+.gpo-success-icon .bi { color: #fff; }
 .gpo-success-title {
   font-size: 1.15rem;
   font-weight: 800;
@@ -283,7 +283,7 @@
   transition: background .15s;
 }
 .gpo-copy-btn:hover { background: rgba(247,181,0,.22); }
-.gpo-copy-btn svg { flex-shrink: 0; }
+.gpo-copy-btn .bi { flex-shrink: 0; }
 .gpo-code-note {
   font-size: .74rem;
   color: #64748b;
@@ -328,7 +328,7 @@
   align-items: center;
   justify-content: center;
 }
-.gpo-error-icon svg { color: #dc2626; }
+.gpo-error-icon .bi { color: #dc2626; }
 .gpo-error-title {
   font-size: 1.05rem;
   font-weight: 800;
@@ -394,7 +394,7 @@
 <div class="gpo-wrap">
 
   <a href="{{ url('/') }}" class="gpo-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:16px"></i>
     Voltar à loja
   </a>
 
@@ -447,7 +447,7 @@
           <p class="gpo-code-label">O seu código WiFi</p>
           <code class="gpo-code-value" id="wifiCodeValue"></code>
           <button type="button" class="gpo-copy-btn" onclick="copyCodigo()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <i class="bi bi-clipboard" aria-hidden="true" style="font-size:14px"></i>
             <span id="copyBtnText">Copiar código</span>
           </button>
           <p class="gpo-code-note">Guarde este código. A AngolaWiFi não armazena dados pessoais para planos individuais.</p>
@@ -544,7 +544,7 @@
           ></iframe>
         </div>
         <div class="gpo-iframe-note">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <i class="bi bi-shield-lock" aria-hidden="true" style="font-size:13px"></i>
           Os dados do cartão são processados directamente pela EMIS e nunca passam pelos nossos servidores.
         </div>
       </div>
@@ -553,14 +553,14 @@
       <div id="painelAprovado" style="display:none;">
         <div class="gpo-success">
           <div class="gpo-success-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <i class="bi bi-check-lg" aria-hidden="true" style="font-size:28px"></i>
           </div>
           <div>
             <p class="gpo-success-title">Pagamento confirmado!</p>
             <p class="gpo-success-sub">O seu código WiFi foi gerado com sucesso.</p>
           </div>
           <a href="#" id="linkConfirmacao" class="gpo-success-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:16px"></i>
             Ver detalhes do pedido
           </a>
         </div>
@@ -570,17 +570,17 @@
       <div id="painelRecusado" style="display:none;">
         <div class="gpo-error">
           <div class="gpo-error-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <i class="bi bi-x-circle" aria-hidden="true" style="font-size:24px"></i>
           </div>
           <p class="gpo-error-title">Pagamento não concluído</p>
           <p class="gpo-error-sub">O pagamento foi recusado ou cancelado. Pode tentar novamente.</p>
           <div class="gpo-error-actions">
             <a href="{{ route('gpo.show', $order) }}" class="gpo-retry-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              <i class="bi bi-arrow-repeat" aria-hidden="true" style="font-size:15px"></i>
               Tentar novamente
             </a>
             <a href="{{ url('/') }}" class="gpo-back-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:15px"></i>
               Voltar à loja
             </a>
           </div>

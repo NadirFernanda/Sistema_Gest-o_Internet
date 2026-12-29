@@ -1,6 +1,6 @@
 <div id="aw-consent" role="dialog" aria-modal="true" aria-labelledby="aw-consent-title" aria-live="polite" style="display:none;">
   <div id="aw-consent-inner">
-    <div id="aw-consent-icon" aria-hidden="true">🍪</div>
+    <div id="aw-consent-icon" aria-hidden="true"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
     <div id="aw-consent-body">
       <p id="aw-consent-title">Este site utiliza cookies</p>
       <p id="aw-consent-text">
@@ -16,7 +16,7 @@
       <a href="{{ route('legal.privacy') }}" id="aw-consent-more">Saber mais</a>
     </div>
     <button id="aw-consent-close" onclick="awConsentAccept()" aria-label="Fechar aviso de cookies">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
   </div>
 </div>
@@ -59,6 +59,7 @@
   transition:color .15s;
 }
 #aw-consent-close:hover{color:#9ca3af;}
+#aw-consent-close .bi{font-size:14px;}
 @media(max-width:520px){
   #aw-consent-inner{flex-wrap:wrap;}
   #aw-consent-actions{flex-direction:row;width:100%;}

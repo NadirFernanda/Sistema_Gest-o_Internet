@@ -65,7 +65,7 @@ class ResellerPurchaseAdminController extends Controller
             return back()->with('error', 'Erro ao aprovar compra: ' . $e->getMessage());
         }
 
-        return back()->with('status', "✅ Compra #{$purchase->id} aprovada — {$purchase->quantity} voucher(s) entregues ao revendedor.");
+        return back()->with('status', "Compra #{$purchase->id} aprovada — {$purchase->quantity} voucher(s) entregues ao revendedor.");
     }
 
     public function reject(ResellerPurchase $purchase)
@@ -83,7 +83,7 @@ class ResellerPurchaseAdminController extends Controller
             'payment_reference'       => $purchase->payment_reference,
         ]);
 
-        return back()->with('status', "❌ Compra #{$purchase->id} rejeitada e marcada como cancelada.");
+        return back()->with('status', "Compra #{$purchase->id} rejeitada e marcada como cancelada.");
     }
 
     public function index(Request $request)

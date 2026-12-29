@@ -18,7 +18,7 @@
         <div class="info-card">
           <div class="info-card__icon">
             <!-- Alvo SVG -->
-            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+            <i class="bi bi-bullseye" aria-hidden="true" style="font-size:32px"></i>
           </div>
           <h3>Missão</h3>
           <p>Conectar pessoas, famílias e empresas à internet de forma simples, segura e confiável, oferecendo acesso fácil a hotspots, fibra e links via micro-ondas, com suporte local eficiente e soluções digitais inovadoras.</p>
@@ -26,7 +26,7 @@
         <div class="info-card">
           <div class="info-card__icon">
             <!-- Globo SVG -->
-            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="12" cy="12" rx="6" ry="10" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <i class="bi bi-globe" aria-hidden="true" style="font-size:32px"></i>
           </div>
           <h3>Visão</h3>
           <p>Ser a maior e mais confiável plataforma de internet de Angola, reconhecida pela excelência na distribuição, inovação tecnológica e impacto positivo na vida dos usuários, transformando a conectividade em uma experiência acessível e de qualidade para todos.</p>
@@ -34,7 +34,7 @@
         <div class="info-card">
           <div class="info-card__icon">
             <!-- Estrela SVG -->
-            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9"/></svg>
+            <i class="bi bi-star" aria-hidden="true" style="font-size:32px"></i>
           </div>
           <h3>Valores</h3>
           <ul>

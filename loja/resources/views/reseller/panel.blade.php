@@ -350,7 +350,7 @@
   font-size: .88rem;
   color: #374151;
 }
-.rv-plan-features li::before { content: "✔ "; color: #16a34a; font-weight: 700; }
+.rv-plan-features li::before { content: "\f633"; font-family: "bootstrap-icons"; color: #16a34a; font-weight: 700; margin-right: .35em; }
 .rv-plan-desc {
   font-size: .83rem;
   color: #64748b;
@@ -595,7 +595,7 @@
   @if(session('status'))
     <div style="max-width:{{ $application ? '1100px' : '460px' }};margin:0 auto 1rem;">
       <div class="rv-alert" style="background:#f0fdf4;border:1.5px solid #86efac;color:#15803d;">
-        <span class="rv-alert-icon">✅</span>
+        <span class="rv-alert-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></span>
         <div>{{ session('status') }}</div>
       </div>
       @if(session('status') === 'Plano adicionado ao carrinho.')
@@ -604,13 +604,13 @@
              onclick="rvOpen('comprar')"
              class="rv-btn-buy"
              style="flex:1;text-align:center;text-decoration:none;min-width:160px;">
-            🛒 Ver carrinho
+            <i class="bi bi-cart" aria-hidden="true"></i> Ver carrinho
           </a>
           <a href="#rv-sec-vender"
              onclick="rvOpen('vender')"
              class="rv-csv-btn"
              style="flex:1;text-align:center;text-decoration:none;min-width:160px;padding:.55rem 1rem;font-weight:600;">
-            ➕ Continuar a comprar
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Continuar a comprar
           </a>
         </div>
       @endif
@@ -619,7 +619,7 @@
   @if(session('error'))
     <div style="max-width:{{ $application ? '1100px' : '460px' }};margin:0 auto 1rem;">
       <div class="rv-alert danger">
-        <span class="rv-alert-icon">⚠️</span>
+        <span class="rv-alert-icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
         <div>{{ session('error') }}</div>
       </div>
     </div>
@@ -637,7 +637,7 @@
     <div style="max-width:{{ $application ? '1100px' : '460px' }};margin:0 auto 1.5rem;">
       <div style="background:linear-gradient(135deg,#f7b500 0%,#fbbf24 100%);border-radius:1rem;padding:1.5rem 1.75rem;box-shadow:0 4px 24px rgba(247,181,0,.25);">
         <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
-          <span style="font-size:2.2rem;line-height:1;">🎉</span>
+          <span style="font-size:2.2rem;line-height:1;"><i class="bi bi-stars" aria-hidden="true"></i></span>
           <div>
             <div style="font-size:1.2rem;font-weight:800;color:#1a1100;line-height:1.2;">Parabéns! A sua taxa de manutenção foi recompensada.</div>
             @if($monthLabel)
@@ -648,7 +648,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
           @foreach($allocated as $item)
             <div style="background:#fff;border-radius:0.6rem;padding:0.6rem 1.1rem;display:flex;align-items:center;gap:0.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08);">
-              <span style="font-size:1.3rem;">🎟️</span>
+              <span style="font-size:1.3rem;"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
               <div>
                 <div style="font-size:1.1rem;font-weight:800;color:#1a1100;line-height:1;">{{ $item['qty'] }}</div>
                 <div style="font-size:0.75rem;color:#6b7280;font-weight:600;">{{ $item['plan'] }}</div>
@@ -657,7 +657,7 @@
           @endforeach
         </div>
         <p style="font-size:0.82rem;color:#4a3a00;margin:0;">
-          💡 A taxa de instalação foi recompensada em vouchers — consulte as suas compras para descarregar os códigos.
+          <i class="bi bi-lightbulb" aria-hidden="true"></i> A taxa de instalação foi recompensada em vouchers — consulte as suas compras para descarregar os códigos.
         </p>
       </div>
     </div>
@@ -667,7 +667,7 @@
   @if(session()->has('reseller_pending_order') && $application)
     <div style="max-width:1100px;margin:0 auto 1rem;">
       <div class="rv-alert warning">
-        <span class="rv-alert-icon">💳</span>
+        <span class="rv-alert-icon"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
         <div>
           <strong>Tem uma encomenda pendente de pagamento.</strong>
           Os vouchers estão reservados aguardando confirmação do pagamento.
@@ -851,7 +851,7 @@
       @if($application->maintenanceDueThisMonth())
         <div class="rv-alert danger" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
           <div style="display:flex;align-items:flex-start;gap:.65rem;">
-            <span class="rv-alert-icon">🔔</span>
+            <span class="rv-alert-icon"><i class="bi bi-bell" aria-hidden="true"></i></span>
             <div>
               <strong>Taxa de manutenção mensal em atraso</strong><br>
               Valor em dívida: {{ number_format($application->maintenanceFeeAoa(), 0, ',', '.') }} Kz.
@@ -859,13 +859,13 @@
           </div>
           <a href="{{ route('reseller.maintenance.payment') }}"
              style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;background:#dc2626;color:#fff;border-radius:.6rem;font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap;">
-            💳 Pagar agora
+            <i class="bi bi-credit-card" aria-hidden="true"></i> Pagar agora
           </a>
         </div>
       @endif
       @if($application->monthly_target_aoa > 0 && $application->metMonthlyTarget())
         <div class="rv-alert" style="background:#f0fdf4;border:1px solid #86efac;border-left:4px solid #16a34a;display:flex;align-items:flex-start;gap:.65rem;padding:.85rem 1rem;border-radius:.6rem;">
-          <span class="rv-alert-icon">🏆</span>
+          <span class="rv-alert-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span>
           <div style="color:#166534;"><strong>Meta mensal atingida!</strong> Parabéns — bónus em vouchers creditado.</div>
         </div>
       @endif
@@ -877,7 +877,7 @@
         <div class="rv-menu-item" id="rv-sec-comprar">
           <button class="rv-menu-btn" onclick="rvToggle('comprar')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">🛒</span>
+              <span class="rv-menu-icon"><i class="bi bi-cart" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Comprar</span>
               @if(!empty($cartItems))
                 <span class="rv-menu-badge" style="background:#f7b500;color:#1a202c;">{{ $cartVouchers }} no carrinho</span>
@@ -889,7 +889,7 @@
 
             {{-- Condições comerciais --}}
             <div class="rv-panel" style="margin-bottom:1rem;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">🏷️</span> As suas condições comerciais</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> As suas condições comerciais</div>
               @if($application->reseller_mode === 'own')
                 @php $disc = config('reseller.mode_own_discount_percent', 70); @endphp
                 <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
@@ -900,7 +900,7 @@
                   <div style="flex:1;min-width:220px;">
                     <p style="font-size:.95rem;font-weight:700;color:#0f172a;margin:0 0 .35rem;">Modo 1 — Internet Própria</p>
                     <p style="font-size:.88rem;color:#374151;margin:0 0 .5rem;">Compra vouchers com <strong>{{ $disc }}%</strong> de desconto sobre o preço de tabela. Os restantes <strong>{{ 100 - $disc }}%</strong> revertem para a AngolaWiFi.</p>
-                    <p style="font-size:.8rem;color:#64748b;margin:0;">⚠️ Os 6,5% de Imposto Industrial são retidos sobre o seu lucro bruto e entregues à AGT.</p>
+                    <p style="font-size:.8rem;color:#64748b;margin:0;"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Os 6,5% de Imposto Industrial são retidos sobre o seu lucro bruto e entregues à AGT.</p>
                   </div>
                 </div>
               @else
@@ -913,7 +913,7 @@
                   <div style="flex:1;min-width:220px;">
                     <p style="font-size:.95rem;font-weight:700;color:#0f172a;margin:0 0 .35rem;">Modo 2 — Internet AngolaWiFi</p>
                     <p style="font-size:.88rem;color:#374151;margin:0 0 .5rem;">Compra vouchers com <strong>{{ $disc }}%</strong> de desconto sobre o preço de tabela. Os restantes <strong>{{ 100 - $disc }}%</strong> revertem para a AngolaWiFi.</p>
-                    <p style="font-size:.8rem;color:#64748b;margin:0;">⚠️ Os 6,5% de Imposto Industrial são retidos sobre o seu lucro bruto e entregues à AGT.</p>
+                    <p style="font-size:.8rem;color:#64748b;margin:0;"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Os 6,5% de Imposto Industrial são retidos sobre o seu lucro bruto e entregues à AGT.</p>
                   </div>
                 </div>
               @endif
@@ -921,7 +921,7 @@
 
             {{-- Catálogo de planos --}}
             <div class="rv-panel" id="rv-catalog" style="margin-bottom:1rem;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">📦</span> Abastecimento de Stock</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span> Abastecimento de Stock</div>
               @if($voucherPlans->isEmpty())
                 <p class="rv-empty">Nenhum plano disponível de momento.</p>
               @else
@@ -945,7 +945,7 @@
                   @endforeach
                   <button type="submit"
                           style="padding:.45rem 1.1rem;background:#f7b500;color:#1a202c;font-weight:700;font-size:.85rem;border:none;border-radius:7px;cursor:pointer;white-space:nowrap;align-self:flex-start;margin-top:1.1rem;">
-                    🛒 Adicionar tudo ao carrinho
+                    <i class="bi bi-cart" aria-hidden="true"></i> Adicionar tudo ao carrinho
                   </button>
                 </form>
 
@@ -953,17 +953,17 @@
                   @foreach($voucherPlans as $plan)
                     @php
                       $pcfg  = $storePlansConfig->get($plan->slug);
-                      $emoji = $pcfg
-                        ? (str_contains(strtolower($pcfg['name']), 'dia') ? '🌞'
-                          : (str_contains(strtolower($pcfg['name']), 'semana') ? '📅'
-                          : (str_contains(strtolower($pcfg['name']), 'mês') || str_contains(strtolower($pcfg['name']), 'mensal') ? '🗓️' : '💡')))
-                        : '💡';
+                      $icon = $pcfg
+                        ? (str_contains(strtolower($pcfg['name']), 'dia') ? 'bi-sun'
+                          : (str_contains(strtolower($pcfg['name']), 'semana') ? 'bi-calendar-event'
+                          : (str_contains(strtolower($pcfg['name']), 'mês') || str_contains(strtolower($pcfg['name']), 'mensal') ? 'bi-calendar3' : 'bi-lightbulb')))
+                        : 'bi-lightbulb';
                       $stockAvail = \App\Models\WifiCode::where('plan_id', $plan->slug)->where('status', 'available')->whereNull('reseller_purchase_id')->count();
                     @endphp
                     <div class="rv-plan-card{{ $stockAvail === 0 ? ' rv-plan-card--out' : '' }}">
                       <div class="rv-plan-card-header">
                         <div style="display:flex;align-items:center;gap:.6rem;">
-                          <span class="rv-plan-emoji" aria-hidden="true">{{ $emoji }}</span>
+                          <span class="rv-plan-emoji" aria-hidden="true"><i class="bi {{ $icon }}"></i></span>
                           <span class="rv-plan-name">{{ $plan->name }}</span>
                         </div>
                       </div>
@@ -1010,7 +1010,7 @@
             {{-- Carrinho --}}
             @if(!empty($cartItems))
             <div class="rv-panel rv-cart-panel" id="rv-cart" style="margin-bottom:0;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">🛒</span> Carrinho
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-cart" aria-hidden="true"></i></span> Carrinho
                 <span style="font-size:.85rem;font-weight:500;color:#64748b;margin-left:.5rem;">{{ $cartVouchers }} voucher(s)</span>
               </div>
               <div class="rv-hist-wrap">
@@ -1043,7 +1043,7 @@
                         <form action="{{ route('reseller.cart.remove') }}" method="POST">
                           @csrf
                           <input type="hidden" name="plan_slug" value="{{ $item['plan']->slug }}">
-                          <button type="submit" class="rv-csv-btn" style="color:#dc2626;border-color:#fecaca;">✕</button>
+                          <button type="submit" class="rv-csv-btn" style="color:#dc2626;border-color:#fecaca;" aria-label="Remover"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                         </form>
                       </td>
                     </tr>
@@ -1060,7 +1060,7 @@
                 </div>
                 @if($cartTotal < $minPurchaseAoa)
                   <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:.5rem;padding:.65rem 1rem;margin:.5rem 0;color:#b91c1c;font-size:.9rem;font-weight:600;">
-                    ⚠️ Compra mínima: <strong>{{ number_format($minPurchaseAoa, 0, ',', '.') }} Kz</strong>. Adicione mais vouchers.
+                    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Compra mínima: <strong>{{ number_format($minPurchaseAoa, 0, ',', '.') }} Kz</strong>. Adicione mais vouchers.
                   </div>
                 @endif
                 <div class="rv-cart-actions">
@@ -1068,12 +1068,12 @@
                     <button type="submit" class="rv-csv-btn">Limpar carrinho</button>
                   </form>
                   @if(session()->has('reseller_pending_order'))
-                    <a href="{{ route('reseller.panel.payment') }}" class="rv-btn-buy">💳 Completar pagamento pendente</a>
+                    <a href="{{ route('reseller.panel.payment') }}" class="rv-btn-buy"><i class="bi bi-credit-card" aria-hidden="true"></i> Completar pagamento pendente</a>
                   @elseif($cartTotal < $minPurchaseAoa)
-                    <button type="button" class="rv-btn-buy" disabled style="opacity:.45;cursor:not-allowed;">✅ Finalizar compra</button>
+                    <button type="button" class="rv-btn-buy" disabled style="opacity:.45;cursor:not-allowed;"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Finalizar compra</button>
                   @else
                     <form action="{{ route('reseller.panel.checkout') }}" method="POST" style="display:inline;">@csrf
-                      <button type="submit" class="rv-btn-buy">✅ Finalizar compra &amp; pagar</button>
+                      <button type="submit" class="rv-btn-buy"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Finalizar compra &amp; pagar</button>
                     </form>
                   @endif
                 </div>
@@ -1088,7 +1088,7 @@
         <div class="rv-menu-item" id="rv-sec-vender">
           <button class="rv-menu-btn" onclick="rvToggle('vender')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">💵</span>
+              <span class="rv-menu-icon"><i class="bi bi-cash" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Vender</span>
               @if($totals['vouchers_in_stock'] > 0)
                 <span class="rv-menu-badge" style="background:#dcfce7;color:#15803d;">{{ $totals['vouchers_in_stock'] }} disponíveis</span>
@@ -1098,16 +1098,16 @@
           </button>
           <div class="rv-menu-body" id="rv-body-vender" style="display:none;">
             <div class="rv-panel" style="margin-bottom:0;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">🏷️</span> Venda de vouchers ao cliente</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Venda de vouchers ao cliente</div>
               <p style="font-size:.95rem;color:#374151;margin:0 0 1rem;">Seleccione os vouchers, gere o PDF e entregue ao cliente. O sistema desconta automaticamente o stock.</p>
               @if($totals['vouchers_in_stock'] > 0)
                 <a href="{{ route('reseller.sell') }}"
                    style="display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.75rem;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-radius:.75rem;font-size:1.05rem;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(22,163,74,.25);">
-                  🏷️ Ir para a página de venda →
+                  <i class="bi bi-tag" aria-hidden="true"></i> Ir para a página de venda →
                 </a>
               @else
                 <div class="rv-alert warning" style="margin-bottom:0;">
-                  <span class="rv-alert-icon">📭</span>
+                  <span class="rv-alert-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
                   <div><strong>Sem vouchers em stock.</strong> Compre vouchers primeiro para poder vender.</div>
                 </div>
               @endif
@@ -1119,14 +1119,14 @@
         <div class="rv-menu-item" id="rv-sec-historico">
           <button class="rv-menu-btn" onclick="rvToggle('historico')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">🕐</span>
+              <span class="rv-menu-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Histórico</span>
             </span>
             <span class="rv-menu-chevron" id="rv-chev-historico">›</span>
           </button>
           <div class="rv-menu-body" id="rv-body-historico" style="display:none;">
             <div class="rv-panel" style="margin-bottom:0;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">📋</span> Histórico de compras</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-clipboard" aria-hidden="true"></i></span> Histórico de compras</div>
               @if($purchases instanceof \Illuminate\Pagination\LengthAwarePaginator && $purchases->count())
                 <div class="rv-hist-wrap">
                   <table class="rv-hist-table">
@@ -1160,14 +1160,14 @@
                           </td>
                           <td style="white-space:nowrap;display:flex;gap:.4rem;flex-wrap:wrap;">
                             @if($purchase->status === 'completed')
-                              <a href="{{ route('reseller.panel.purchase.codes', $purchase) }}" class="rv-csv-btn" style="border-color:#93c5fd;color:#2563eb;background:#eff6ff;">📦 Códigos</a>
-                              <a href="{{ route('reseller.sell') }}" class="rv-csv-btn" style="border-color:#86efac;color:#16a34a;background:#f0fdf4;">🏷 Vender</a>
-                              <a href="{{ route('reseller.panel.purchase.pdf', $purchase) }}" class="rv-csv-btn" style="border-color:#fecaca;color:#b91c1c;">📄 PDF</a>
-                              <a href="{{ route('reseller.panel.purchase.vouchers', ['purchase' => $purchase->id]) }}" class="rv-csv-btn">⬇ CSV</a>
+                              <a href="{{ route('reseller.panel.purchase.codes', $purchase) }}" class="rv-csv-btn" style="border-color:#93c5fd;color:#2563eb;background:#eff6ff;"><i class="bi bi-box-seam" aria-hidden="true"></i> Códigos</a>
+                              <a href="{{ route('reseller.sell') }}" class="rv-csv-btn" style="border-color:#86efac;color:#16a34a;background:#f0fdf4;"><i class="bi bi-tag" aria-hidden="true"></i> Vender</a>
+                              <a href="{{ route('reseller.panel.purchase.pdf', $purchase) }}" class="rv-csv-btn" style="border-color:#fecaca;color:#b91c1c;"><i class="bi bi-file-earmark" aria-hidden="true"></i> PDF</a>
+                              <a href="{{ route('reseller.panel.purchase.vouchers', ['purchase' => $purchase->id]) }}" class="rv-csv-btn"><i class="bi bi-download" aria-hidden="true"></i> CSV</a>
                             @elseif($purchase->status === 'pending_confirmation')
-                              <span style="color:#92400e;font-size:.8rem;font-weight:600;">⏳ A aguardar confirmação</span>
+                              <span style="color:#92400e;font-size:.8rem;font-weight:600;"><i class="bi bi-hourglass-split" aria-hidden="true"></i> A aguardar confirmação</span>
                             @elseif($purchase->status === 'pending')
-                              <a href="{{ route('reseller.panel.resume.payment', $purchase) }}" class="rv-csv-btn" style="border-color:#fde68a;color:#92400e;background:#fffbeb;">💳 Retomar</a>
+                              <a href="{{ route('reseller.panel.resume.payment', $purchase) }}" class="rv-csv-btn" style="border-color:#fde68a;color:#92400e;background:#fffbeb;"><i class="bi bi-credit-card" aria-hidden="true"></i> Retomar</a>
                             @else
                               <span style="color:#9ca3af;font-size:.82rem;">Anulada</span>
                             @endif
@@ -1188,7 +1188,7 @@
                       </tr>
                       <tr style="background:#fff7ed;border-top:1px dashed #fed7aa;">
                         <td colspan="9" style="padding:.55rem 1rem;">
-                          <span style="font-size:.78rem;color:#c2410c;font-weight:700;">&#9888; Imposto Industrial retido (6,5%):&nbsp;</span>
+                          <span style="font-size:.78rem;color:#c2410c;font-weight:700;"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Imposto Industrial retido (6,5%):&nbsp;</span>
                           <span style="font-size:.9rem;font-weight:800;color:#9a3412;">{{ number_format($totals['tax_total'], 0, ',', '.') }} Kz</span>
                           <span style="font-size:.75rem;color:#92400e;margin-left:.75rem;">— valor acumulado a entregar &agrave; AGT</span>
                         </td>
@@ -1209,7 +1209,7 @@
         <div class="rv-menu-item" id="rv-sec-relatorios">
           <button class="rv-menu-btn" onclick="rvToggle('relatorios')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">📊</span>
+              <span class="rv-menu-icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Relatórios</span>
             </span>
             <span class="rv-menu-chevron" id="rv-chev-relatorios">›</span>
@@ -1219,7 +1219,7 @@
             {{-- Lucro + Vouchers stats --}}
             <div class="rv-stats" style="margin-bottom:1rem;">
               <div class="rv-stat-card green" style="grid-column:1/-1;">
-                <div class="rv-stat-icon">💰</div>
+                <div class="rv-stat-icon"><i class="bi bi-cash-coin" aria-hidden="true"></i></div>
                 <div class="rv-stat-label">Lucro estimado</div>
                 <div class="rv-stat-value green" style="margin-bottom:.5rem;">{{ number_format($totals['profit_total'] ?: $estimatedProfit, 0, ',', '.') }} Kz</div>
                 @if(!empty($salesReport))
@@ -1244,7 +1244,7 @@
                 @endif
               </div>
               <div class="rv-stat-card blue" style="grid-column:1/-1;">
-                <div class="rv-stat-icon">📦</div>
+                <div class="rv-stat-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
                 <div class="rv-stat-label">Vouchers adquiridos</div>
                 <div class="rv-stat-value" style="margin-bottom:.5rem;">{{ number_format($totals['vouchers_total'], 0, ',', '.') }}</div>
                 @if(!empty($salesReport))
@@ -1270,7 +1270,7 @@
             {{-- Relatório por plano --}}
             @if(!empty($salesReport))
             <div class="rv-panel" style="margin-bottom:0;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">📈</span> Relatório de Vendas por Plano</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-graph-up" aria-hidden="true"></i></span> Relatório de Vendas por Plano</div>
               <div class="rv-hist-wrap">
                 <table class="rv-hist-table">
                   <thead>
@@ -1320,22 +1320,22 @@
         <div class="rv-menu-item" id="rv-sec-manutencao">
           <button class="rv-menu-btn" onclick="rvToggle('manutencao')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">🔧</span>
+              <span class="rv-menu-icon"><i class="bi bi-wrench" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Manutenção Mensal</span>
               @if(!$application->maintenanceDueThisMonth())
-                <span class="rv-menu-badge" style="background:#dcfce7;color:#15803d;">✔ paga</span>
+                <span class="rv-menu-badge" style="background:#dcfce7;color:#15803d;"><i class="bi bi-check-lg" aria-hidden="true"></i> paga</span>
               @else
-                <span class="rv-menu-badge" style="background:#fef2f2;color:#dc2626;">⚠ obrigatória</span>
+                <span class="rv-menu-badge" style="background:#fef2f2;color:#dc2626;"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> obrigatória</span>
               @endif
             </span>
             <span class="rv-menu-chevron" id="rv-chev-manutencao">›</span>
           </button>
           <div class="rv-menu-body" id="rv-body-manutencao" style="display:none;">
             <div class="rv-panel" style="margin-bottom:0;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">📋</span> Taxa de Manutenção Mensal</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-clipboard" aria-hidden="true"></i></span> Taxa de Manutenção Mensal</div>
               @if(!$application->maintenanceDueThisMonth())
                 <div style="display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;background:#f0fdf4;border:1px solid #86efac;border-radius:.6rem;">
-                  <span style="font-size:1.4rem;">✅</span>
+                  <span style="font-size:1.4rem;"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></span>
                   <div>
                     <strong style="color:#15803d;">Manutenção paga para: {{ now()->format('m/Y') }}</strong><br>
                     <span style="font-size:.83rem;color:#166534;">O pagamento mensal foi efectuado e o serviço está activo.</span>
@@ -1348,7 +1348,7 @@
                 </p>
                 <a href="{{ route('reseller.maintenance.payment') }}"
                    style="display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;background:#dc2626;color:#fff;border-radius:.6rem;font-size:.88rem;font-weight:700;text-decoration:none;">
-                  💳 Pagar manutenção agora
+                  <i class="bi bi-credit-card" aria-hidden="true"></i> Pagar manutenção agora
                 </a>
               @endif
             </div>
@@ -1368,10 +1368,10 @@
         <div class="rv-menu-item" id="rv-sec-meta">
           <button class="rv-menu-btn" onclick="rvToggle('meta')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">🏆</span>
+              <span class="rv-menu-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Meta Mensal</span>
               @if($metaMet)
-                <span class="rv-menu-badge" style="background:#ede9fe;color:#6d28d9;">🎁 bónus atingido</span>
+                <span class="rv-menu-badge" style="background:#ede9fe;color:#6d28d9;"><i class="bi bi-gift" aria-hidden="true"></i> bónus atingido</span>
               @else
                 <span class="rv-menu-badge" style="background:#fef3c7;color:#92400e;">facultativa</span>
               @endif
@@ -1380,7 +1380,7 @@
           </button>
           <div class="rv-menu-body" id="rv-body-meta" style="display:none;">
             <div class="rv-panel" style="margin-bottom:0;">
-              <div class="rv-panel-title"><span class="rv-panel-icon">🎯</span> Meta Mensal — Bónus em Vouchers</div>
+              <div class="rv-panel-title"><span class="rv-panel-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span> Meta Mensal — Bónus em Vouchers</div>
               <p style="font-size:.88rem;color:#374151;margin:0 0 .9rem;">
                 A meta mensal é <strong>facultativa</strong>. Ao atingir o volume de
                 <strong>{{ number_format($metaTarget, 0, ',', '.') }} Kz</strong> em <strong>vendas</strong> ao cliente final este mês recebe bónus em vouchers.
@@ -1396,7 +1396,7 @@
                   <div class="rv-progress-fill" style="width:{{ $metaPct }}%;background:{{ $metaPct >= 100 ? '#7c3aed' : '#f59e0b' }};"></div>
                 </div>
                 @if($metaMet)
-                  <p style="font-size:.88rem;color:#7c3aed;font-weight:700;margin-bottom:.75rem;">🎁 Meta atingida! Bónus creditado.</p>
+                  <p style="font-size:.88rem;color:#7c3aed;font-weight:700;margin-bottom:.75rem;"><i class="bi bi-gift" aria-hidden="true"></i> Meta atingida! Bónus creditado.</p>
                 @else
                   <p style="font-size:.82rem;color:#92400e;margin-bottom:.75rem;">
                     Faltam <strong>{{ number_format($metaTarget - $metaSpend, 0, ',', '.') }} Kz</strong> em vendas para atingir a meta e ganhar o bónus.
@@ -1407,7 +1407,7 @@
               {{-- TOP 10 LEADERBOARD --}}
               @if($topSellers->isNotEmpty())
               <div class="rv-panel-title" style="font-size:.9rem;margin-top:.5rem;border-top:1.5px solid #f1f5f9;padding-top:.75rem;">
-                <span class="rv-panel-icon">🏅</span> Top 10 — Vendas deste mês
+                <span class="rv-panel-icon"><i class="bi bi-award" aria-hidden="true"></i></span> Top 10 — Vendas deste mês
                 @if($myRank)
                   <span style="margin-left:.5rem;font-size:.8rem;font-weight:700;background:#ede9fe;color:#6d28d9;padding:2px 8px;border-radius:999px;">
                     A sua posição: #{{ $myRank }}
@@ -1432,9 +1432,7 @@
                   @endphp
                   <tr style="{{ $isMe ? 'background:#faf5ff;font-weight:700;' : '' }}">
                     <td style="text-align:center;color:{{ $pos <= 3 ? '#d97706' : '#9ca3af' }};font-weight:700;">
-                      @if($pos === 1) 🥇
-                      @elseif($pos === 2) 🥈
-                      @elseif($pos === 3) 🥉
+                      @if($pos <= 3) <i class="bi bi-award-fill" role="img" aria-label="{{ $pos }}.º lugar" style="color:{{ ['#d4a017', '#94a3b8', '#b77942'][$pos - 1] }}"></i>
                       @else {{ $pos }}
                       @endif
                     </td>
@@ -1457,7 +1455,7 @@
               @endif
 
               @if($application->bonus_vouchers_aoa > 0)
-                <div class="rv-panel-title" style="font-size:.9rem;margin-top:.5rem;border-top:1.5px solid #f1f5f9;padding-top:.75rem;"><span class="rv-panel-icon">🎁</span> Bónus de arranque</div>
+                <div class="rv-panel-title" style="font-size:.9rem;margin-top:.5rem;border-top:1.5px solid #f1f5f9;padding-top:.75rem;"><span class="rv-panel-icon"><i class="bi bi-gift" aria-hidden="true"></i></span> Bónus de arranque</div>
                 <table class="rv-hist-table" style="margin:.5rem 0 .35rem;">
                   <thead><tr><th>Planos</th><th class="r">P. Unit.</th><th class="r">Qtd.</th><th class="r">Valor</th></tr></thead>
                   <tbody>
@@ -1483,7 +1481,7 @@
         <div class="rv-menu-item" id="rv-sec-equipa">
           <button class="rv-menu-btn" onclick="rvToggle('equipa')">
             <span class="rv-menu-btn-left">
-              <span class="rv-menu-icon">👥</span>
+              <span class="rv-menu-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
               <span class="rv-menu-label">Equipa de Revenda</span>
               @php $staffCount = \App\Models\ResellerStaff::where('reseller_application_id', $application->id)->count(); @endphp
               @if($staffCount > 0)
@@ -1503,11 +1501,11 @@
             <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;">
               <a href="{{ route('reseller.staff.index') }}"
                  style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;background:#f7b500;color:#1a202c;border-radius:.6rem;font-size:.88rem;font-weight:700;text-decoration:none;">
-                👥 Gerir equipa
+                <i class="bi bi-people" aria-hidden="true"></i> Gerir equipa
               </a>
               <a href="{{ route('staff.panel') }}" target="_blank"
                  style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;background:#f1f5f9;color:#374151;border:1.5px solid #e2e8f0;border-radius:.6rem;font-size:.88rem;font-weight:700;text-decoration:none;">
-                ↗ Abrir painel da equipa
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Abrir painel da equipa
               </a>
             </div>
           </div>
@@ -1550,7 +1548,7 @@ document.addEventListener('DOMContentLoaded', function() { rvOpen('comprar'); })
 <div class="rv-sticky-bar">
   <div class="rv-sticky-bar-inner">
     <div class="rv-sticky-bar-info">
-      <span style="font-size:1.1rem;">🛒</span>
+      <span style="font-size:1.1rem;"><i class="bi bi-cart" aria-hidden="true"></i></span>
       <strong>{{ $cartVouchers }} voucher(s) no carrinho</strong>
       <span style="color:#64748b;">·</span>
       <strong style="color:#f7b500;">{{ number_format($cartPayAmount, 0, ',', '.') }} Kz a pagar</strong>
@@ -1561,7 +1559,7 @@ document.addEventListener('DOMContentLoaded', function() { rvOpen('comprar'); })
     </div>
     <div class="rv-sticky-bar-btns">
       <a href="#rv-catalog" onclick="rvOpen('comprar')" class="rv-sticky-btn-secondary">+ Continuar a comprar</a>
-      <a href="#rv-cart" onclick="rvOpen('comprar')" class="rv-sticky-btn-primary">✅ Finalizar compra</a>
+      <a href="#rv-cart" onclick="rvOpen('comprar')" class="rv-sticky-btn-primary"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Finalizar compra</a>
     </div>
   </div>
 </div>

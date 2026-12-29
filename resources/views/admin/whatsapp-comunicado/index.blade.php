@@ -65,7 +65,7 @@
                 @php $saldoNum = (float) $saldo; $alertaSaldo = $saldoNum < 500; @endphp
                 @if ($alertaSaldo)
                     <div class="alerta-saldo">
-                        ⚠️ Saldo disponível: <strong>{{ number_format($saldo, 2, ',', '.') }} Kz</strong>. Recarregue antes de enviar.
+                        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Saldo disponível: <strong>{{ number_format($saldo, 2, ',', '.') }} Kz</strong>. Recarregue antes de enviar.
                     </div>
                 @else
                     <div class="comunicado-saldo">

@@ -25,7 +25,7 @@
                  class="product-detail__img"
                  loading="eager">
           @else
-            <div class="product-detail__placeholder">📦</div>
+            <div class="product-detail__placeholder"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
           @endif
         </div>
         @if ($product->category)
@@ -52,12 +52,12 @@
         {{-- Stock status --}}
         @if ($product->isInStock())
           <div class="product-detail__stock product-detail__stock--in">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <i class="bi bi-check-circle" aria-hidden="true" style="font-size:18px"></i>
             Em armazém — entrega em ~2 dias úteis
           </div>
         @else
           <div class="product-detail__stock product-detail__stock--out">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <i class="bi bi-clock" aria-hidden="true" style="font-size:18px"></i>
             Disponível por encomenda — 2 a 30 dias úteis
           </div>
         @endif
@@ -75,10 +75,10 @@
 
           <button type="submit" class="{{ $product->isInStock() ? 'btn-buy-now' : 'btn-order' }} product-detail__cta">
             @if ($product->isInStock())
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 21a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+              <i class="bi bi-cart" aria-hidden="true" style="font-size:20px"></i>
               Comprar Agora
             @else
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <i class="bi bi-truck" aria-hidden="true" style="font-size:20px"></i>
               Encomendar
             @endif
           </button>
@@ -90,7 +90,7 @@
 
         {{-- Back link --}}
         <a href="{{ route('equipment.index') }}" class="product-detail__back">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <i class="bi bi-arrow-left" aria-hidden="true" style="font-size:16px"></i>
           Voltar ao catálogo
         </a>
       </div>

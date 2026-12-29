@@ -76,7 +76,7 @@
     3. Se o pagamento foi confirmado mas o SG devolveu erro (ex: SG em manutenção, timeout), o estado fica <strong>Pendente</strong>. Clique em <strong>"Activar no SG"</strong> para retentar a activação manualmente.<br><br>
     <strong>Estados e o que fazer:</strong><br>
     &bull; <strong>A aguardar pagamento</strong>: cliente ainda não pagou. Não precisa de fazer nada &mdash; aguarde. Se suspeitar de spam ou engano, use o botão <strong>Cancelar</strong>.<br>
-    &bull; <strong>Pendente ⚠</strong>: pagamento confirmado mas activação no SG falhou. <em>Precisa de intervenção.</em> Clique em <strong>"Activar no SG"</strong> para resolver.<br>
+    &bull; <strong>Pendente <i class="bi bi-exclamation-triangle" aria-hidden="true"></i></strong>: pagamento confirmado mas activação no SG falhou. <em>Precisa de intervenção.</em> Clique em <strong>"Activar no SG"</strong> para resolver.<br>
     &bull; <strong>Confirmado</strong>: a ser processado (estado transitório breve).<br>
     &bull; <strong>Activado</strong>: tudo concluído, cliente com acesso activo no SG. Nenhuma acção necessária.<br>
     &bull; <strong>Cancelado</strong>: pedido cancelado. Se o cliente já tinha pago, o reembolso tem de ser feito manualmente fora do sistema.<br><br>
@@ -88,7 +88,7 @@
   @php
     $filterLabels = [
       'awaiting_payment' => ['label' => 'Aguarda pag.',  'val' => $counts['awaiting_payment'] ?? 0, 'color' => 'color:var(--a-amber)'],
-      'pending'          => ['label' => 'Pendentes ⚠',   'val' => $counts['pending']          ?? 0, 'color' => 'color:var(--a-red)'],
+      'pending'          => ['label' => 'Pendentes',   'val' => $counts['pending']          ?? 0, 'color' => 'color:var(--a-red)'],
       'confirmed'        => ['label' => 'Confirmados',   'val' => $counts['confirmed']        ?? 0, 'color' => 'color:#1d4ed8'],
       'activated'        => ['label' => 'Activados',     'val' => $counts['activated']        ?? 0, 'color' => 'color:var(--a-green)'],
       'cancelled'        => ['label' => 'Cancelados',    'val' => $counts['cancelled']        ?? 0, 'color' => ''],
@@ -244,7 +244,7 @@
               @elseif($req->status === 'confirmed')
                 <span class="badge bg-blue">Confirmado</span>
               @elseif($req->status === 'pending')
-                <span class="badge" style="background:#fee2e2;color:#b91c1c;">Pendente ⚠</span>
+                <span class="badge" style="background:#fee2e2;color:#b91c1c;">Pendente <i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
               @elseif($req->status === 'awaiting_payment')
                 <span class="badge bg-amber">Aguarda pag.</span>
               @elseif($req->status === 'cancelled')

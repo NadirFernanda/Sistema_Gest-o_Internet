@@ -113,7 +113,7 @@
 
         <div id="activePlanFilter" style="display:none;max-width:1100px;margin:10px auto 0;padding:8px 14px;background:#fff8e1;border:1px solid #f7b500;border-radius:8px;align-items:center;gap:10px;">
             <span style="font-size:0.93rem;color:#333;">A mostrar planos de: <strong id="activePlanFilterName"></strong></span>
-            <button id="clearPlanFilter" class="btn btn-ghost" style="margin-left:auto;">✕ Limpar filtro</button>
+            <button id="clearPlanFilter" class="btn btn-ghost" style="margin-left:auto;"><i class="bi bi-x-lg" aria-hidden="true"></i> Limpar filtro</button>
         </div>
 
         <div class="planos-lista" id="planosLista">
@@ -126,7 +126,7 @@
         <div class="modal">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <h3 style="margin:0;font-size:1.05rem;">Acesso negado</h3>
-                <button id="noPermClose" class="btn-icon" type="button" aria-label="Fechar">✕</button>
+                <button id="noPermClose" class="btn-icon" type="button" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
             <p id="noPermBody" style="margin:0 0 12px;">Você não tem permissão para executar esta ação. Por favor contacte o administrador do sistema para obter acesso.</p>
             <p style="margin:0 0 18px;">Enviar e-mail: <a id="noPermMailLink" href="mailto:{{ config('mail.from.address', 'admin@angolawifi.ao') }}">{{ config('mail.from.address', 'admin@angolawifi.ao') }}</a></p>

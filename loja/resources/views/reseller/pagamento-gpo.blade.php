@@ -40,7 +40,7 @@
       <div id="successSection" style="display:none; margin-top:1rem;">
         <hr class="checkout-divider">
         <div style="background:#d1fae5; border:1.5px solid #6ee7b7; border-radius:0.6rem; padding:0.8rem 1rem; font-size:0.85rem; color:#065f46;">
-          ✅ <strong>Pagamento confirmado!</strong> Os vouchers foram transferidos para a sua conta.
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i> <strong>Pagamento confirmado!</strong> Os vouchers foram transferidos para a sua conta.
         </div>
         <a href="#" id="linkConfirmacao" class="btn-primary" style="display:block; text-align:center; margin-top:0.75rem;">
           Ver os meus vouchers
@@ -69,7 +69,7 @@
       {{-- Mensagem de sucesso --}}
       <div id="painelAprovado" style="display:none; padding:1.5rem;">
         <div class="checkout-errors" style="background:#d1fae5; border-color:#6ee7b7; color:#065f46;">
-          ✅ <strong>Pagamento confirmado!</strong> Os seus vouchers estão prontos para download.
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i> <strong>Pagamento confirmado!</strong> Os seus vouchers estão prontos para download.
         </div>
         <a href="#" id="linkAprovado" class="btn-primary" style="margin-top:1rem; display:block; text-align:center;">
           Ir para o painel →
@@ -79,7 +79,7 @@
       {{-- Mensagem de erro --}}
       <div id="painelRecusado" style="display:none; padding:1.5rem;">
         <div class="checkout-errors">
-          ❌ <strong>Pagamento não concluído.</strong>
+          <i class="bi bi-x-circle-fill" aria-hidden="true"></i> <strong>Pagamento não concluído.</strong>
         </div>
         <form method="POST" action="{{ route('reseller.panel.payment.cancel') }}" style="margin-top:1rem;">
           @csrf
@@ -141,7 +141,7 @@
     document.getElementById('painelIframe').style.display    = 'none';
     document.getElementById('painelAprovado').style.display  = 'block';
     document.getElementById('painelRecusado').style.display  = 'none';
-    document.getElementById('statusTexto').textContent       = 'Pago ✅';
+    document.getElementById('statusTexto').textContent       = 'Pago';
     document.getElementById('successSection').style.display  = 'block';
 
     const url = redirectUrl || '{{ route("reseller.panel.payment.gpo.confirm") }}';
@@ -164,7 +164,7 @@
     document.getElementById('statusTexto').textContent = 'Tempo esgotado';
     var recusado = document.getElementById('painelRecusado');
     recusado.style.display = 'block';
-    recusado.querySelector('div').innerHTML = '⏱️ <strong>Tempo limite atingido.</strong> Se completou o pagamento, aguarde — o sistema confirma automaticamente. Se não concluiu, cancele abaixo.';
+    recusado.querySelector('div').innerHTML = '<i class="bi bi-clock" aria-hidden="true"></i> <strong>Tempo limite atingido.</strong> Se completou o pagamento, aguarde — o sistema confirma automaticamente. Se não concluiu, cancele abaixo.';
   }
 
   setTimeout(poll, 6000);

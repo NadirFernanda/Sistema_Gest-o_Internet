@@ -13,14 +13,14 @@
   <div class="solicitar-confirmacao">
 
     @if($sgActivated)
-      <div class="solicitar-confirmacao-icon">✅</div>
+      <div class="solicitar-confirmacao-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Plano Activado!</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu plano <strong>{{ $familyRequest->plan_name }}</strong> foi activado com sucesso.
         Efectue o pagamento para garantir a continuidade do serviço.
       </p>
     @else
-      <div class="solicitar-confirmacao-icon">📋</div>
+      <div class="solicitar-confirmacao-icon"><i class="bi bi-clipboard" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Pedido Registado!</h1>
       <p class="solicitar-confirmacao-subtitulo">
         Recebemos o seu pedido para o plano <strong>{{ $familyRequest->plan_name }}</strong>.

@@ -74,7 +74,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="icon">⚙️</div>
+    <div class="icon" aria-hidden="true">503</div>
     <div class="badge">HTTP 503 — Serviço Temporariamente Indisponível</div>
     <h1>Servidor Ocupado</h1>
     <p>

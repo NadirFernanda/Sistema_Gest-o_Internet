@@ -18,11 +18,7 @@
 
         {{-- Pesquisa por nome / username --}}
         <div class="mkt-search">
-            <svg class="mkt-search__icon"
-                 xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                 fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
+            <i class="bi bi-search mkt-search__icon" aria-hidden="true"></i>
             <input type="text" id="clienteSearch"
                 placeholder="Pesquisar cliente ou username MikroTik…"
                 value="{{ $search }}"
@@ -30,7 +26,7 @@
                 class="mkt-search__input">
             @if($search)
             <button onclick="limparPesquisa()" title="Limpar pesquisa"
-                class="mkt-search__clear">✕</button>
+                class="mkt-search__clear"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             @endif
         </div>
 
@@ -83,15 +79,15 @@
     {{-- ── Linha 3: botões de acção ── --}}
     <div class="alertas-toolbar-actions">
         @unless(auth()->user()->isSocio())
-        <button onclick="runSync(this)" class="btn btn-primary">▶ Sincronizar pendentes</button>
+        <button onclick="runSync(this)" class="btn btn-primary"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sincronizar pendentes</button>
         @endunless
         @if($selectedSite)
-        <a href="{{ route('mikrotik.export-pdf', ['site_id' => $selectedSiteId, 'search' => $search, 'estado' => $estadoFiltro]) }}" class="btn btn-export">⬇ PDF</a>
-        <a href="{{ route('mikrotik.export-excel', ['site_id' => $selectedSiteId, 'search' => $search, 'estado' => $estadoFiltro]) }}" class="btn btn-export">⬇ Excel</a>
+        <a href="{{ route('mikrotik.export-pdf', ['site_id' => $selectedSiteId, 'search' => $search, 'estado' => $estadoFiltro]) }}" class="btn btn-export"><i class="bi bi-download" aria-hidden="true"></i> PDF</a>
+        <a href="{{ route('mikrotik.export-excel', ['site_id' => $selectedSiteId, 'search' => $search, 'estado' => $estadoFiltro]) }}" class="btn btn-export"><i class="bi bi-download" aria-hidden="true"></i> Excel</a>
         <a href="{{ route('relatorios.site', $selectedSite) }}" class="btn btn-ghost">Relatório do site</a>
         @endif
         @unless(auth()->user()->isSocio())
-        <a href="{{ route('mikrotik.diagnostico') }}" class="btn btn-ghost" title="Clientes com problemas de username PPPoE">&#9888; Diagnóstico</a>
+        <a href="{{ route('mikrotik.diagnostico') }}" class="btn btn-ghost" title="Clientes com problemas de username PPPoE"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Diagnóstico</a>
         <a href="{{ route('mikrotik.sites.create') }}" class="btn btn-cta">+ Novo Site</a>
         @endunless
     </div>
@@ -194,7 +190,7 @@
                                         Online
                                     </span>
                                     <div class="downtime-info" title="Último acesso: {{ $onlineStatus->last_seen_online_at?->format('d/m/Y H:i') }}">
-                                        👁 {{ $onlineStatus->last_seen_online_at?->diffForHumans() ?? '—' }}
+                                        <i class="bi bi-eye" aria-hidden="true"></i> {{ $onlineStatus->last_seen_online_at?->diffForHumans() ?? '—' }}
                                     </div>
                                 @elseif($isOnline === false)
                                     <span class="status-badge status-offline">
@@ -202,7 +198,7 @@
                                         Offline
                                     </span>
                                     <div class="downtime-info" title="Última queda: {{ $onlineStatus->last_seen_offline_at?->format('d/m/Y H:i') }}">
-                                        ⏱ {{ $onlineStatus->getDowntimeDays() >= 1
+                                        <i class="bi bi-clock" aria-hidden="true"></i> {{ $onlineStatus->getDowntimeDays() >= 1
                                             ? number_format($onlineStatus->getDowntimeDays(), 1) . ' dias'
                                             : ($onlineStatus->getDowntimeHours() >= 1
                                                 ? intval($onlineStatus->getDowntimeHours()) . 'h'
@@ -233,10 +229,10 @@
                         <td class="col-acts">
                             @if($item->plano_id)
                             <div class="abtn-group">
-                                <a href="{{ route('mikrotik.planos.detalhes', $item->plano_id) }}" class="abtn" title="Ver detalhes">📊</a>
-                                <button onclick="syncPlano({{ $item->plano_id }}, this)" class="abtn abtn-sync" title="Sincronizar">↻</button>
-                                <button onclick="suspendPlano({{ $item->plano_id }}, this)" class="abtn abtn-suspend" title="Suspender">⏸</button>
-                                <button onclick="removePlano({{ $item->plano_id }}, this)" class="abtn abtn-remove" title="Remover do MikroTik">✕</button>
+                                <a href="{{ route('mikrotik.planos.detalhes', $item->plano_id) }}" class="abtn" title="Ver detalhes"><i class="bi bi-bar-chart" aria-hidden="true"></i></a>
+                                <button onclick="syncPlano({{ $item->plano_id }}, this)" class="abtn abtn-sync" title="Sincronizar" aria-label="Sincronizar"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
+                                <button onclick="suspendPlano({{ $item->plano_id }}, this)" class="abtn abtn-suspend" title="Suspender" aria-label="Suspender"><i class="bi bi-pause" aria-hidden="true"></i></button>
+                                <button onclick="removePlano({{ $item->plano_id }}, this)" class="abtn abtn-remove" title="Remover do MikroTik"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                             </div>
                             @endif
                         </td>
@@ -435,10 +431,10 @@ function testSelectedSite() {
         .then(d => {
             let msg = d.site_nome || '';
             if (d.identity && d.identity !== d.site_nome) msg += ' (MikroTik: ' + d.identity + ')';
-            result.textContent = d.ok ? '✓ Ligado — ' + msg : '✗ ' + (d.error || 'Erro');
+            result.textContent = d.ok ? 'Ligado — ' + msg : (d.error || 'Erro');
             result.style.color = d.ok ? '#2a8a55' : '#e05a4f';
         })
-        .catch(() => { result.textContent = '✗ Falha de rede'; result.style.color = '#e05a4f'; });
+        .catch(() => { result.textContent = 'Falha de rede'; result.style.color = '#e05a4f'; });
 }
 
 /* ── Sync geral ── */
@@ -452,9 +448,9 @@ function runSync(btn) {
     .then(d => {
         el.textContent = d.message || (d.ok ? 'Concluído.' : 'Erro.');
         el.style.color = d.ok ? '#2a8a55' : '#e05a4f';
-        btn.disabled = false; btn.textContent = '▶ Sync agora';
+        btn.disabled = false; btn.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sync agora';
     })
-    .catch(() => { el.textContent = 'Falha de rede.'; el.style.color = '#e05a4f'; btn.disabled = false; btn.textContent = '▶ Sync agora'; });
+    .catch(() => { el.textContent = 'Falha de rede.'; el.style.color = '#e05a4f'; btn.disabled = false; btn.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sync agora'; });
 }
 
 /* ── Acções na tabela ── */
@@ -466,7 +462,7 @@ function syncPlano(id, btn) {
     .then(r => r.json())
     .then(d => {
         if (d.ok) {
-            btn.textContent = '✓';
+            btn.innerHTML = '<i class="bi bi-check-lg" aria-hidden="true"></i>';
             const row = document.getElementById('row-' + id);
             if (row) {
                 if (d.mikrotik_username) {
@@ -478,14 +474,14 @@ function syncPlano(id, btn) {
                 }
             }
         } else {
-            btn.textContent = '✗';
+            btn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
             const msg = d.error || 'Falha desconhecida';
             alert('Erro ao sincronizar:\n' + msg);
         }
-        setTimeout(() => { btn.disabled = false; btn.textContent = '↻'; }, 2000);
+        setTimeout(() => { btn.disabled = false; btn.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i>'; }, 2000);
     })
     .catch(err => {
-        btn.disabled = false; btn.textContent = '✗';
+        btn.disabled = false; btn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
         alert('Erro de rede: ' + err);
     });
 }
@@ -504,10 +500,10 @@ function suspendPlano(id, btn) {
         } else {
             alert('Erro ao suspender: ' + (d.error || 'Falha desconhecida'));
         }
-        btn.textContent = d.ok ? '✓' : '✗';
-        setTimeout(() => { btn.disabled = false; btn.textContent = '⏸'; }, 2000);
+        btn.innerHTML = d.ok ? '<i class="bi bi-check-lg" aria-hidden="true"></i>' : '<i class="bi bi-x-lg" aria-hidden="true"></i>';
+        setTimeout(() => { btn.disabled = false; btn.innerHTML = '<i class="bi bi-pause" aria-hidden="true"></i>'; }, 2000);
     })
-    .catch(err => { btn.disabled = false; btn.textContent = '✗'; alert('Erro de rede: ' + err); });
+    .catch(err => { btn.disabled = false; btn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>'; alert('Erro de rede: ' + err); });
 }
 
 function removePlano(id, btn) {
@@ -521,11 +517,11 @@ function removePlano(id, btn) {
         if (d.ok) {
             document.getElementById('row-' + id)?.remove();
         } else {
-            btn.disabled = false; btn.textContent = '✕';
+            btn.disabled = false; btn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
             alert('Erro ao remover: ' + (d.error || 'Falha desconhecida'));
         }
     })
-    .catch(err => { btn.disabled = false; btn.textContent = '✕'; alert('Erro de rede: ' + err); });
+    .catch(err => { btn.disabled = false; btn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>'; alert('Erro de rede: ' + err); });
 }
 </script>
 @endpush

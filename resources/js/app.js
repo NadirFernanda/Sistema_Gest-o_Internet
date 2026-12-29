@@ -1,4 +1,5 @@
 import './bootstrap';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 // Import Choices.js and its styles (bundled via Vite)
 import Choices from 'choices.js';

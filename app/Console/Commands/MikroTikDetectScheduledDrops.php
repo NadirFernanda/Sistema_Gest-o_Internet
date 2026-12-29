@@ -285,7 +285,7 @@ class MikroTikDetectScheduledDrops extends Command
         usort($alertas, fn($a, $b) => $b['percentagem'] <=> $a['percentagem']);
 
         $this->newLine();
-        $this->warn("⚠  " . count($alertas) . " padrão(ões) de queda em horário fixo:");
+        $this->warn(" " . count($alertas) . " padrão(ões) de queda em horário fixo:");
         $this->newLine();
 
         $this->table(
@@ -312,7 +312,7 @@ class MikroTikDetectScheduledDrops extends Command
             $this->info("Nenhuma queda simultânea relevante detectada.");
         } else {
             $this->newLine();
-            $this->error("🔴  " . count($simultaneos) . " horário(s) com quedas simultâneas de múltiplos clientes (causa no ROUTER DO ISP):");
+            $this->error(" " . count($simultaneos) . " horário(s) com quedas simultâneas de múltiplos clientes (causa no ROUTER DO ISP):");
             $this->newLine();
             $this->table(
                 ['Horário', 'Ocorrências (dias)', 'Máx. clientes', 'Média clientes', 'Clientes afectados (ex.)'],

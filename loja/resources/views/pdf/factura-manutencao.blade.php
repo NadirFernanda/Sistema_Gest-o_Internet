@@ -150,7 +150,7 @@
   </table>
 
   <div class="payment-box">
-    &#10003; <strong>Pagamento recebido</strong> em {{ $paidAt }} via {{ $paymentMethodLabel }}.
+    <strong>Pagamento recebido</strong> em {{ $paidAt }} via {{ $paymentMethodLabel }}.
     @if($reference) Ref: <strong>{{ $reference }}</strong>.@endif
   </div>
 

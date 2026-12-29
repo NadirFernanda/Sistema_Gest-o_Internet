@@ -19,21 +19,21 @@
             <input id="dropdown-search-input" class="search-input" type="search" autocomplete="off" name="dropdown-search" placeholder="Pesquisar planos…" aria-label="Pesquisar planos" style="width: 100%; max-width: 260px;">
           </div>
           <a href="/quem-somos" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">🏢</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-building" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Quem Somos</span>
               <span class="store-dropdown-item__desc">Conheça a empresa, missão e a rede AngolaWiFi</span>
             </span>
           </a>
           <a href="/como-comprar" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">🛒</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-cart" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Como Comprar</span>
               <span class="store-dropdown-item__desc">Passo a passo para adquirir o seu plano WiFi</span>
             </span>
           </a>
           <a href="{{ route('reseller.apply') }}" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">🤝</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-people" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Ser Revendedor</span>
               <span class="store-dropdown-item__desc">Torne-se parceiro e revenda os nossos serviços</span>
@@ -51,35 +51,35 @@
         <a href="/admin" class="{{ request()->is('admin*') ? 'store-link active store-link--muted' : 'store-link store-link--muted' }}" aria-haspopup="true" aria-expanded="false">Administração ▾</a>
         <div class="store-dropdown-menu" role="menu" aria-hidden="true">
           <a href="/admin/recargas" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">💳</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Gestão de recargas</span>
             </span>
           </a>
           <a href="/admin/relatorios" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">📊</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Relatórios</span>
             </span>
           </a>
           <a href="{{ route('admin.hero-slides.index') }}" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">🖼️</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-image" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body"><span class="store-dropdown-item__title">Carrossel da página inicial</span></span>
           </a>
           <a href="{{ route('admin.equipment.products.index') }}" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">📦</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Produtos</span>
             </span>
           </a>
           <a href="{{ route('admin.equipment.orders.index') }}" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">🛍️</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-bag" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Encomendas</span>
             </span>
           </a>
           <a href="{{ route('admin.appointments.index') }}" class="store-dropdown-item" role="menuitem">
-            <span class="store-dropdown-item__icon">📅</span>
+            <span class="store-dropdown-item__icon"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
             <span class="store-dropdown-item__body">
               <span class="store-dropdown-item__title">Agendamentos</span>
             </span>

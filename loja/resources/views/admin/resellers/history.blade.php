@@ -79,7 +79,7 @@
       <p class="ap-sub">Admin › Revendedores › Visão comparativa por agente</p>
     </div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-      <a href="{{ route('admin.resellers.purchases.index') }}" class="ap-back">📋 Compras em Bloco</a>
+      <a href="{{ route('admin.resellers.purchases.index') }}" class="ap-back"><i class="bi bi-clipboard" aria-hidden="true"></i> Compras em Bloco</a>
       <a href="{{ route('admin.resellers.index') }}" class="ap-back">&larr; Candidaturas</a>
     </div>
   </div>
@@ -148,11 +148,10 @@
           @foreach($stats as $i => $row)
             @php
               $escoado = $row->total_bought > 0 ? round($row->total_sold / $row->total_bought * 100) : 0;
-              $medals  = ['🥇','🥈','🥉'];
             @endphp
             <tr>
               <td style="text-align:center;font-weight:700;color:{{ $i < 3 ? '#d97706' : '#9aa5b4' }};">
-                {{ $medals[$i] ?? ($i + 1) }}
+                @if($i < 3)<i class="bi bi-award-fill" role="img" aria-label="{{ $i + 1 }}.º lugar" style="color:{{ ['#d4a017', '#94a3b8', '#b77942'][$i] }}"></i>@else{{ $i + 1 }}@endif
               </td>
               <td>
                 <a href="{{ route('admin.resellers.show', $row->application) }}"

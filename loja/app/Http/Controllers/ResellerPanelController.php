@@ -603,7 +603,7 @@ class ResellerPanelController extends Controller
         $request->session()->forget(['reseller_pending_order']);
 
         return redirect()->route('reseller.panel')
-            ->with('status', '⏳ Comprovativo registado! O seu pagamento está a ser verificado pelo admin. Os vouchers serão disponibilizados assim que o pagamento for confirmado.');
+            ->with('status', 'Comprovativo registado! O seu pagamento está a ser verificado pelo admin. Os vouchers serão disponibilizados assim que o pagamento for confirmado.');
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -712,7 +712,7 @@ class ResellerPanelController extends Controller
         return response()->json([
             'is_paid'        => $allPaid,
             'status'         => $allPaid ? 'paid' : ($anyFailed ? 'failed' : 'pending'),
-            'status_pt'      => $allPaid ? 'Pago ✅' : 'A aguardar pagamento',
+            'status_pt'      => $allPaid ? 'Pago' : 'A aguardar pagamento',
             'redirect_url'   => $allPaid ? route('reseller.panel.payment.gpo.confirm') : null,
             'cancel_url'     => $anyFailed ? route('reseller.panel.payment.cancel') : null,
             'total_vouchers' => $purchases->sum('codes_count'),
@@ -733,7 +733,7 @@ class ResellerPanelController extends Controller
         }
 
         return redirect()->route('reseller.panel')
-            ->with('status', "✅ Pagamento confirmado! {$vouchers} voucher(s) transferidos para a sua conta. Faça download na tabela abaixo.");
+            ->with('status', "Pagamento confirmado! {$vouchers} voucher(s) transferidos para a sua conta. Faça download na tabela abaixo.");
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -819,7 +819,7 @@ class ResellerPanelController extends Controller
         }
 
         return redirect()->route('reseller.panel')
-            ->with('status', '✅ Pagamento da taxa de manutenção registado com sucesso! Obrigado.');
+            ->with('status', 'Pagamento da taxa de manutenção registado com sucesso! Obrigado.');
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -874,7 +874,7 @@ class ResellerPanelController extends Controller
         return response()->json([
             'is_paid'   => $isPaid,
             'status'    => $isPaid ? 'paid' : 'pending',
-            'status_pt' => $isPaid ? 'Pago ✅' : 'A aguardar pagamento',
+            'status_pt' => $isPaid ? 'Pago' : 'A aguardar pagamento',
         ]);
     }
 
@@ -897,7 +897,7 @@ class ResellerPanelController extends Controller
         }
 
         return redirect()->route('reseller.panel')
-            ->with('status', '✅ Pagamento da taxa de manutenção confirmado com sucesso!');
+            ->with('status', 'Pagamento da taxa de manutenção confirmado com sucesso!');
     }
 
     // ─────────────────────────────────────────────────────────────

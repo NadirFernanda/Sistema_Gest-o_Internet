@@ -123,11 +123,11 @@
                 @endif
             @endcan
             <a href="{{ route('clientes.export.excel', request()->only('busca')) }}" class="btn client-toolbar__action" title="Exportar lista em Excel">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <i class="bi bi-file-earmark-excel" aria-hidden="true"></i>
                 Excel
             </a>
             <a href="{{ route('clientes.export.pdf', request()->only('busca')) }}" class="btn client-toolbar__action" title="Exportar lista em PDF" target="_blank" rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
                 PDF
             </a>
             @if(isset($cliente))
@@ -169,7 +169,7 @@
                 @if(!empty($dropsFixos) || $dropNocturno)
                 <div id="scheduledDropBanner" style="max-width:980px;margin:14px auto 0;padding:14px 18px;background:#fff8ec;border:1.5px solid #f5a623;border-radius:12px;">
                     <div style="display:flex;gap:14px;align-items:flex-start;">
-                        <span style="font-size:1.5rem;flex-shrink:0;">⚠️</span>
+                        <span style="font-size:1.5rem;flex-shrink:0;"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
                         <div style="font-size:.92rem;color:#7a5200;flex:1;">
                             @if(!empty($dropsFixos))
                             <strong style="font-size:.97rem;color:#b36b00;">Possível tarefa agendada no router do ISP</strong><br>
@@ -416,13 +416,13 @@
                                             <td style="text-align:center;vertical-align:middle;">{{ $v->quantidade ?? 1 }}</td>
                                             <td style="white-space:nowrap;text-align:center;vertical-align:middle;">
                                                 <a href="{{ route('cliente_equipamento.edit', [$cliente->id, $v->id]) }}" class="btn-icon btn-warning" title="Editar" aria-label="Editar">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                                                    <i class="bi bi-pencil" aria-hidden="true"></i>
                                                 </a>
                                                 <form action="{{ route('cliente_equipamento.destroy', [$cliente->id, $v->id]) }}" method="POST" style="display:inline-block; margin-left:6px;">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn-icon btn-danger" title="Eliminar" aria-label="Eliminar" onclick="return confirm('Tem certeza que deseja remover este equipamento?')">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+                                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                                     </button>
                                                 </form>
                                                 @if(isset($v->status) && $v->status === 'devolucao_solicitada')
@@ -430,7 +430,7 @@
                                                         <form action="{{ route('cliente_equipamento.registrar_devolucao', [$cliente->id, $v->id]) }}" method="POST" style="display:inline-block; margin-left:6px;">
                                                             @csrf
                                                             <button type="submit" class="btn-icon btn-success" title="Registrar devolução" aria-label="Registrar devolução" onclick="return confirm('Registrar devolução recebida para este equipamento?')">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                                                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                                                             </button>
                                                         </form>
                                                 @else

@@ -45,7 +45,7 @@
 .plan-chip { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: .15rem .55rem; border-radius: 5px; font-size: .75rem; font-weight: 600; font-family: inherit; }
 
 .empty-state { text-align: center; padding: 3rem 1rem; color: var(--sl-muted); }
-.empty-state svg { width: 48px; height: 48px; opacity: .35; margin-bottom: 1rem; }
+.empty-state .bi { display: block; font-size: 48px; opacity: .35; margin-bottom: 1rem; }
 .empty-state h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; color: var(--sl-text); }
 </style>
 @endpush
@@ -65,10 +65,10 @@
 
   {{-- Alerts --}}
   @if(session('warning'))
-    <div class="sl-warn">⚠ {{ session('warning') }}</div>
+    <div class="sl-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ session('warning') }}</div>
   @endif
   @if(session('status'))
-    <div class="sl-ok">✓ {{ session('status') }}</div>
+    <div class="sl-ok"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('status') }}</div>
   @endif
   @if(session('error'))
     <div class="sl-err">{{ session('error') }}</div>
@@ -77,7 +77,7 @@
   {{-- Lista de vendas --}}
   @if($sales->isEmpty())
     <div class="empty-state">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <i class="bi bi-receipt" aria-hidden="true"></i>
       <h3>Ainda não fez nenhuma venda</h3>
       <p style="font-size:.85rem;">Quando entregar vouchers a clientes, aparecem aqui com os códigos e opção de re-download do PDF.</p>
     </div>
@@ -102,12 +102,12 @@
           </div>
         </div>
         <div class="sale-actions">
-          <span class="sale-badge">✓ {{ $sale['total'] }} código(s)</span>
+          <span class="sale-badge"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ $sale['total'] }} código(s)</span>
           @if($sale['sale_group'])
             <a href="{{ route('reseller.sales.pdf', $sale['sale_group']) }}"
                class="btn-pdf"
                onclick="event.stopPropagation();">
-              ⬇ PDF
+              <i class="bi bi-download" aria-hidden="true"></i> PDF
             </a>
           @endif
           <span style="font-size:.75rem; color:var(--sl-muted);" id="arrow-{{ $i }}">▼</span>

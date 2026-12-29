@@ -227,7 +227,7 @@
         </td>
         <td>
           @if($code->reseller_distributed_at)
-            <span class="badge-sold">&#10003; Vendido</span>
+            <span class="badge-sold">Vendido</span>
           @else
             <span class="badge-stock">&#9679; Dispon&#237;vel</span>
           @endif

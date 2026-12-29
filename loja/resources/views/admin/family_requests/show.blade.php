@@ -62,7 +62,7 @@
         <span class="badge bg-green" style="font-size:.85rem;padding:.35rem .9rem;">Activado</span>
         <span style="font-size:.88rem;color:var(--a-muted);">Janela adicionada no SG com sucesso.</span>
       @elseif($req->status === 'pending')
-        <span class="badge bg-red" style="font-size:.85rem;padding:.35rem .9rem;">Pendente ⚠</span>
+        <span class="badge bg-red" style="font-size:.85rem;padding:.35rem .9rem;">Pendente <i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
         <span style="font-size:.88rem;color:var(--a-muted);">Pagamento confirmado mas activação no SG falhou. Clique "Activar no SG" abaixo.</span>
       @elseif($req->status === 'confirmed')
         <span class="badge bg-blue" style="font-size:.85rem;padding:.35rem .9rem;">Confirmado</span>

@@ -5,7 +5,7 @@
   <div class="container" style="max-width:640px;text-align:center;">
 
     <div class="plan-card-modern" style="max-width:100%;padding:2.5rem 1.5rem;">
-      <div style="font-size:4rem;margin-bottom:1rem;">✅</div>
+      <div style="font-size:4rem;margin-bottom:1rem;"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
       <h2 style="font-size:1.7rem;color:#16a34a;margin-bottom:0.5rem;">Encomenda Confirmada!</h2>
       <p style="color:#64748b;font-size:1.05rem;margin-bottom:1.5rem;">
         Obrigado pela sua encomenda, <strong>{{ $order->customer_name }}</strong>!<br>
@@ -37,14 +37,14 @@
 
         @if ($order->estimated_delivery_date)
           <p style="font-size:0.93rem;color:#15803d;margin-top:0.4rem;">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <i class="bi bi-calendar-event" aria-hidden="true" style="font-size:14px"></i>
             Entrega estimada: <strong>{{ $order->estimated_delivery_date->format('d/m/Y') }}</strong>
           </p>
         @endif
 
         @if ($order->order_type === \App\Models\EquipmentOrder::TYPE_BACKORDER)
           <p style="font-size:0.88rem;color:#d97706;margin-top:0.35rem;">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <i class="bi bi-clock" aria-hidden="true" style="font-size:13px"></i>
             Encomenda por pedido — prazo de 2 a 30 dias úteis após confirmação do pagamento.
           </p>
         @endif

@@ -139,12 +139,13 @@
         </div>
         <div class="vp-card-foot">
           <button type="button" class="ap-btn ap-btn-outline ap-btn-sm" onclick="openEdit({{ $plan->id }}, '{{ e($plan->name) }}', '{{ e($plan->validity_label) }}', {{ $plan->validity_minutes }}, '{{ e($plan->speed_label) }}', {{ $plan->price_public_aoa }}, {{ $plan->price_reseller_aoa }}, {{ $plan->sort_order }})">
-            ✏️ Editar
+            <i class="bi bi-pencil" aria-hidden="true"></i> Editar
           </button>
           <form method="POST" action="{{ route('admin.voucher_plans.toggle', $plan) }}" style="display:inline;">
             @csrf @method('PATCH')
             <button type="submit" class="ap-btn ap-btn-warning ap-btn-sm">
-              {{ $plan->active ? '🚫 Desactivar' : '✅ Activar' }}
+              <i class="bi {{ $plan->active ? 'bi-slash-circle' : 'bi-check-circle-fill' }}" aria-hidden="true"></i>
+              {{ $plan->active ? 'Desactivar' : 'Activar' }}
             </button>
           </form>
         </div>
@@ -208,7 +209,7 @@
 {{-- Edit Modal --}}
 <div class="vp-modal-overlay" id="editModal">
   <div class="vp-modal">
-    <h3>Editar Plano <button class="vp-modal-close" onclick="closeEdit()">×</button></h3>
+    <h3>Editar Plano <button class="vp-modal-close" onclick="closeEdit()" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button></h3>
     <form method="POST" id="editForm">
       @csrf @method('PUT')
       <div class="ap-grid-2">
@@ -242,7 +243,7 @@
         </div>
       </div>
       <div style="margin-top:1rem; display:flex; gap:.6rem;">
-        <button type="submit" class="ap-btn ap-btn-primary">💾 Guardar</button>
+        <button type="submit" class="ap-btn ap-btn-primary"><i class="bi bi-floppy" aria-hidden="true"></i> Guardar</button>
         <button type="button" class="ap-btn ap-btn-outline" onclick="closeEdit()">Cancelar</button>
       </div>
     </form>

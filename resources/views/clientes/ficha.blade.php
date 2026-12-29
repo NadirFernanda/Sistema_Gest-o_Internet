@@ -13,10 +13,10 @@
 
     {{-- Flash messages --}}
     @if(session('success'))
-        <div class="ficha-flash ficha-flash--ok">✓ {{ session('success') }}</div>
+        <div class="ficha-flash ficha-flash--ok"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('success') }}</div>
     @endif
     @if(session('error'))
-        <div class="ficha-flash ficha-flash--err">✗ {{ session('error') }}</div>
+        <div class="ficha-flash ficha-flash--err"><i class="bi bi-x-lg" aria-hidden="true"></i> {{ session('error') }}</div>
     @endif
 
     {{-- ── Hero ── --}}
@@ -43,7 +43,7 @@
     {{-- ── Dados do Cliente ── --}}
     <div class="ficha-section">
         <div class="ficha-section__head">
-            <span class="ficha-section__head-icon">👤</span>
+            <span class="ficha-section__head-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
             Dados do Cliente
         </div>
         <div class="ficha-section__body">
@@ -104,7 +104,7 @@
     {{-- ── Planos Contratados ── --}}
     <div class="ficha-section">
         <div class="ficha-section__head">
-            <span class="ficha-section__head-icon">📋</span>
+            <span class="ficha-section__head-icon"><i class="bi bi-clipboard" aria-hidden="true"></i></span>
             Planos Contratados
         </div>
         <div class="ficha-section__body">
@@ -179,7 +179,7 @@
 
                             @if($ultimaComp)
                             <div class="ficha-plan-comp">
-                                ⏱ Última compensação: <strong>+{{ $ultimaComp->dias_compensados }} dias</strong>
+                                <i class="bi bi-clock" aria-hidden="true"></i> Última compensação: <strong>+{{ $ultimaComp->dias_compensados }} dias</strong>
                                 em {{ \Carbon\Carbon::parse($ultimaComp->created_at)->format('d/m/Y') }}
                                 @if($ultimaComp->novo)
                                     → <strong>{{ \Carbon\Carbon::parse($ultimaComp->novo)->format('d/m/Y') }}</strong>
@@ -192,7 +192,7 @@
                                 <a href="{{ route('clientes.show', $cliente->id) }}?plano={{ $pl->id }}" class="ficha-plan-btn">Ver detalhes</a>
                                 <button onclick="document.getElementById('modal-janela-{{ $pl->id }}').classList.add('active')" class="ficha-plan-btn ficha-plan-btn--primary">+ Janela</button>
                                 <button onclick="document.getElementById('modal-comp-{{ $pl->id }}').classList.add('active')" class="ficha-plan-btn">Compensar</button>
-                                <a href="{{ route('clientes.compensacoes', $cliente->id) }}" class="ficha-plan-btn">📋</a>
+                                <a href="{{ route('clientes.compensacoes', $cliente->id) }}" class="ficha-plan-btn"><i class="bi bi-clipboard" aria-hidden="true"></i></a>
                             </div>
                         </div>
 
@@ -240,7 +240,7 @@
     {{-- ── Equipamentos ── --}}
     <div class="ficha-section">
         <div class="ficha-section__head">
-            <span class="ficha-section__head-icon">🖥️</span>
+            <span class="ficha-section__head-icon"><i class="bi bi-display" aria-hidden="true"></i></span>
             Equipamentos Associados
         </div>
         @if(isset($cliente->clienteEquipamentos) && $cliente->clienteEquipamentos->count())
@@ -267,12 +267,12 @@
                                 <td style="text-align:center">{{ $vinc->quantidade ?? '1' }}</td>
                                 <td style="text-align:center;white-space:nowrap;">
                                     <a href="{{ route('cliente_equipamento.edit', [$cliente->id, $vinc->id]) }}" class="btn-icon btn-warning" title="Editar">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <form action="{{ route('cliente_equipamento.destroy', [$cliente->id, $vinc->id]) }}" method="POST" style="display:inline-block;margin-left:4px;">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn-icon btn-danger" title="Apagar" onclick="return confirm('Desvincular este equipamento?')">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </form>
                                 </td>
@@ -289,7 +289,7 @@
     {{-- ── Cobranças ── --}}
     <div class="ficha-section">
         <div class="ficha-section__head">
-            <span class="ficha-section__head-icon">💳</span>
+            <span class="ficha-section__head-icon"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
             Cobranças (pendentes / recentes)
         </div>
         @if($cliente->cobrancas && $cliente->cobrancas->count())
@@ -313,7 +313,7 @@
                             <td>{{ $c->data_vencimento ? \Carbon\Carbon::parse($c->data_vencimento)->format('d/m/Y') : '—' }}</td>
                             <td>
                                 @if(($c->status ?? '') === 'pago')
-                                    <span class="badge-status badge-status--pago">✓ Pago</span>
+                                    <span class="badge-status badge-status--pago"><i class="bi bi-check-lg" aria-hidden="true"></i> Pago</span>
                                 @elseif(($c->status ?? '') === 'atrasado')
                                     <span class="badge-status badge-status--atrasado">Atrasado</span>
                                 @else

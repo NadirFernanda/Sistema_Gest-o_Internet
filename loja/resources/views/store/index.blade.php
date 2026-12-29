@@ -91,7 +91,7 @@
         <div class="hero__card">
           @if($slide->eyebrow)
           <span class="hero__eyebrow">
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="3"/></svg>
+            <i class="bi bi-circle-fill" aria-hidden="true" style="font-size:10px"></i>
             {{ $slide->eyebrow }}
           </span>
           @endif
@@ -111,16 +111,16 @@
     </div>
     @if($heroSlides->count() > 1)
     <button class="hero__arrow hero__arrow--prev" aria-label="Slide anterior">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13 4L7 10L13 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <i class="bi bi-chevron-left" aria-hidden="true" style="font-size:20px"></i>
     </button>
     <button class="hero__arrow hero__arrow--next" aria-label="Próximo slide">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <i class="bi bi-chevron-right" aria-hidden="true" style="font-size:20px"></i>
     </button>
     @endif
 
     {{-- Scroll hint --}}
     <a href="#planos" class="hero__scroll-hint" aria-label="Ver planos">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      <i class="bi bi-chevron-down" aria-hidden="true" style="font-size:20px"></i>
     </a>
 
     @if($heroSlides->count() > 1)
@@ -209,7 +209,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-header__tag">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <i class="bi bi-person" aria-hidden="true" style="font-size:12px"></i>
           Compra sem conta
         </div>
         <h2>Planos Individuais</h2>
@@ -227,7 +227,7 @@
               @if($plan->slug === 'semanal')<div class="plan-badge">Mais Popular</div>@endif
               <div class="plan-card-modern-header">
                 <span class="plan-emoji" aria-hidden="true">
-                  @if(str_contains(strtolower($plan->name), 'hora'))⏰@elseif(str_contains(strtolower($plan->name), 'dia'))🌞@elseif(str_contains(strtolower($plan->name), 'semana'))📅@elseif(str_contains(strtolower($plan->name), 'mês') || str_contains(strtolower($plan->name), 'mensal'))🗓️@else💡@endif
+                  @if(str_contains(strtolower($plan->name), 'hora'))<i class="bi bi-clock" aria-hidden="true"></i>@elseif(str_contains(strtolower($plan->name), 'dia'))<i class="bi bi-sun" aria-hidden="true"></i>@elseif(str_contains(strtolower($plan->name), 'semana'))<i class="bi bi-calendar-event" aria-hidden="true"></i>@elseif(str_contains(strtolower($plan->name), 'mês') || str_contains(strtolower($plan->name), 'mensal'))<i class="bi bi-calendar3" aria-hidden="true"></i>@else<i class="bi bi-lightbulb" aria-hidden="true"></i>@endif
                 </span>
                 <h3 class="plan-title">{{ $plan->name }}</h3>
               </div>
@@ -261,7 +261,7 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <i class="bi bi-lightning" aria-hidden="true" style="font-size:12px"></i>
         Rápido e fácil
       </div>
       <h2>Como Funciona</h2>
@@ -298,7 +298,7 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <i class="bi bi-briefcase" aria-hidden="true" style="font-size:12px"></i>
         Parceiro de negócios
       </div>
       <h2>Agente Revendedor AngolaWiFi</h2>
@@ -331,12 +331,12 @@
     {{-- Destaque e CTA --}}
     <div class="reseller-cta-block">
       <div class="reseller-cta-text">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        <i class="bi bi-graph-up" aria-hidden="true" style="font-size:22px"></i>
         <p>Transforme um ponto de internet numa fonte de rendimento e gere receitas todos os dias, com uma plataforma que faz a gestão automática das vendas e dos seus ganhos.</p>
       </div>
       <a href="{{ route('reseller.apply') }}" class="reseller-cta-btn">
         Torne-se Revendedor
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:16px"></i>
       </a>
     </div>
   </div>
@@ -347,7 +347,7 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <i class="bi bi-people" aria-hidden="true" style="font-size:12px"></i>
         Para toda a família
       </div>
       <h2>Planos Familiares</h2>
@@ -369,7 +369,7 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        <i class="bi bi-building" aria-hidden="true" style="font-size:12px"></i>
         SLA dedicado
       </div>
       <h2>Planos Empresariais</h2>
@@ -391,7 +391,7 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+        <i class="bi bi-bank" aria-hidden="true" style="font-size:12px"></i>
         Sector público e privado
       </div>
       <h2>Planos Institucionais</h2>

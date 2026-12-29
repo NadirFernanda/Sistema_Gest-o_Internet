@@ -71,7 +71,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="icon">🚦</div>
+    <div class="icon" aria-hidden="true">429</div>
     <div class="badge">HTTP 429 — Demasiados Pedidos</div>
     <h1>Lentifique o ritmo</h1>
     <p>

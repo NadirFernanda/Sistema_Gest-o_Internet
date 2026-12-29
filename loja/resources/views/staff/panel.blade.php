@@ -234,14 +234,14 @@
 
         @if($suspended ?? false)
           <div class="st-alert error" style="margin-bottom:1rem;">
-            <span>🔒</span>
+            <span><i class="bi bi-lock" aria-hidden="true"></i></span>
             <div>A sua conta está <strong>suspensa</strong>. Contacte o seu Agente Revendedor.</div>
           </div>
         @endif
 
         @if($maintenance_blocked ?? false)
           <div class="st-alert error" style="margin-bottom:1rem;">
-            <span>🔒</span>
+            <span><i class="bi bi-lock" aria-hidden="true"></i></span>
             <div>
               <strong>Painel temporariamente indisponível.</strong><br>
               A taxa de manutenção mensal do Agente Revendedor não foi liquidada. Contacte o seu Agente Revendedor para regularizar a situação.
@@ -294,17 +294,17 @@
     {{-- Código vendido --}}
     @if(session('sold_code'))
       <div class="st-code-reveal">
-        <p>✅ Voucher distribuído com sucesso! Entregue este código ao cliente:</p>
+        <p><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Voucher distribuído com sucesso! Entregue este código ao cliente:</p>
         <div class="st-code-big" id="sold-code-text">{{ session('sold_code') }}</div>
-        <button class="st-code-copy-btn" onclick="navigator.clipboard.writeText('{{ session('sold_code') }}');this.textContent='✔ Copiado!'">
-          📋 Copiar código
+        <button class="st-code-copy-btn" onclick="navigator.clipboard.writeText('{{ session('sold_code') }}');this.textContent='<i class="bi bi-check-lg" aria-hidden="true"></i> Copiado!'">
+          <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar código
         </button>
       </div>
     @endif
 
     @if(session('sell_error'))
       <div class="st-alert error" style="margin-bottom:1rem;">
-        <span>⚠️</span>
+        <span><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
         <div>{{ session('sell_error') }}</div>
       </div>
     @endif
@@ -330,11 +330,11 @@
 
     {{-- Vender vouchers --}}
     <div class="st-panel">
-      <div class="st-panel-title">🏷️ Vender voucher ao cliente</div>
+      <div class="st-panel-title"><i class="bi bi-tag" aria-hidden="true"></i> Vender voucher ao cliente</div>
 
       @if($plans->isEmpty() || $availableByPlan->isEmpty())
         <div class="st-alert error">
-          <span>📭</span>
+          <span><i class="bi bi-envelope" aria-hidden="true"></i></span>
           <div><strong>Sem stock disponível.</strong> Contacte o Agente Revendedor para reabastecer.</div>
         </div>
       @else
@@ -349,7 +349,7 @@
                 <div style="font-size:.8rem;color:#64748b;">{{ $plan->validity_label }} · {{ $plan->speed_label }}</div>
               </div>
               <div class="st-plan-stock {{ $stock > 0 ? 'ok' : 'out' }}">
-                {{ $stock > 0 ? "✔ {$stock} disponíveis" : '✗ Sem stock' }}
+                {{ $stock > 0 ? "{$stock} disponíveis" : 'Sem stock' }}
               </div>
               @if($stock > 0)
                 <form action="{{ route('staff.sell') }}" method="POST">
@@ -371,7 +371,7 @@
     {{-- Histórico --}}
     @if($recentSales->isNotEmpty())
     <div class="st-panel" style="margin-bottom:0;">
-      <div class="st-panel-title">🕐 Histórico de vendas</div>
+      <div class="st-panel-title"><i class="bi bi-clock" aria-hidden="true"></i> Histórico de vendas</div>
       <div class="st-hist-wrap">
         <table class="st-hist-table">
           <thead>

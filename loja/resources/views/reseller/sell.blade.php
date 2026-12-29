@@ -191,10 +191,10 @@ html { scroll-behavior: smooth; }
 
   {{-- Flash messages --}}
   @if(session('status'))
-    <div class="sl-ok">&#10003; {{ session('status') }}</div>
+    <div class="sl-ok"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('status') }}</div>
   @endif
   @if(session('error'))
-    <div class="sl-err">&#10007; {{ session('error') }}</div>
+    <div class="sl-err"><i class="bi bi-x-lg" aria-hidden="true"></i> {{ session('error') }}</div>
   @endif
   @if($errors->any())
     <div class="sl-err">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
@@ -203,7 +203,7 @@ html { scroll-behavior: smooth; }
   {{-- Header --}}
   <div class="sl-topbar">
     <div>
-      <h1>&#127991; Vender ao Cliente Final</h1>
+      <h1><i class="bi bi-tag" aria-hidden="true"></i> Vender ao Cliente Final</h1>
       <p class="sl-sub">
         Escolha os planos e quantidades que o cliente pediu.<br>
         Após confirmar, o sistema entrega os vouchers automaticamente e gera o PDF para o cliente.
@@ -235,16 +235,16 @@ html { scroll-behavior: smooth; }
   @if($totalInStock === 0)
     @if($pendingPurchases->count() > 0)
       <div class="sl-info">
-        <strong>&#9203; Tem {{ $pendingPurchases->count() }} compra(s) pendente(s) de pagamento.</strong><br>
+        <strong><i class="bi bi-hourglass-split" aria-hidden="true"></i> Tem {{ $pendingPurchases->count() }} compra(s) pendente(s) de pagamento.</strong><br>
         Os vouchers estão reservados mas só ficam disponíveis para vender após confirmar o pagamento.
         <a href="{{ route('reseller.panel.resume.payment', $pendingPurchases->first()) }}"
            style="display:inline-block;margin-top:.5rem;padding:.4rem .9rem;background:#d97706;color:#fff;border-radius:6px;font-weight:700;text-decoration:none;font-size:.82rem;">
-          &#128179; Retomar pagamento &rarr;
+          <i class="bi bi-credit-card" aria-hidden="true"></i> Retomar pagamento &rarr;
         </a>
       </div>
     @endif
     <div class="sl-empty">
-      <div class="sl-empty-icon">&#128205;</div>
+      <div class="sl-empty-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
       <p class="sl-empty-title">Sem vouchers para vender</p>
       <p>Compre vouchers no <a href="{{ route('reseller.panel') }}" style="color:#3b82f6;font-weight:700;">painel principal</a> para começar a revender.</p>
     </div>
@@ -256,7 +256,7 @@ html { scroll-behavior: smooth; }
     {{-- LEFT: Catálogo de planos disponíveis --}}
     <div>
       <div class="sl-panel" id="plans">
-        <div class="sl-panel-title">&#128230; Planos disponíveis &mdash; escolha a quantidade</div>
+        <div class="sl-panel-title"><i class="bi bi-box-seam" aria-hidden="true"></i> Planos disponíveis &mdash; escolha a quantidade</div>
 
         {{-- Encomenda múltipla --}}
         <form action="{{ route('reseller.sell.cart.add.all') }}" method="POST"
@@ -276,7 +276,7 @@ html { scroll-behavior: smooth; }
           @endforeach
           <button type="submit"
                   style="padding:.45rem 1.1rem;background:var(--sl-yellow);color:#000;font-weight:700;font-size:.85rem;border:none;border-radius:7px;cursor:pointer;white-space:nowrap;align-self:flex-start;margin-top:1.1rem;">
-            &#128722; Adicionar tudo ao carrinho
+            <i class="bi bi-cart" aria-hidden="true"></i> Adicionar tudo ao carrinho
           </button>
         </form>
 
@@ -335,11 +335,11 @@ html { scroll-behavior: smooth; }
     {{-- BOTTOM: Carrinho de venda --}}
     <div class="sl-cart-sticky">
       <div class="sl-panel" id="cart">
-        <div class="sl-panel-title">&#128722; Carrinho do cliente</div>
+        <div class="sl-panel-title"><i class="bi bi-cart" aria-hidden="true"></i> Carrinho do cliente</div>
 
         @if(empty($sellItems))
           <div class="sl-cart-empty">
-            <div style="font-size:1.75rem;margin-bottom:.4rem;">&#128717;</div>
+            <div style="font-size:1.75rem;margin-bottom:.4rem;"><i class="bi bi-bag" aria-hidden="true"></i></div>
             <p>Adicione planos ao carrinho para iniciar a venda.</p>
           </div>
         @else
@@ -383,7 +383,7 @@ html { scroll-behavior: smooth; }
             </div>
 
             <button type="submit" class="sl-sell-btn">
-              &#10003; Confirmar venda &amp; gerar PDF
+              <i class="bi bi-check-lg" aria-hidden="true"></i> Confirmar venda &amp; gerar PDF
             </button>
           </form>
 
@@ -396,7 +396,7 @@ html { scroll-behavior: smooth; }
 
       {{-- Help tip --}}
       <div style="background:#f8fafc;border:1px solid var(--sl-border);border-radius:9px;padding:.9rem 1rem;font-size:.77rem;color:var(--sl-muted);line-height:1.6;">
-        <strong style="color:var(--sl-text);">&#128161; Como funciona</strong><br>
+        <strong style="color:var(--sl-text);"><i class="bi bi-lightbulb" aria-hidden="true"></i> Como funciona</strong><br>
         1. Escolha os planos e quantidades que o cliente pediu.<br>
         2. Preencha o nome/telefone (opcional).<br>
         3. Clique <em>Confirmar venda</em> &mdash; os vouchers são alocados automaticamente e o PDF é gerado para entregar ao cliente.<br>
@@ -409,7 +409,7 @@ html { scroll-behavior: smooth; }
   {{-- Recent sales: below the cart --}}
   @if($recentSales->count() > 0)
   <div class="sl-panel" style="margin-top:1.25rem;">
-    <div class="sl-panel-title">&#128203; Vendas recentes</div>
+    <div class="sl-panel-title"><i class="bi bi-clipboard" aria-hidden="true"></i> Vendas recentes</div>
     <div style="overflow-x:auto;">
       <table class="sl-recent-table">
         <thead>
@@ -447,13 +447,13 @@ html { scroll-behavior: smooth; }
   <div class="sl-sticky-bar">
     <div class="sl-sticky-bar-inner">
       <div class="sl-sticky-bar-info">
-        <span style="font-size:1.05rem;">&#128722;</span>
+        <span style="font-size:1.05rem;"><i class="bi bi-cart" aria-hidden="true"></i></span>
         <strong>{{ $cartQty }} {{ $cartQty === 1 ? 'item' : 'itens' }} no carrinho</strong>
         <span style="color:var(--sl-muted);">·</span>
         <strong style="color:var(--sl-yellow);">{{ number_format($sellTotal, 0, ',', '.') }} Kz</strong>
       </div>
       <div style="display:flex;gap:.5rem;">
-        <a href="#plans" class="sl-sticky-btn-continue">&#43; Continuar a adicionar</a>
+        <a href="#plans" class="sl-sticky-btn-continue"><i class="bi bi-plus-lg" aria-hidden="true"></i> Continuar a adicionar</a>
         <a href="#cart" class="sl-sticky-btn-cart">Ver carrinho &darr;</a>
       </div>
     </div>

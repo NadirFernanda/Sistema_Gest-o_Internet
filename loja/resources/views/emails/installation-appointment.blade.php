@@ -85,7 +85,7 @@
     </div>
 
     <div class="attach-note">
-      <span class="attach-icon">📄</span>
+      <span class="attach-icon"></span>
       <span>
         <strong style="color:#1a202c;display:block;margin-bottom:.2rem;">Contrato em anexo</strong>
         Este e-mail inclui em anexo o <strong>Contrato de Comodato de Equipamento com Serviço de Internet</strong>.

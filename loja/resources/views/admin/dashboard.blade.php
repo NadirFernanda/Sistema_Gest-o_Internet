@@ -264,24 +264,24 @@
   {{-- Alertas --}}
   @if($availableWifiCodes === 0)
     <div class="adm-alert warn">
-      <span class="adm-alert-icon">⚠️</span>
+      <span class="adm-alert-icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
       <div><strong>Sem stock de códigos WiFi</strong>Importe urgentemente novos códigos.</div>
     </div>
   @elseif($availableWifiCodes < 10)
     <div class="adm-alert warn">
-      <span class="adm-alert-icon">⚠️</span>
+      <span class="adm-alert-icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
       <div><strong>Stock baixo</strong>Apenas {{ $availableWifiCodes }} código(s) disponíveis. Importe mais.</div>
     </div>
   @endif
   @if($pendingFamilyRequests > 0)
     <div class="adm-alert warn">
-      <span class="adm-alert-icon">🏠</span>
+      <span class="adm-alert-icon"><i class="bi bi-house" aria-hidden="true"></i></span>
       <div><strong>{{ $pendingFamilyRequests }} pedido(s) de plano familiar</strong>aguardam confirmação.</div>
     </div>
   @endif
   @if($pendingAppointments > 0)
     <div class="adm-alert warn">
-      <span class="adm-alert-icon">🗓️</span>
+      <span class="adm-alert-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></span>
       <div>
         <strong>{{ $pendingAppointments }} pré-cadastro(s) de instalação</strong>aguardam contacto.
         <a href="{{ route('admin.appointments.index') }}" style="color:inherit;font-weight:800;text-decoration:underline;margin-left:.4rem;">Ver agora →</a>
@@ -290,7 +290,7 @@
   @endif
   @if(($openTickets ?? 0) > 0)
     <div class="adm-alert warn">
-      <span class="adm-alert-icon">🎫</span>
+      <span class="adm-alert-icon"><i class="bi bi-ticket" aria-hidden="true"></i></span>
       <div>
         <strong>{{ $openTickets }} ticket(s) de suporte aberto(s)</strong>aguardam resposta.
         <a href="{{ route('admin.tickets.index') }}" style="color:inherit;font-weight:800;text-decoration:underline;margin-left:.4rem;">Ver tickets →</a>
@@ -342,7 +342,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('recargas')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🔄</span>
+          <span class="adm-menu-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Recargas</span>
           @if($awaitingPayment > 0)
             <span class="adm-menu-badge" style="background:#fef3c7;color:#92400e;">{{ $awaitingPayment }} pendentes</span>
@@ -352,7 +352,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-recargas">
         <div class="adm-panel">
-          <div class="adm-panel-title">📋 Resumo de Autovenda</div>
+          <div class="adm-panel-title"><i class="bi bi-clipboard" aria-hidden="true"></i> Resumo de Autovenda</div>
           <div class="adm-stats-row">
             <div class="adm-stat-pill">Total: <strong>{{ $totalOrders }}</strong></div>
             <div class="adm-stat-pill" style="border-color:#86efac;">Pagas: <strong style="color:#16a34a;">{{ $paidOrders }}</strong></div>
@@ -366,7 +366,7 @@
         </div>
 
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">🕐 Últimas recargas</div>
+          <div class="adm-panel-title"><i class="bi bi-clock" aria-hidden="true"></i> Últimas recargas</div>
           <div class="adm-tbl-wrap">
             <table class="adm-tbl">
               <thead>
@@ -409,7 +409,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('wifi')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">📶</span>
+          <span class="adm-menu-icon"><i class="bi bi-wifi" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Códigos WiFi</span>
           @if($availableWifiCodes === 0)
             <span class="adm-menu-badge" style="background:#fee2e2;color:#b91c1c;">sem stock</span>
@@ -421,7 +421,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-wifi" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">📦 Stock por Plano</div>
+          <div class="adm-panel-title"><i class="bi bi-box-seam" aria-hidden="true"></i> Stock por Plano</div>
           <div class="adm-bars">
             @foreach(['diario','semanal','mensal'] as $pid)
               @php $n = $wifiCodesByPlan[$pid] ?? 0; $pct = min(100, $maxPlan > 0 ? round($n / $maxPlan * 100) : 0); @endphp
@@ -447,7 +447,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('revendedores')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🤝</span>
+          <span class="adm-menu-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Revendedores</span>
           @if($pendingResellers > 0)
             <span class="adm-menu-badge" style="background:#fef3c7;color:#92400e;">{{ $pendingResellers }} pendentes</span>
@@ -459,7 +459,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-revendedores" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">👥 Candidaturas</div>
+          <div class="adm-panel-title"><i class="bi bi-people" aria-hidden="true"></i> Candidaturas</div>
           <div class="adm-stats-row">
             <div class="adm-stat-pill">Total: <strong>{{ $totalResellers }}</strong></div>
             @if($pendingResellers > 0)
@@ -468,10 +468,10 @@
           </div>
           <div class="adm-actions">
             <a href="{{ route('admin.resellers.index') }}" class="adm-btn primary">Ver candidaturas →</a>
-            <a href="{{ route('admin.resellers.history') }}" class="adm-btn" style="background:#f0fdf4;border-color:#86efac;color:#15803d;">📊 Compras vs Vendas</a>
+            <a href="{{ route('admin.resellers.history') }}" class="adm-btn" style="background:#f0fdf4;border-color:#86efac;color:#15803d;"><i class="bi bi-bar-chart" aria-hidden="true"></i> Compras vs Vendas</a>
             <a href="{{ route('admin.resellers.purchases.index') }}" class="adm-btn">Compras em Bloco</a>
-            <a href="{{ route('admin.manual_voucher_sale.create') }}" class="adm-btn purple">🛒 Venda Manual</a>
-            <a href="{{ route('admin.network-settings.index') }}" class="adm-btn" style="background:#fff7ed;border-color:#fed7aa;color:#c2410c;">⚙️ Percentagens da Rede</a>
+            <a href="{{ route('admin.manual_voucher_sale.create') }}" class="adm-btn purple"><i class="bi bi-cart" aria-hidden="true"></i> Venda Manual</a>
+            <a href="{{ route('admin.network-settings.index') }}" class="adm-btn" style="background:#fff7ed;border-color:#fed7aa;color:#c2410c;"><i class="bi bi-gear" aria-hidden="true"></i> Percentagens da Rede</a>
           </div>
         </div>
       </div>
@@ -481,7 +481,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('agendamentos')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🗓️</span>
+          <span class="adm-menu-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Agendamentos</span>
           @if($pendingAppointments > 0)
             <span class="adm-menu-badge" style="background:#fef3c7;color:#92400e;">{{ $pendingAppointments }} por contactar</span>
@@ -493,7 +493,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-agendamentos" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">📋 Pré-Cadastros / Instalações</div>
+          <div class="adm-panel-title"><i class="bi bi-clipboard" aria-hidden="true"></i> Pré-Cadastros / Instalações</div>
           <div class="adm-stats-row">
             <div class="adm-stat-pill">Total: <strong>{{ $totalAppointments }}</strong></div>
             @if($pendingAppointments > 0)
@@ -512,7 +512,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('encomendas')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">📦</span>
+          <span class="adm-menu-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Encomendas</span>
           @if($newEquipOrders > 0)
             <span class="adm-menu-badge" style="background:#fef3c7;color:#92400e;">{{ $newEquipOrders }} novas</span>
@@ -522,7 +522,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-encomendas" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">🖥️ Equipamentos</div>
+          <div class="adm-panel-title"><i class="bi bi-display" aria-hidden="true"></i> Equipamentos</div>
           <div class="adm-stats-row">
             <div class="adm-stat-pill">Produtos: <strong>{{ $totalProducts }}</strong></div>
             <div class="adm-stat-pill">Encomendas: <strong>{{ $totalEquipOrders }}</strong></div>
@@ -542,14 +542,14 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('catalogo')" aria-expanded="false" aria-controls="adm-body-catalogo">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🛍️</span>
+          <span class="adm-menu-icon"><i class="bi bi-bag" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Catálogo</span>
         </span>
         <span class="adm-menu-chevron" id="adm-chev-catalogo">›</span>
       </button>
       <div class="adm-menu-body" id="adm-body-catalogo" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">📦 Produtos e equipamentos</div>
+          <div class="adm-panel-title"><i class="bi bi-box-seam" aria-hidden="true"></i> Produtos e equipamentos</div>
           <div class="adm-actions">
             <a href="{{ route('admin.equipment.products.index') }}" class="adm-btn primary">Gerir catálogo →</a>
             <a href="{{ route('admin.equipment.products.create') }}" class="adm-btn">Adicionar produto</a>
@@ -561,14 +561,14 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('anuncios')" aria-expanded="false" aria-controls="adm-body-anuncios">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">📣</span>
+          <span class="adm-menu-icon"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Anúncios</span>
         </span>
         <span class="adm-menu-chevron" id="adm-chev-anuncios">›</span>
       </button>
       <div class="adm-menu-body" id="adm-body-anuncios" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">📣 Campanhas e publicidade</div>
+          <div class="adm-panel-title"><i class="bi bi-megaphone" aria-hidden="true"></i> Campanhas e publicidade</div>
           <div class="adm-actions">
             <a href="{{ route('admin.ads.index') }}" class="adm-btn primary">Gerir anúncios →</a>
             <a href="{{ route('admin.ads.create') }}" class="adm-btn">Criar anúncio</a>
@@ -580,14 +580,14 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('carrossel')" aria-expanded="false" aria-controls="adm-body-carrossel">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🖼️</span>
+          <span class="adm-menu-icon"><i class="bi bi-image" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Carrossel</span>
         </span>
         <span class="adm-menu-chevron" id="adm-chev-carrossel">›</span>
       </button>
       <div class="adm-menu-body" id="adm-body-carrossel" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">🖼️ Destaques da página inicial</div>
+          <div class="adm-panel-title"><i class="bi bi-image" aria-hidden="true"></i> Destaques da página inicial</div>
           <div class="adm-actions">
             <a href="{{ route('admin.hero-slides.index') }}" class="adm-btn primary">Gerir carrossel →</a>
             <a href="{{ route('admin.hero-slides.create') }}" class="adm-btn">Adicionar slide</a>
@@ -600,7 +600,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('planos')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🏠</span>
+          <span class="adm-menu-icon"><i class="bi bi-house" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Planos Familiares / Empresariais</span>
           @if($pendingFamilyRequests > 0)
             <span class="adm-menu-badge" style="background:#fef3c7;color:#92400e;">{{ $pendingFamilyRequests }} pendentes</span>
@@ -612,7 +612,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-planos" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">📋 Pedidos de Planos</div>
+          <div class="adm-panel-title"><i class="bi bi-clipboard" aria-hidden="true"></i> Pedidos de Planos</div>
           @if($pendingFamilyRequests > 0)
             <p style="font-size:.9rem;color:#374151;margin:0 0 .75rem;">
               Existem <strong style="color:#d97706;">{{ $pendingFamilyRequests }} pedido(s)</strong> aguardam activação no Sistema de Gestão.
@@ -631,7 +631,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('tickets')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🎫</span>
+          <span class="adm-menu-icon"><i class="bi bi-ticket" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Tickets de Suporte</span>
           @if(($openTickets ?? 0) > 0)
             <span class="adm-menu-badge" style="background:#fee2e2;color:#b91c1c;">{{ $openTickets }} abertos</span>
@@ -643,7 +643,7 @@
       </button>
       <div class="adm-menu-body" id="adm-body-tickets" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">💬 Suporte ao Cliente</div>
+          <div class="adm-panel-title"><i class="bi bi-chat-dots" aria-hidden="true"></i> Suporte ao Cliente</div>
           @if(($openTickets ?? 0) > 0)
             <p style="font-size:.9rem;color:#374151;margin:0 0 .75rem;">
               <strong style="color:#dc2626;">{{ $openTickets }} ticket(s) aberto(s)</strong> aguardam resposta da equipa.
@@ -662,7 +662,7 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('estatisticas')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">📈</span>
+          <span class="adm-menu-icon"><i class="bi bi-graph-up" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Estatísticas do Site</span>
           <span class="adm-menu-badge" style="background:#dbeafe;color:#1d4ed8;" id="adm-stat-badge">A carregar…</span>
         </span>
@@ -672,7 +672,7 @@
 
         {{-- Totais --}}
         <div class="adm-panel">
-          <div class="adm-panel-title">🕐 Acessos</div>
+          <div class="adm-panel-title"><i class="bi bi-clock" aria-hidden="true"></i> Acessos</div>
           <div class="adm-stats-row">
             <div class="adm-stat-pill">Agora: <strong id="as-now">—</strong></div>
             <div class="adm-stat-pill">Hoje: <strong id="as-today">—</strong></div>
@@ -685,13 +685,13 @@
 
         {{-- Países em tempo real --}}
         <div class="adm-panel">
-          <div class="adm-panel-title">🌍 Agora — por país</div>
+          <div class="adm-panel-title"><i class="bi bi-globe" aria-hidden="true"></i> Agora — por país</div>
           <div id="as-live-countries" style="font-size:.85rem;color:#9aa5b4;">A carregar…</div>
         </div>
 
         {{-- Países histórico --}}
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">🗺️ Histórico — por país</div>
+          <div class="adm-panel-title"><i class="bi bi-map" aria-hidden="true"></i> Histórico — por país</div>
           <div id="as-hist-countries" style="font-size:.85rem;color:#9aa5b4;">A carregar…</div>
         </div>
 
@@ -702,21 +702,21 @@
     <div class="adm-menu-item">
       <button class="adm-menu-btn" onclick="admToggle('ferramentas')">
         <span class="adm-menu-btn-left">
-          <span class="adm-menu-icon">🔧</span>
+          <span class="adm-menu-icon"><i class="bi bi-wrench" aria-hidden="true"></i></span>
           <span class="adm-menu-label">Ferramentas & Relatórios</span>
         </span>
         <span class="adm-menu-chevron" id="adm-chev-ferramentas">›</span>
       </button>
       <div class="adm-menu-body" id="adm-body-ferramentas" style="display:none;">
         <div class="adm-panel" style="margin-bottom:0;">
-          <div class="adm-panel-title">⚙️ Gestão avançada</div>
+          <div class="adm-panel-title"><i class="bi bi-gear" aria-hidden="true"></i> Gestão avançada</div>
           <div class="adm-actions">
-            <a href="{{ route('admin.reports') }}" class="adm-btn primary">📈 Relatórios →</a>
-            <a href="{{ route('admin.reconciliation.gpo') }}" class="adm-btn">💳 Reconciliação GPO</a>
-            <a href="{{ route('admin.site_stats.index') }}" class="adm-btn">📊 Estatísticas da Página</a>
-            <a href="{{ route('admin.purchase-help-video.index') }}" class="adm-btn">🎬 Vídeo de Ajuda da Compra</a>
-            <a href="{{ route('admin.manual_voucher_sale.create') }}" class="adm-btn purple">🛒 Venda Manual de Vouchers</a>
-            <a href="{{ route('admin.activity.index') }}" class="adm-btn">🕐 Actividade</a>
+            <a href="{{ route('admin.reports') }}" class="adm-btn primary"><i class="bi bi-graph-up" aria-hidden="true"></i> Relatórios →</a>
+            <a href="{{ route('admin.reconciliation.gpo') }}" class="adm-btn"><i class="bi bi-credit-card" aria-hidden="true"></i> Reconciliação GPO</a>
+            <a href="{{ route('admin.site_stats.index') }}" class="adm-btn"><i class="bi bi-bar-chart" aria-hidden="true"></i> Estatísticas da Página</a>
+            <a href="{{ route('admin.purchase-help-video.index') }}" class="adm-btn"><i class="bi bi-camera-reels" aria-hidden="true"></i> Vídeo de Ajuda da Compra</a>
+            <a href="{{ route('admin.manual_voucher_sale.create') }}" class="adm-btn purple"><i class="bi bi-cart" aria-hidden="true"></i> Venda Manual de Vouchers</a>
+            <a href="{{ route('admin.activity.index') }}" class="adm-btn"><i class="bi bi-clock" aria-hidden="true"></i> Actividade</a>
           </div>
         </div>
       </div>

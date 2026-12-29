@@ -108,10 +108,10 @@
 
   {{-- Flash --}}
   @if(session('status'))
-    <div class="sp-ok">&#10003; {{ session('status') }}</div>
+    <div class="sp-ok"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('status') }}</div>
   @endif
   @if(session('error'))
-    <div class="sp-err">&#10007; {{ session('error') }}</div>
+    <div class="sp-err"><i class="bi bi-x-lg" aria-hidden="true"></i> {{ session('error') }}</div>
   @endif
   @if($errors->any())
     <div class="sp-err">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
@@ -120,7 +120,7 @@
   {{-- Header --}}
   <div class="sp-topbar">
     <div>
-      <h1>📦 Meus Vouchers &mdash; Compra #{{ $purchase->id }}</h1>
+      <h1><i class="bi bi-box-seam" aria-hidden="true"></i> Meus Vouchers &mdash; Compra #{{ $purchase->id }}</h1>
       <p class="sp-sub">
         Plano: <strong>{{ $purchase->plan_name ?? $purchase->plan_slug }}</strong>
         &middot; {{ optional($purchase->created_at)->format('d/m/Y H:i') }}
@@ -163,17 +163,17 @@
   <div class="sp-dl-bar">
     <span class="sp-dl-title">Exportar:</span>
     <a href="{{ route('reseller.panel.purchase.vouchers', $purchase) }}" class="sp-btn sp-btn-outline sp-btn-sm">
-      ⬇ CSV (todos)
+      <i class="bi bi-download" aria-hidden="true"></i> CSV (todos)
     </a>
     <a href="{{ route('reseller.panel.purchase.pdf', $purchase) }}" class="sp-btn sp-btn-outline sp-btn-sm" style="border-color:#fecaca;color:#b91c1c;">
-      📄 PDF
+      <i class="bi bi-file-earmark" aria-hidden="true"></i> PDF
     </a>
     <a href="{{ route('reseller.panel.purchase.codes', ['purchase' => $purchase->id, 'filter' => 'stock']) }}"
        class="sp-btn sp-btn-outline sp-btn-sm">
-      ⬇ Só por vender (CSV)
+      <i class="bi bi-download" aria-hidden="true"></i> Só por vender (CSV)
     </a>
     <button onclick="shareAllWhatsApp()" class="sp-btn sp-btn-sm" style="background:#25d366;color:#fff;border:none;cursor:pointer;">
-      📲 Partilhar por WhatsApp
+      <i class="bi bi-phone" aria-hidden="true"></i> Partilhar por WhatsApp
     </button>
   </div>
 
@@ -216,13 +216,13 @@
               <td class="dim">{{ $loop->iteration }}</td>
               <td>
                 <span class="mono" id="code-{{ $code->id }}">{{ $code->code }}</span>
-                <button class="sp-copy-btn" onclick="copyCode('{{ $code->code }}', this)" title="Copiar">&#128203;</button>
+                <button class="sp-copy-btn" onclick="copyCode('{{ $code->code }}', this)" title="Copiar"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
               </td>
               <td>
                 @if($code->reseller_distributed_at)
-                  <span class="badge badge-sold">&#10003; Vendido</span>
+                  <span class="badge badge-sold"><i class="bi bi-check-lg" aria-hidden="true"></i> Vendido</span>
                 @else
-                  <span class="badge badge-stock">&#128230; Em stock</span>
+                  <span class="badge badge-stock"><i class="bi bi-box-seam" aria-hidden="true"></i> Em stock</span>
                 @endif
               </td>
               <td>
@@ -245,13 +245,13 @@
                            placeholder="Nome/telefone do cliente (opcional)"
                            maxlength="200" autocomplete="off">
                     <button type="submit" class="sp-btn sp-btn-sm sp-btn-green">
-                      ✔ Marcar vendido
+                      <i class="bi bi-check-lg" aria-hidden="true"></i> Marcar vendido
                     </button>
                     <button type="button"
                             onclick="shareVoucherWhatsApp('{{ $code->code }}', '{{ $purchase->plan_name }}', '{{ $purchase->plan_slug }}')"
                             class="sp-btn sp-btn-sm" style="background:#25d366;color:#fff;border:none;cursor:pointer;"
                             title="Enviar por WhatsApp">
-                      📲
+                      <i class="bi bi-phone" aria-hidden="true"></i>
                     </button>
                   </form>
                 @else
@@ -260,7 +260,7 @@
                         onsubmit="return confirm('Cancelar a marcação deste voucher como vendido?')">
                     @csrf
                     <button type="submit" class="sp-btn sp-btn-sm sp-btn-ghost">
-                      ↩ Cancelar
+                      <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Cancelar
                     </button>
                   </form>
                 @endif
@@ -287,7 +287,7 @@
 function copyCode(code, btn) {
   navigator.clipboard.writeText(code).then(function() {
     var orig = btn.innerHTML;
-    btn.innerHTML = '&#10003;';
+    btn.innerHTML = '<i class="bi bi-check-lg" aria-hidden="true"></i>';
     btn.style.color = '#16a34a';
     setTimeout(function(){ btn.innerHTML = orig; btn.style.color = ''; }, 1500);
   }).catch(function(){
@@ -305,12 +305,12 @@ function copyCode(code, btn) {
 function shareVoucherWhatsApp(code, planName, planSlug) {
   var validityMap = { 'diario': '24 horas', 'semanal': '7 dias', 'mensal': '30 dias' };
   var validity = validityMap[planSlug] || planName;
-  var msg = '🌐 *AngolaWiFi — Voucher WiFi*\n\n'
-          + '📌 Plano: *' + planName + '*\n'
-          + '⏱️ Validade: ' + validity + '\n'
-          + '🔑 Código: *' + code + '*\n\n'
+  var msg = '*AngolaWiFi — Voucher WiFi*\n\n'
+          + 'Plano: *' + planName + '*\n'
+          + 'Validade: ' + validity + '\n'
+          + 'Código: *' + code + '*\n\n'
           + 'Para activar, ligue-se à rede AngolaWiFi e insira este código no portal de autenticação.\n\n'
-          + '💬 Dúvidas? Contacte o seu revendedor.';
+          + 'Dúvidas? Contacte o seu revendedor.';
   var url = 'https://wa.me/?text=' + encodeURIComponent(msg);
   window.open(url, '_blank', 'noopener,noreferrer');
 }
@@ -337,16 +337,16 @@ function shareAllWhatsApp() {
   var validityMap = { 'diario': '24 horas', 'semanal': '7 dias', 'mensal': '30 dias' };
   var validity = validityMap[planSlug] || planName;
 
-  var msg = '🌐 *AngolaWiFi — Vouchers WiFi*\n'
-          + '📌 Plano: *' + planName + '* (' + validity + ')\n'
-          + '📦 Quantidade: ' + codes.length + ' voucher(s)\n\n';
+  var msg = '*AngolaWiFi — Vouchers WiFi*\n'
+          + 'Plano: *' + planName + '* (' + validity + ')\n'
+          + 'Quantidade: ' + codes.length + ' voucher(s)\n\n';
 
   codes.forEach(function(c, i) {
-    msg += (i + 1) + '. 🔑 *' + c + '*\n';
+    msg += (i + 1) + '. *' + c + '*\n';
   });
 
   msg += '\nPara activar, ligue-se à rede AngolaWiFi e insira o código no portal.\n'
-       + '💬 Dúvidas? Contacte o seu revendedor.';
+       + 'Dúvidas? Contacte o seu revendedor.';
 
   var url = 'https://wa.me/?text=' + encodeURIComponent(msg);
   window.open(url, '_blank', 'noopener,noreferrer');

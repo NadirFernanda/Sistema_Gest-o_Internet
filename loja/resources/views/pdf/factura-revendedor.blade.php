@@ -196,7 +196,7 @@
 
   {{-- PAYMENT CONFIRMATION --}}
   <div class="payment-box">
-    &#10003; <strong>Pagamento recebido</strong> em {{ $paidAt }} via {{ $paymentMethodLabel }}.
+    <strong>Pagamento recebido</strong> em {{ $paidAt }} via {{ $paymentMethodLabel }}.
     @if($purchase->payment_reference) Ref: <strong>{{ $purchase->payment_reference }}</strong>.@endif
     {{ $purchases->sum('codes_count') }} voucher(s) transferido(s) para a conta do agente.
   </div>

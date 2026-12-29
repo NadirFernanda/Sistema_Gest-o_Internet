@@ -17,11 +17,11 @@
             <div class="det-header__info">
                 <h2>{{ $cliente->nome }}</h2>
                 <div class="det-header__meta">
-                    <span>🏢 {{ $cliente->mikrotikSite?->nome ?? '—' }}</span>
-                    <span>🖧 Username: <code>{{ $plano->mikrotik_username ?? 'Não sincronizado' }}</code></span>
-                    <span>📋 Plano: {{ $plano->nome ?? '—' }}</span>
+                    <span><i class="bi bi-building" aria-hidden="true"></i> {{ $cliente->mikrotikSite?->nome ?? '—' }}</span>
+                    <span><i class="bi bi-hdd-network" aria-hidden="true"></i> Username: <code>{{ $plano->mikrotik_username ?? 'Não sincronizado' }}</code></span>
+                    <span><i class="bi bi-clipboard" aria-hidden="true"></i> Plano: {{ $plano->nome ?? '—' }}</span>
                     @if($plano->proxima_renovacao)
-                    <span>📅 Renova em: {{ \Carbon\Carbon::parse($plano->proxima_renovacao)->format('d/m/Y') }}</span>
+                    <span><i class="bi bi-calendar-event" aria-hidden="true"></i> Renova em: {{ \Carbon\Carbon::parse($plano->proxima_renovacao)->format('d/m/Y') }}</span>
                     @endif
                 </div>
             </div>
@@ -55,10 +55,10 @@
 
         {{-- ── Configuração PPPoE Username ── --}}
         <div class="det-card" @if(!$plano->mikrotik_username) style="border:2px solid #f5a62355;" @endif>
-            <div class="det-card__title">⚙ Configuração PPPoE Username</div>
+            <div class="det-card__title"><i class="bi bi-gear" aria-hidden="true"></i> Configuração PPPoE Username</div>
             @if(!$plano->mikrotik_username)
             <div style="background:#fff8ec;border:1.5px solid #f5a623;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:0.85rem;color:#7a5200;">
-                ⚠ Este plano <strong>não tem username PPPoE associado</strong>. O sistema não consegue suspender/activar este cliente no router. Selecione o username correcto abaixo.
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Este plano <strong>não tem username PPPoE associado</strong>. O sistema não consegue suspender/activar este cliente no router. Selecione o username correcto abaixo.
             </div>
             @endif
             <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
@@ -161,9 +161,9 @@
         @if($diagProblema)
         <div class="det-diag det-diag--{{ $diagTipo }}">
             <div class="det-diag__icon">
-                @if($diagTipo === 'critico') ⛔
-                @elseif($diagTipo === 'aviso') ⚠
-                @else ℹ
+                @if($diagTipo === 'critico') <i class="bi bi-stop-circle" aria-hidden="true"></i>
+                @elseif($diagTipo === 'aviso') <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                @else <i class="bi bi-info-circle" aria-hidden="true"></i>
                 @endif
             </div>
             <div class="det-diag__body">
@@ -310,7 +310,7 @@
             $dropsNocturno= collect($scheduledDrops)->where('tipo', 'nocturno')->first();
         @endphp
         <div id="schedulerBanner" style="margin-bottom:14px;padding:13px 16px;background:#fff8ec;border:1.5px solid #f5a623;border-radius:12px;display:flex;gap:12px;align-items:flex-start;">
-            <span style="font-size:1.3rem;flex-shrink:0;">🕐</span>
+            <span style="font-size:1.3rem;flex-shrink:0;"><i class="bi bi-clock" aria-hidden="true"></i></span>
             <div style="flex:1;font-size:.9rem;color:#7a5200;">
                 @if(!empty($dropsFixos))
                     <strong style="color:#b36b00;">Padrão de queda em horário fixo detectado</strong><br>
@@ -414,7 +414,7 @@
                         </td>
                         <td>
                             @if($day['drops'] > 0)
-                                <span style="color:#dc3545; font-weight:700;">{{ $day['drops'] }} ✕</span>
+                                <span style="color:#dc3545; font-weight:700;">{{ $day['drops'] }} <i class="bi bi-x-lg" aria-hidden="true"></i></span>
                             @else
                                 <span style="color:#28a745;">—</span>
                             @endif
@@ -484,14 +484,14 @@
                             </td>
                             <td>
                                 @if($evento->event_type === 'online')
-                                    <span class="ev-badge ev-online">✓ Online</span>
+                                    <span class="ev-badge ev-online"><i class="bi bi-check-lg" aria-hidden="true"></i> Online</span>
                                 @else
-                                    <span class="ev-badge ev-offline">✕ Offline</span>
+                                    <span class="ev-badge ev-offline"><i class="bi bi-x-lg" aria-hidden="true"></i> Offline</span>
                                 @endif
                             </td>
                             <td>
                                 @if($evento->event_type === 'offline' && !$evento->duration_seconds)
-                                    <span style="color:#e05a4f; font-size:0.79rem; font-weight:700;">⏳ Em andamento</span>
+                                    <span style="color:#e05a4f; font-size:0.79rem; font-weight:700;"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Em andamento</span>
                                 @elseif($evento->duration_seconds)
                                     <span style="font-weight:600; color:{{ $evento->event_type === 'offline' ? '#c0392b' : '#2563eb' }};">
                                         {{ $evento->getReadableDuration() }}
@@ -515,18 +515,18 @@
                         <div class="tl-body">
                             @if($ev->event_type === 'online')
                                 <div class="tl-event tl-event--online">
-                                    ✓ Voltou Online
+                                    <i class="bi bi-check-lg" aria-hidden="true"></i> Voltou Online
                                     @if($ev->duration_seconds)
                                         <span style="font-weight:400; font-size:0.8rem;"> — Após {{ $ev->getReadableDuration() }} offline</span>
                                     @endif
                                 </div>
                             @else
                                 <div class="tl-event tl-event--offline">
-                                    ✕ Saiu Offline{{ $ev->disconnect_reason ? ' — ' . $ev->disconnect_reason : '' }}
+                                    <i class="bi bi-x-lg" aria-hidden="true"></i> Saiu Offline{{ $ev->disconnect_reason ? ' — ' . $ev->disconnect_reason : '' }}
                                     @if($ev->duration_seconds)
                                         <span style="font-weight:400; font-size:0.8rem;"> — Durou {{ $ev->getReadableDuration() }}</span>
                                     @elseif(!$ev->duration_seconds)
-                                        <span style="font-weight:400; font-size:0.8rem; opacity:.75;"> — ⏳ Em andamento</span>
+                                        <span style="font-weight:400; font-size:0.8rem; opacity:.75;"> — <i class="bi bi-hourglass-split" aria-hidden="true"></i> Em andamento</span>
                                     @endif
                                 </div>
                             @endif
@@ -713,7 +713,7 @@ function guardarUsername() {
     .then(data => {
         if (data.success) {
             msg.style.color = '#2a8a55';
-            msg.textContent = '✓ Guardado e sincronizado! Username: ' + data.mikrotik_username;
+            msg.textContent = 'Guardado e sincronizado! Username: ' + data.mikrotik_username;
             setTimeout(() => location.reload(), 1500);
         } else {
             msg.style.color = '#c0392b';
@@ -736,7 +736,7 @@ function carregarSecrets() {
     .then(({ ok, data: secrets }) => {
         if (!ok || !Array.isArray(secrets)) {
             const msg = (typeof secrets === 'object' && secrets.error) ? secrets.error : 'Resposta inválida do servidor.';
-            list.textContent = '⚠ ' + msg;
+            list.textContent = msg;
             return;
         }
         if (secrets.length === 0) {
@@ -751,7 +751,9 @@ function carregarSecrets() {
                 background:${isDisabled ? '#fff5f5' : '#f0fff4'};color:${isDisabled ? '#721c24' : '#155724'};
                 font-size:0.8rem;font-weight:600;cursor:pointer;`;
             btn.title = `Profile: ${s.profile || '—'} | ${s.comment || ''}`;
-            btn.textContent = s.name + (isDisabled ? ' 🔒' : ' ✓');
+            btn.innerHTML = esc(s.name) + (isDisabled
+                ? ' <i class="bi bi-lock" aria-hidden="true"></i>'
+                : ' <i class="bi bi-check-lg" aria-hidden="true"></i>');
             btn.onclick = () => {
                 document.getElementById('inputMikrotikUsername').value = s.name;
                 document.querySelectorAll('#secretsList button').forEach(b => b.style.outline='');

@@ -74,19 +74,19 @@
 
   @if(($paidWithoutCode ?? 0) > 0)
     <div class="ap-err" style="margin-bottom:1rem;">
-      <strong>⚠️ {{ $paidWithoutCode }} ordem(ns) PAGA(s) SEM CÓDIGO WiFi</strong> — stock estava esgotado no momento do pagamento. O cliente pagou mas não recebeu código.
+      <strong><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ $paidWithoutCode }} ordem(ns) PAGA(s) SEM CÓDIGO WiFi</strong> — stock estava esgotado no momento do pagamento. O cliente pagou mas não recebeu código.
       <br><small>Filtre por estado <strong>Pago</strong> e verifique as entradas com campo "Código WiFi" vazio. Entregue manualmente ou reembolse.</small>
     </div>
   @endif
   @if(($paidWithoutBonus ?? 0) > 0)
     <div class="ap-err" style="margin-bottom:1rem;">
-      <strong>⚠️ {{ $paidWithoutBonus }} ordem(ns) paga(s) com bónus promocional ainda sem código</strong>
+      <strong><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ $paidWithoutBonus }} ordem(ns) paga(s) com bónus promocional ainda sem código</strong>
       <br><small>Verifique o stock do plano de bónus e contacte o cliente para completar a entrega.</small>
     </div>
   @endif
   @if(($failedAutomaticDelivery ?? 0) > 0)
     <div class="ap-err" style="margin-bottom:1rem;">
-      <strong>⚠️ {{ $failedAutomaticDelivery }} ordem(ns) paga(s) com reenvio automático esgotado</strong>
+      <strong><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ $failedAutomaticDelivery }} ordem(ns) paga(s) com reenvio automático esgotado</strong>
       <br><small>O voucher foi atribuído, mas pelo menos um canal de envio não confirmou aceitação após cinco tentativas. Verifique os contactos e entregue o código ao cliente.</small>
     </div>
   @endif
@@ -157,7 +157,7 @@
   <div class="ap-actions">
     <a href="{{ route('admin.autovenda.export', request()->only(['q','status','date_from','date_to'])) }}"
        class="ap-btn ap-btn-export ap-btn-sm">
-      &#8595; Exportar CSV (Pago)
+      <i class="bi bi-download" aria-hidden="true"></i> Exportar CSV (Pago)
     </a>
   </div>
 

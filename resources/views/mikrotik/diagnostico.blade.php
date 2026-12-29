@@ -13,7 +13,7 @@
             <h1>Diagnóstico PPPoE — Associação de Usernames</h1>
             <p>Clientes sem username configurado não podem ser suspensos/reactivados automaticamente.</p>
         </div>
-        <a href="{{ route('mikrotik.index') }}" class="btn btn-ghost back-link">&#8592; Voltar ao MikroTik</a>
+        <a href="{{ route('mikrotik.index') }}" class="btn btn-ghost back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao MikroTik</a>
     </div>
 
     @php $bulkUrl = route('mikrotik.diagnostico.bulk-fix') @endphp
@@ -38,14 +38,14 @@
             <div class="site-banner__stats">
                 <span class="stat-pill sp-total">{{ $totalPlanos }} planos</span>
                 @if($nSemUser > 0)
-                    <span class="stat-pill sp-warn">&#9888; {{ $nSemUser }} sem username</span>
+                    <span class="stat-pill sp-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ $nSemUser }} sem username</span>
                 @else
-                    <span class="stat-pill sp-ok">&#10003; Todos com username</span>
+                    <span class="stat-pill sp-ok"><i class="bi bi-check-lg" aria-hidden="true"></i> Todos com username</span>
                 @endif
                 <button class="btn btn-primary btn-check-router"
                         onclick="verificarRouter({{ $site->id }}, '{{ $routerUrl }}')"
                         id="btn-router-{{ $site->id }}">
-                    &#128268; Verificar no router
+                    <i class="bi bi-plug" aria-hidden="true"></i> Verificar no router
                 </button>
             </div>
         </div>
@@ -114,13 +114,13 @@
                     <span class="bulk-count" id="bulk-count-sem-{{ $site->id }}">0 seleccionados</span>
                         <button class="btn btn-primary btn-bulk-fix" id="btn-bulk-sem-{{ $site->id }}"
                             onclick="corrigirSeleccionados('sem', {{ $site->id }}, '{{ $bulkUrl }}')">
-                        &#10003; Corrigir seleccionados
+                        <i class="bi bi-check-lg" aria-hidden="true"></i> Corrigir seleccionados
                     </button>
                 </div>
                 <span class="bulk-result" id="bulk-result-sem-{{ $site->id }}"></span>
             </div>
             @else
-            <div class="empty-note">&#10003; Nenhum plano sem username neste site.</div>
+            <div class="empty-note"><i class="bi bi-check-lg" aria-hidden="true"></i> Nenhum plano sem username neste site.</div>
             @endif
         </div>
 
@@ -162,7 +162,7 @@
                         <span class="bulk-count" id="bulk-count-inv-{{ $site->id }}">0 seleccionados</span>
                         <button class="btn btn-primary btn-bulk-fix" id="btn-bulk-inv-{{ $site->id }}"
                                 onclick="corrigirSeleccionados('inv', {{ $site->id }}, '{{ $bulkUrl }}')">
-                            &#10003; Corrigir seleccionados
+                            <i class="bi bi-check-lg" aria-hidden="true"></i> Corrigir seleccionados
                         </button>
                     </div>
                     <span class="bulk-result" id="bulk-result-inv-{{ $site->id }}"></span>
@@ -206,7 +206,7 @@
         @if(!empty($simultaneos))
         <div style="background:#fdecea;border:1.5px solid #e05a4f;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
             <div style="font-weight:800;font-size:.97rem;color:#922b21;margin-bottom:10px;">
-                🔴 Quedas simultâneas detectadas — causa no router do ISP
+                <i class="bi bi-circle-fill" aria-hidden="true"></i> Quedas simultâneas detectadas — causa no router do ISP
             </div>
             <p style="font-size:.88rem;color:#7a1c1c;margin:0 0 12px;">
                 Múltiplos clientes a cair ao mesmo tempo indica problema no próprio router (Scheduler, reinício de serviço PPP, corte de energia).
@@ -246,7 +246,7 @@
         @if(!empty($motivosCluster))
         <div style="background:#f0f4f9;border:1px solid #d0d8e8;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
             <div style="font-weight:800;font-size:.97rem;color:#1a1a2e;margin-bottom:10px;">
-                🔍 Motivos de desconexão — clientes do cluster (últimos 30 dias)
+                <i class="bi bi-search" aria-hidden="true"></i> Motivos de desconexão — clientes do cluster (últimos 30 dias)
             </div>
             <p style="font-size:.85rem;color:#666;margin:0 0 12px;">
                 <strong>lcp-echo-timeout</strong> = sinal fraco, cabo ou equipamento intermédio a perder sinal.<br>
@@ -297,7 +297,7 @@
         @if(!empty($dropsIndividuais))
         <div style="background:#fff8ec;border:1.5px solid #f5a623;border-radius:12px;padding:16px 20px;">
             <div style="font-weight:800;font-size:.97rem;color:#b36b00;margin-bottom:10px;">
-                ⚠️ Quedas individuais em horário fixo — possível Scheduler no router do cliente
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Quedas individuais em horário fixo — possível Scheduler no router do cliente
             </div>
             <p style="font-size:.88rem;color:#7a5200;margin:0 0 12px;">
                 Estes clientes têm quedas recorrentes no mesmo horário mas NÃO em simultâneo com outros.
@@ -365,10 +365,10 @@ function verificarRouter(siteId, url) {
             loading.style.display = 'none';
 
             if (!ok) {
-                errBox.textContent   = '⚠ ' + (data.error || 'Erro ao contactar o router.');
+                errBox.textContent   = data.error || 'Erro ao contactar o router.';
                 errBox.style.display = '';
                 btn.disabled         = false;
-                btn.textContent      = '🔌 Tentar novamente';
+                btn.innerHTML        = '<i class="bi bi-plug" aria-hidden="true"></i> Tentar novamente';
                 return;
             }
 
@@ -397,15 +397,15 @@ function verificarRouter(siteId, url) {
                 // Opções de secret órfão (com comentário do router)
                 const orphanOptionsHtml = orphanList.map(s => {
                     const label = s.comment
-                        ? `${esc(s.name)} — ${esc(s.comment)}${s.disabled==='yes' ? ' ⚠' : ''}`
-                        : `${esc(s.name)}${s.disabled==='yes' ? ' ⚠ desact.' : ''}`;
+                        ? `${esc(s.name)} — ${esc(s.comment)}${s.disabled==='yes' ? ' (desactivado)' : ''}`
+                        : `${esc(s.name)}${s.disabled==='yes' ? ' (desactivado)' : ''}`;
                     return `<option value="${esc(s.name)}">${label}</option>`;
                 }).join('');
 
                 // Gerar linhas — opção "criar no router" é específica por plano (usa o username actual)
                 invalidBody.innerHTML = invalidList.map(p => {
                     const createOpt = `<option value="${esc(p.mikrotik_username)}" data-create="1">` +
-                        `↩ ${esc(p.mikrotik_username)} — criar no router com este username</option>`;
+                        `${esc(p.mikrotik_username)} — criar no router com este username</option>`;
                     const selectHtml = `<select class="fix-select inv-select-${siteId}" id="inv-sel-${p.plano_id}"
                                     data-plano-id="${p.plano_id}" data-current="${esc(p.mikrotik_username)}"
                                     onchange="updateBulkBarInv(${siteId})">
@@ -487,22 +487,22 @@ function verificarRouter(siteId, url) {
             const okDiv    = document.getElementById('router-ok-' + siteId);
             const planosOk = data.planosOk || 0;
             if (invalidList.length === 0 && orphanList.length === 0) {
-                okDiv.innerHTML = `✓ Tudo correcto — ${planosOk} plano(s) com username válido no router.`;
+                okDiv.innerHTML = `<i class="bi bi-check-lg" aria-hidden="true"></i> Tudo correcto — ${planosOk} plano(s) com username válido no router.`;
                 okDiv.style.display = '';
             } else {
-                okDiv.innerHTML = `✓ ${planosOk} plano(s) correctamente associados | ${data.totalSecrets} secrets no router.`;
+                okDiv.innerHTML = `<i class="bi bi-check-lg" aria-hidden="true"></i> ${planosOk} plano(s) correctamente associados | ${data.totalSecrets} secrets no router.`;
                 okDiv.style.display = '';
             }
 
             btn.disabled    = false;
-            btn.textContent = '🔌 Verificar novamente';
+            btn.innerHTML = '<i class="bi bi-plug" aria-hidden="true"></i> Verificar novamente';
         })
         .catch(err => {
             loading.style.display  = 'none';
-            errBox.textContent     = '⚠ Erro de rede: ' + err.message;
+            errBox.textContent     = 'Erro de rede: ' + err.message;
             errBox.style.display   = '';
             btn.disabled           = false;
-            btn.textContent        = '🔌 Tentar novamente';
+            btn.innerHTML          = '<i class="bi bi-plug" aria-hidden="true"></i> Tentar novamente';
         });
 }
 
@@ -601,7 +601,7 @@ function corrigirSeleccionados(tipo, siteId, url) {
     })).filter(f => f.username !== '');
 
     if (fixes.length === 0) {
-        resultEl.textContent  = '⚠ Preenche o username para os planos seleccionados.';
+        resultEl.textContent  = 'Preenche o username para os planos seleccionados.';
         resultEl.className    = 'bulk-result err';
         resultEl.style.display = '';
         return;
@@ -632,7 +632,7 @@ function corrigirSeleccionados(tipo, siteId, url) {
             });
 
             const plural = data.updated !== 1 ? 's' : '';
-            const msg = `✓ ${data.updated} plano${plural} corrigido${plural}`;
+            const msg = `${data.updated} plano${plural} corrigido${plural}`;
             const warn = data.errors && data.errors.length
                 ? ' (' + data.errors.join('; ') + ')'
                 : '';
@@ -647,20 +647,20 @@ function corrigirSeleccionados(tipo, siteId, url) {
                 document.getElementById('bulk-bar-' + tipo + '-' + siteId).classList.remove('visible');
             }
         } else {
-            resultEl.textContent  = '⚠ ' + (data.message || data.error || 'Erro desconhecido');
+            resultEl.textContent  = data.message || data.error || 'Erro desconhecido';
             resultEl.className    = 'bulk-result err';
             resultEl.style.display = '';
         }
 
         btn.disabled    = false;
-        btn.textContent = '✓ Corrigir seleccionados';
+        btn.innerHTML = '<i class="bi bi-check-lg" aria-hidden="true"></i> Corrigir seleccionados';
     })
     .catch(err => {
-        resultEl.textContent   = '⚠ Erro de rede: ' + err.message;
+        resultEl.textContent   = 'Erro de rede: ' + err.message;
         resultEl.className     = 'bulk-result err';
         resultEl.style.display = '';
         btn.disabled           = false;
-        btn.textContent        = '✓ Corrigir seleccionados';
+        btn.innerHTML          = '<i class="bi bi-check-lg" aria-hidden="true"></i> Corrigir seleccionados';
     });
 }
 

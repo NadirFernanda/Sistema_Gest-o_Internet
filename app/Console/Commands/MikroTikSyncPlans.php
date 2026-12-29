@@ -60,7 +60,7 @@ class MikroTikSyncPlans extends Command
                     $totalOk++;
                 } else {
                     $totalFail++;
-                    $this->warn("    ✗ Plano #{$plano->id} — {$plano->cliente?->nome}");
+                    $this->warn("    Plano #{$plano->id} — {$plano->cliente?->nome}");
                 }
             }
         }

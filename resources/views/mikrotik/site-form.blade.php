@@ -23,7 +23,7 @@
 
             @if(session('success'))
             <div style="background:#eafaf1;border-left:4px solid #3bb273;padding:10px 14px;border-radius:6px;margin-bottom:16px;font-size:0.9rem;color:#1e7e50;">
-                ✓ {{ session('success') }}
+                <i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('success') }}
             </div>
             @endif
 

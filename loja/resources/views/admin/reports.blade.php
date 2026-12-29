@@ -82,7 +82,7 @@
        SECÇÃO 1 — AUTOVENDA (clientes directo online)
   ════════════════════════════════════════════════ --}}
   <div class="ap-section">
-    <div class="ap-section-title blue">&#9889; Autovenda &mdash; Recargas Wi-Fi Online</div>
+    <div class="ap-section-title blue"><i class="bi bi-lightning" aria-hidden="true"></i> Autovenda &mdash; Recargas Wi-Fi Online</div>
 
     {{-- Sub-KPIs autovenda --}}
     <div class="ap-subkpis">
@@ -202,7 +202,7 @@
        SECÇÃO 2 — CANAL REVENDEDOR
   ════════════════════════════════════════════════ --}}
   <div class="ap-section">
-    <div class="ap-section-title purple">&#128722; Canal Revendedor &mdash; Compras + Venda Manual Admin</div>
+    <div class="ap-section-title purple"><i class="bi bi-cart" aria-hidden="true"></i> Canal Revendedor &mdash; Compras + Venda Manual Admin</div>
 
     {{-- Sub-KPIs revendedor --}}
     <div class="ap-subkpis">
@@ -380,7 +380,7 @@
 
   {{-- ─── CAIXA AGT ─── --}}
   <div class="ap-agt">
-    <div class="ap-agt-title">&#9888; Imposto Industrial retido (6,5%) a entregar &agrave; AGT</div>
+    <div class="ap-agt-title"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Imposto Industrial retido (6,5%) a entregar &agrave; AGT</div>
     <div class="ap-agt-val">{{ number_format($grandTotalTax, 0, ',', '.') }} Kz</div>
     <div class="ap-agt-note">
       Este valor corresponde ao total acumulado do imposto industrial retido sobre o lucro bruto dos revendedores (taxa de 6,5%), apurado sobre todas as compras concluídas desde o início.

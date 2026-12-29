@@ -79,14 +79,14 @@
     <div class="ms-body">
 
       @if(session('success'))
-        <div class="ms-alert-success">&#10003; {{ session('success') }}</div>
+        <div class="ms-alert-success"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ session('success') }}</div>
       @endif
       @if(session('error'))
-        <div class="ms-alert-error">&#9888; {{ session('error') }}</div>
+        <div class="ms-alert-error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ session('error') }}</div>
       @endif
       @if($errors->any())
         <div class="ms-alert-error">
-          @foreach($errors->all() as $err)<div>&#9888; {{ $err }}</div>@endforeach
+          @foreach($errors->all() as $err)<div><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ $err }}</div>@endforeach
         </div>
       @endif
 
@@ -150,7 +150,7 @@
                      min="1" max="9999" required oninput="updateSummary()">
             </div>
             <div>
-              <button type="button" class="ms-item-remove" onclick="removeItem('item_{{ $idx }}')" title="Remover linha">✕</button>
+              <button type="button" class="ms-item-remove" onclick="removeItem('item_{{ $idx }}')" title="Remover linha" aria-label="Remover linha"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
           </div>
           @endforeach
@@ -184,7 +184,7 @@
         </div>
 
         <button type="submit" class="ms-submit" id="submitBtn">
-          &#128722; Enviar Vouchers para o Painel do Revendedor
+          <i class="bi bi-cart" aria-hidden="true"></i> Enviar Vouchers para o Painel do Revendedor
         </button>
       </form>
 
@@ -239,7 +239,7 @@ function addItem() {
              value="1" min="1" max="9999" required oninput="updateSummary()">
     </div>
     <div>
-      <button type="button" class="ms-item-remove" onclick="removeItem('item_${itemIndex}')" title="Remover linha">✕</button>
+      <button type="button" class="ms-item-remove" onclick="removeItem('item_${itemIndex}')" title="Remover linha" aria-label="Remover linha"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>`;
 
   container.appendChild(div);
