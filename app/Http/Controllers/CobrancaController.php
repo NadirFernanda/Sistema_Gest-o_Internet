@@ -11,6 +11,7 @@ use App\Models\EstoqueEquipamento;
 use App\Models\ClienteEquipamento;
 use App\Services\PlanoRenovacaoService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Exports\CobrancasExport;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -96,7 +97,7 @@ class CobrancaController extends Controller
     {
         $validated = $request->validate([
             'cliente_id'     => 'required|exists:clientes,id',
-            'plano_id'       => 'nullable|exists:planos,id',
+            'plano_id'       => [Rule::requiredIf(fn () => $request->input('status') === 'pago' && $this->planosRenovaveis($request->input('cliente_id')) > 1), 'nullable', Rule::exists('planos', 'id')->where('cliente_id', $request->input('cliente_id'))],
             'descricao'      => 'required|string|max:255',
             'valor'          => 'required|numeric|min:0',
             'data_vencimento'=> 'required|date',
@@ -217,6 +218,7 @@ class CobrancaController extends Controller
     {
         $validated = $request->validate([
             'cliente_id' => 'required|exists:clientes,id',
+            'plano_id' => [Rule::requiredIf(fn () => $request->input('status') === 'pago' && $this->planosRenovaveis($request->input('cliente_id')) > 1), 'nullable', Rule::exists('planos', 'id')->where('cliente_id', $request->input('cliente_id'))],
             'descricao' => 'required|string|max:255',
             'valor' => 'required|numeric|min:0',
             'data_vencimento' => 'required|date',
@@ -240,5 +242,14 @@ class CobrancaController extends Controller
         $cobranca = Cobranca::findOrFail($id);
         $cobranca->delete();
         return redirect()->route('cobrancas.index')->with('success', 'Cobrança removida com sucesso!');
+    }
+
+    private function planosRenovaveis($clienteId): int
+    {
+        return \App\Models\Plano::where('cliente_id', $clienteId)
+            ->whereIn('estado', ['Ativo', 'Em aviso', 'Suspenso'])
+            ->whereNotNull('proxima_renovacao')
+            ->where('ciclo', '>', 0)
+            ->count();
     }
 }

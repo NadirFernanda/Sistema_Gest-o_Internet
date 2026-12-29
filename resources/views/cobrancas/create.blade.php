@@ -51,9 +51,9 @@
                 <div class="pf-field" id="plano_id_wrap" style="display:none;">
                     <label class="pf-label" for="plano_id">Plano a renovar</label>
                     <select name="plano_id" id="plano_id" class="pf-select">
-                        <option value="">— Selecionar plano (opcional) —</option>
+                        <option value="">— Escolher plano —</option>
                     </select>
-                    <div class="field-hint">Se o cliente tiver mais de um plano, seleccione qual deve ser renovado com este pagamento.</div>
+                    <div class="field-hint">Ao marcar a cobrança como paga, escolha o plano que este pagamento renova.</div>
                     @error('plano_id') <div class="field-err">{{ $message }}</div> @enderror
                 </div>
             </div>
@@ -145,12 +145,17 @@ var planoSel    = document.getElementById('plano_id');
 var planoWrap   = document.getElementById('plano_id_wrap');
 var prePlanoId  = '{{ old('plano_id', $cobranca->plano_id ?? '') }}';
 
+function atualizarObrigatoriedadePlano() {
+    var pago = document.querySelector('input[name="status"]:checked')?.value === 'pago';
+    planoSel.required = pago && planoWrap.style.display !== 'none';
+}
+
 function carregarPlanos(clienteId) {
     if (!clienteId) { planoWrap.style.display = 'none'; return; }
     fetch('/clientes/' + clienteId + '/planos-json', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
         .then(function(r) { return r.json(); })
         .then(function(planos) {
-            planoSel.innerHTML = '<option value="">— Selecionar plano (opcional) —</option>';
+            planoSel.innerHTML = '<option value="">— Escolher plano —</option>';
             planos.forEach(function(p) {
                 var opt = document.createElement('option');
                 opt.value = p.id;
@@ -163,11 +168,15 @@ function carregarPlanos(clienteId) {
             if (planos.length === 1 && !prePlanoId) {
                 planoSel.value = planos[0].id;
             }
+            atualizarObrigatoriedadePlano();
         })
-        .catch(function() { planoWrap.style.display = 'none'; });
+        .catch(function() { planoWrap.style.display = 'none'; atualizarObrigatoriedadePlano(); });
 }
 
 clienteSel.addEventListener('change', function() { carregarPlanos(this.value); });
+document.querySelectorAll('input[name="status"]').forEach(function(radio) {
+    radio.addEventListener('change', atualizarObrigatoriedadePlano);
+});
 if (clienteSel.value) carregarPlanos(clienteSel.value);
 </script>
 @endpush

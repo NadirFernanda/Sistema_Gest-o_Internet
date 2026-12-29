@@ -52,15 +52,15 @@ class PlanoRenovacaoService
                 return;
             }
 
-            if ($cobranca->data_vencimento) {
-                $vencimento = Carbon::parse($cobranca->data_vencimento);
-                $plano = $planos->first(fn($p) =>
-                    Carbon::parse($p->proxima_renovacao)->diffInDays($vencimento, false) >= -5
-                    && Carbon::parse($p->proxima_renovacao)->diffInDays($vencimento, false) <= 5
-                );
+            if ($planos->count() > 1) {
+                Log::warning('PlanoRenovacaoService: cobrança sem plano associado e cliente com vários planos', [
+                    'cliente_id' => $cliente->id,
+                    'cobranca_id' => $cobranca->id,
+                ]);
+                return;
             }
 
-            $plano = $plano ?? $planos->first();
+            $plano = $planos->first();
         }
 
         $ciclo = (int) $plano->ciclo;

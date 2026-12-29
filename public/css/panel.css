@@ -904,12 +904,41 @@
 .sg-page-body .planos-container .plan-stats-single,
 .sg-page-body .planos-container #planosLista,
 .sg-page-body .planos-container #activePlanFilter { max-width: none !important; }
-.sg-page-body .planos-container > .alertas-toolbar,
-.sg-page-body .planos-container .alertas-toolbar-left,
-.sg-page-body .planos-container .alertas-toolbar-actions { flex-wrap: wrap !important; }
-.sg-page-body .planos-container .alertas-toolbar-left { gap: 10px !important; }
-.sg-page-body .planos-container .alertas-toolbar-left > :is(input, select) { flex: 1 1 155px !important; width: auto !important; min-width: 140px !important; }
-.sg-page-body .planos-container .alertas-toolbar-actions { display: flex; gap: 8px; }
+.sg-page-body .planos-container .planos-filters {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 20px;
+  padding: 26px 30px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.sg-page-body .planos-container .planos-filters__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sg-page-body .planos-container .planos-filters__fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sg-page-body .planos-container .planos-filters__field { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.sg-page-body .planos-container .planos-filters__field[hidden] { display: none; }
+.sg-page-body .planos-container .planos-filters__field label { color: #626a79; font-size: .82rem; font-weight: 700; }
+.sg-page-body .planos-container .planos-filters__field :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #dfe3ea;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a1e3a;
+  font: inherit;
+  font-size: .95rem;
+}
+.sg-page-body .planos-container .planos-filters__field :is(input, select):focus { outline: none; border-color: #f5a800; box-shadow: 0 0 0 3px rgba(245,168,0,.13); }
+@media (max-width: 1100px) {
+  .sg-page-body .planos-container .planos-filters__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .sg-page-body .planos-container .planos-filters { padding: 20px; }
+  .sg-page-body .planos-container .planos-filters__fields { grid-template-columns: 1fr; }
+}
 .sg-page-body .planos-container .plan-stat-card-single {
   background: #fff !important;
   border: 1px solid #e9ebf0;

@@ -26,6 +26,7 @@ test('plan state filter requests the server and restores the colour classes', as
         filtroTipo: element(),
         filtroVencimento: element(),
         filtroDias: element('5'),
+        filtroDiasWrap: { ...element(), hidden: true },
         btnLimparFiltros: element(),
     };
     const requests = [];
@@ -85,7 +86,7 @@ test('plan state filter requests the server and restores the colour classes', as
     assert.doesNotMatch(elements.planosLista.innerHTML, /plan-card status-expired/);
     assert.match(elements.planosLista.innerHTML, /Estado registado: Ativo/);
     assert.match(elements.planosLista.innerHTML, /Próxima renovação: 18\/01\/2027/);
-    assert.match(elements.planosLista.innerHTML, /Próxima renovação: por confirmar · última data registada: 04\/09\/2026/);
+    assert.match(elements.planosLista.innerHTML, /Data de renovação no sistema: 04\/09\/2026/);
     assert.match(elements.planosLista.innerHTML, /Próxima renovação: por definir/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Estado ativo com renovação vencida|badge-danger|plan-state-warning/);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Vencido 1/);
@@ -119,7 +120,13 @@ test('plan state filter requests the server and restores the colour classes', as
     await new Promise(setImmediate);
     assert.doesNotMatch(elements.planosLista.innerHTML, /Plano Cancelado/);
 
+    elements.filtroVencimento.value = 'avencer';
+    elements.filtroVencimento.listeners.change();
+    await new Promise(setImmediate);
+    assert.equal(elements.filtroDiasWrap.hidden, false);
+
     elements.btnLimparFiltros.listeners.click();
     await new Promise(setImmediate);
+    assert.equal(elements.filtroDiasWrap.hidden, true);
     assert.equal(new URL(requests.at(-1), 'https://example.test').searchParams.has('estado'), false);
 });

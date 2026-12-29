@@ -33,13 +33,22 @@
             </div>
         @endif
 
-        {{-- Toolbar única (padrão alertas) --}}
-        <div class="alertas-toolbar" style="flex-wrap:nowrap;gap:8px;">
-            <div class="alertas-toolbar-left" style="flex:1;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;min-width:0;">
-                <input type="search" id="buscaPlanos" placeholder="Pesquisar…"
-                       class="search-input" style="min-width:140px;width:160px;flex-shrink:1;height:40px;padding:8px 12px;border-radius:8px;border:1px solid #dde3ec;font-size:0.97rem;">
-
-                <select id="filtroEstado" style="height:40px;padding:6px 10px;border-radius:8px;border:1px solid #dde3ec;font-size:0.95rem;background:#fff;cursor:pointer;flex-shrink:1;min-width:0;">
+        <div class="planos-filters">
+            <div class="planos-filters__actions">
+                <button type="button" id="btnLimparFiltros" class="btn btn-secondary">Limpar</button>
+                <a href="{{ route('plan-templates.index') }}" id="manageTemplatesBtn" class="btn btn-secondary">Modelos de plano</a>
+                @if(auth()->user() && (auth()->user()->hasRole('Administrador') || auth()->user()->isSocio()))
+                    <a href="{{ route('planos.create') }}" class="btn btn-cta">Cadastrar</a>
+                @endif
+            </div>
+            <div class="planos-filters__fields">
+                <div class="planos-filters__field">
+                    <label for="buscaPlanos">Pesquisar plano</label>
+                    <input type="search" id="buscaPlanos" placeholder="Nome, cliente ou descrição" class="search-input">
+                </div>
+                <div class="planos-filters__field">
+                    <label for="filtroEstado">Estado</label>
+                    <select id="filtroEstado">
                     <option value="">Todos os estados</option>
                     <option value="Ativo">Ativo</option>
                     <option value="Em aviso">Em aviso</option>
@@ -47,34 +56,32 @@
                     <option value="Cancelado">Cancelado</option>
                     <option value="Site">Site</option>
                     <option value="Agente Autorizado">Agente Autorizado</option>
-                </select>
-
-                <select id="filtroTipo" style="height:40px;padding:6px 10px;border-radius:8px;border:1px solid #dde3ec;font-size:0.95rem;background:#fff;cursor:pointer;flex-shrink:1;min-width:0;">
+                    </select>
+                </div>
+                <div class="planos-filters__field">
+                    <label for="filtroTipo">Tipo</label>
+                    <select id="filtroTipo">
                     <option value="">Todos os tipos</option>
                     <option value="familiar">Familiar</option>
                     <option value="institucional">Institucional</option>
                     <option value="empresarial">Empresarial</option>
                     <option value="site">Site</option>
-                </select>
-
-                <select id="filtroVencimento" style="height:40px;padding:6px 10px;border-radius:8px;border:1px solid #dde3ec;font-size:0.95rem;background:#fff;cursor:pointer;flex-shrink:1;min-width:0;">
+                    </select>
+                </div>
+                <div class="planos-filters__field">
+                    <label for="filtroVencimento">Data de renovação</label>
+                    <select id="filtroVencimento">
                     <option value="">Qualquer data de renovação</option>
                     <option value="vencido">Datas de renovação passadas</option>
                     <option value="hoje">Renovação hoje</option>
                     <option value="avencer">Renovação nos próximos dias</option>
                     <option value="vigente">Datas de renovação futuras</option>
-                </select>
-
-                <label for="filtroDias" id="labelDias" style="display:none;white-space:nowrap;font-size:0.95rem;">Dias:</label>
-                <input type="number" id="filtroDias" value="5" min="1" max="365"
-                       style="display:none;width:64px;height:40px;padding:6px 8px;border-radius:8px;border:1px solid #dde3ec;font-size:0.97rem;flex-shrink:0;">
-            </div>
-            <div class="alertas-toolbar-actions" style="flex-shrink:0;">
-                <button id="btnLimparFiltros" class="btn btn-ghost">Limpar</button>
-                <a href="{{ route('plan-templates.index') }}" id="manageTemplatesBtn" class="btn btn-ghost">Modelos de plano</a>
-                @if(auth()->user() && (auth()->user()->hasRole('Administrador') || auth()->user()->isSocio()))
-                    <a href="{{ route('planos.create') }}" class="btn btn-cta">Cadastrar</a>
-                @endif
+                    </select>
+                </div>
+                <div class="planos-filters__field" id="filtroDiasWrap" hidden>
+                    <label for="filtroDias" id="labelDias">Dias</label>
+                    <input type="number" id="filtroDias" value="5" min="1" max="365">
+                </div>
             </div>
         </div>
 

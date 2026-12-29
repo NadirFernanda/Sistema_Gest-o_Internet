@@ -467,7 +467,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                 if (estado === 'ativo') {
                     if (!dataRenovacao) vencHtml = '<div class="plan-renewal">Próxima renovação: por definir</div>';
                     else if (dias !== null && dias >= 0) vencHtml = `<div class="plan-renewal">Próxima renovação: ${esc(dataRenovacao)}</div>`;
-                    else vencHtml = `<div class="plan-renewal">Próxima renovação: por confirmar · última data registada: ${esc(dataRenovacao)}</div>`;
+                    else vencHtml = `<div class="plan-renewal">Data de renovação no sistema: ${esc(dataRenovacao)}</div>`;
                 } else if (estado !== 'cancelado' && dataRenovacao) {
                     vencHtml = `<div class="plan-renewal">Data de renovação registada: ${esc(dataRenovacao)}</div>`;
                 }
@@ -592,9 +592,8 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             ids.forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
             var fDias = document.getElementById('filtroDias');
             if(fDias) fDias.value = 5;
-            var labelDias = document.getElementById('labelDias');
-            if(labelDias) labelDias.style.display = 'none';
-            if(fDias) fDias.style.display = 'none';
+            var diasWrap = document.getElementById('filtroDiasWrap');
+            if(diasWrap) diasWrap.hidden = true;
             document.querySelectorAll('.tpl-item').forEach(function(el){
                 el.style.borderColor = 'rgba(231,214,137,0.4)';
                 el.style.boxShadow   = '';
@@ -620,12 +619,10 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
 
         // Mostrar/ocultar campo dias consoante vencimento = avencer
         var fVencEl = document.getElementById('filtroVencimento');
+        var diasWrap = document.getElementById('filtroDiasWrap');
+        if(diasWrap) diasWrap.hidden = !fVencEl || fVencEl.value !== 'avencer';
         if(fVencEl) fVencEl.addEventListener('change', function(){
-            var show = this.value === 'avencer';
-            var lbl  = document.getElementById('labelDias');
-            var inp2 = document.getElementById('filtroDias');
-            if(lbl)  lbl.style.display  = show ? 'inline' : 'none';
-            if(inp2) inp2.style.display = show ? 'inline-block' : 'none';
+            if(diasWrap) diasWrap.hidden = fVencEl.value !== 'avencer';
             loadPlanosPage(1, false);
         });
 
