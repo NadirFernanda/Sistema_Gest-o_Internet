@@ -74,18 +74,22 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
         // Modal management
         (function(){
             const modalHtml = `
-            <div id="templatesModal">
-                <div class="modal">
-                    <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <h3 style="margin:0">Planos</h3>
+            <div id="templatesModal" role="presentation">
+                <div class="templates-dialog" role="dialog" aria-modal="true" aria-labelledby="templatesModalTitle" tabindex="-1">
+                    <div class="templates-dialog__header">
+                        <div>
+                            <span class="templates-dialog__eyebrow">AngolaWiFi · Gestão</span>
+                            <h2 id="templatesModalTitle">Modelos de plano</h2>
+                            <p>Configure os modelos usados nos planos dos clientes.</p>
+                        </div>
+                        <button id="closeTemplatesModal" type="button" class="templates-dialog__close" title="Fechar" aria-label="Fechar janela"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                     </div>
-                    <div class="controls">
-                        <button id="newTemplateBtn" class="ctrl-btn positive">Novo Plano</button>
-                        <button id="reloadTemplatesBtn" class="ctrl-btn ghost">Recarregar</button>
-                        <button id="closeTemplatesModalBottom" class="ctrl-btn ghost">Fechar</button>
+                    <div class="templates-dialog__toolbar">
+                        <button id="newTemplateBtn" type="button" class="templates-dialog__button templates-dialog__button--primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Novo modelo</button>
+                        <button id="reloadTemplatesBtn" type="button" class="templates-dialog__button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Recarregar</button>
                     </div>
-                    <div id="templatesListContainer"><em>Carregando...</em></div>
-                    <div id="templateFormContainer" style="margin-top:12px; display:none;"></div>
+                    <div id="templatesListContainer" aria-live="polite"><p class="templates-dialog__message">A carregar modelos...</p></div>
+                    <div id="templateFormContainer" hidden></div>
                 </div>
             </div>`;
 
@@ -124,31 +128,30 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             }
 
             function loadList(){
-                listContainer.innerHTML = '<em>Carregando...</em>';
+                listContainer.innerHTML = '<p class="templates-dialog__message">A carregar modelos...</p>';
                 fetch(planTemplatesListUrl)
                     .then(r => r.json())
                     .then(list => renderList(list))
-                    .catch(()=>{ listContainer.innerHTML = '<div>Erro ao carregar.</div>'; });
+                    .catch(()=>{ listContainer.innerHTML = '<p class="templates-dialog__message">Não foi possível carregar os modelos.</p>'; });
             }
 
             function renderList(list){
-                if(!list.length){ listContainer.innerHTML = '<div class="muted" style="padding:8px 0">Nenhum modelo cadastrado.</div>'; return; }
-                let html = '<div class="templates-table-wrapper"><table><thead><tr><th>Nome</th><th>Preço</th><th> Clico</th><th>Tipo</th><th>Estado</th><th style="text-align:center; width:120px">Clientes</th><th style="width:170px"></th></tr></thead><tbody>';
+                if(!list.length){ listContainer.innerHTML = '<p class="templates-dialog__message">Nenhum modelo cadastrado.</p>'; return; }
+                let html = '<div class="templates-table-wrapper"><table><thead><tr><th>Nome</th><th>Preço</th><th>Ciclo</th><th>Tipo</th><th>Estado</th><th>Clientes</th><th>Acções</th></tr></thead><tbody>';
                                 list.forEach(t => {
+                                        const stateClass = ({ 'Ativo': 'templates-state--active', 'Em aviso': 'templates-state--warning', 'Suspenso': 'templates-state--suspended', 'Cancelado': 'templates-state--cancelled' })[t.estado] || '';
                                         html += `<tr data-id="${t.id}">` +
-                                                        `<td>${escapeHtml(t.name)}</td>` +
-                                                        `<td>${t.preco?('Kz '+Number(t.preco).toLocaleString('pt-AO',{minimumFractionDigits:2})):''}</td>` +
-                                                        `<td>${t.ciclo||''}</td>` +
-                                                        `<td>${t.tipo||''}</td>` +
-                                                        `<td>${t.estado||''}</td>` +
-                                                        `<td style="text-align:center">${(t.template_active_clients_count !== undefined && t.template_active_clients_count !== null) ? (Number(t.template_active_clients_count) === 1 ? '1 Cliente' : (escapeHtml(String(t.template_active_clients_count)) + ' Clientes')) : ''}</td>` +
-                                                        `<td style="text-align:right">` +
+                                                        `<td data-label="Nome">${escapeHtml(t.name)}</td>` +
+                                                        `<td data-label="Preço">${t.preco?('Kz '+Number(t.preco).toLocaleString('pt-AO',{minimumFractionDigits:2})): '—'}</td>` +
+                                                        `<td data-label="Ciclo">${t.ciclo ? `${escapeHtml(t.ciclo)} dias` : '—'}</td>` +
+                                                        `<td data-label="Tipo">${escapeHtml(t.tipo || '—')}</td>` +
+                                                        `<td data-label="Estado"><span class="templates-state ${stateClass}">${escapeHtml(t.estado || '—')}</span></td>` +
+                                                        `<td data-label="Clientes">${(t.template_active_clients_count !== undefined && t.template_active_clients_count !== null) ? (Number(t.template_active_clients_count) === 1 ? '1 cliente' : (escapeHtml(String(t.template_active_clients_count)) + ' clientes')) : '0 clientes'}</td>` +
+                                                        `<td data-label="Acções">` +
                                                             `<div class="template-actions">` +
-                                                                `<button class="editBtn btn-icon btn-warning" data-id="${t.id}" title="Editar" aria-label="Editar Plano">` +
-                                                                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>` +
+                                                                `<button type="button" class="editBtn templates-icon" data-id="${t.id}" title="Editar" aria-label="Editar modelo ${escapeAttr(t.name)}"><i class="bi bi-pencil" aria-hidden="true"></i>` +
                                                                 `</button>` +
-                                                                `<button class="delBtn btn-icon btn-danger" data-id="${t.id}" title="Apagar" aria-label="Apagar Plano">` +
-                                                                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>` +
+                                                                `<button type="button" class="delBtn templates-icon templates-icon--danger" data-id="${t.id}" title="Apagar" aria-label="Apagar modelo ${escapeAttr(t.name)}"><i class="bi bi-trash" aria-hidden="true"></i>` +
                                                                 `</button>` +
                                                             `</div>` +
                                                         `</td>` +
@@ -167,45 +170,43 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
             }
 
             function showCreateForm(){
-                formContainer.style.display = 'block';
-                formContainer.innerHTML = formHtml();
+                formContainer.hidden = false;
+                formContainer.innerHTML = formHtml(null);
                 bindForm();
                 setTimeout(() => {
                     const first = formContainer.querySelector('input[name="name"]');
-                    try{ if(first){ first.focus({preventScroll:false}); first.scrollIntoView({behavior:'smooth', block:'center'}); } if(modal){ modal.querySelector('.modal').scrollTop = Math.max(0, formContainer.offsetTop - 40); } }catch(_){ }
+                    try{ if(first){ first.focus({preventScroll:false}); first.scrollIntoView({behavior:'smooth', block:'center'}); } }catch(_){ }
                 }, 120);
             }
 
             function showEditForm(id){
-                formContainer.style.display = 'block';
-                formContainer.innerHTML = '<div>Carregando...</div>';
+                formContainer.hidden = false;
+                formContainer.innerHTML = '<p class="templates-dialog__message">A carregar modelo...</p>';
                 fetch(`${planTemplatesBase}/${id}/json`).then(r => r.json()).then(t => {
                     formContainer.innerHTML = formHtml(t);
                     bindForm(id);
-                    setTimeout(() => { const first = formContainer.querySelector('input[name="name"]'); try{ if(first){ first.focus({preventScroll:false}); first.scrollIntoView({behavior:'smooth', block:'center'}); } if(modal){ modal.querySelector('.modal').scrollTop = Math.max(0, formContainer.offsetTop - 40); } }catch(_){ } }, 120);
-                }).catch(()=>{ formContainer.innerHTML = '<div>Erro ao carregar modelo.</div>'; });
+                    setTimeout(() => { const first = formContainer.querySelector('input[name="name"]'); try{ if(first){ first.focus({preventScroll:false}); first.scrollIntoView({behavior:'smooth', block:'center'}); } }catch(_){ } }, 120);
+                }).catch(()=>{ formContainer.innerHTML = '<p class="templates-dialog__message">Não foi possível carregar o modelo.</p>'; });
             }
 
             function formHtml(data){
+                const editing = Boolean(data);
                 data = data || {name:'', description:'', preco:'', ciclo:'', estado:'', tipo:''};
                 return `
-                    <form id="templateAjaxForm">
-                        <div style="display:flex; gap:8px;">
-                            <input name="name" placeholder="Nome" required value="${escapeAttr(data.name)}" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;" />
-                            <input name="preco" placeholder="Preço" value="${escapeAttr(data.preco||'')}" style="width:140px;padding:8px;border:1px solid #ccc;border-radius:6px;" />
-                        </div>
-                        <div style="margin-top:8px;"><input name="ciclo" placeholder="Ciclo (dias)" value="${escapeAttr(data.ciclo||'')}" style="width:160px;padding:8px;border:1px solid #ccc;border-radius:6px;" /></div>
-                        <div style="margin-top:8px;">
-                            <select name="tipo" style="padding:8px;border:1px solid #ccc;border-radius:6px;width:100%;">
+                    <form id="templateAjaxForm" class="templates-form">
+                        <div class="templates-form__heading"><h3>${editing ? 'Editar modelo' : 'Novo modelo'}</h3><p>Preencha os dados do modelo de plano.</p></div>
+                        <div class="templates-form__grid">
+                            <label class="templates-form__field"><span>Nome *</span><input name="name" required value="${escapeAttr(data.name)}" autocomplete="off" /></label>
+                            <label class="templates-form__field"><span>Preço (Kz)</span><input name="preco" type="number" min="0" step="0.01" value="${escapeAttr(data.preco||'')}" /></label>
+                            <label class="templates-form__field"><span>Ciclo (dias)</span><input name="ciclo" type="number" min="1" step="1" value="${escapeAttr(data.ciclo||'')}" /></label>
+                            <label class="templates-form__field"><span>Tipo</span><select name="tipo">
                                 <option value="">Escolha o tipo</option>
                                 <option value="familiar" ${data.tipo == 'familiar' ? 'selected' : ''}>Familiar</option>
                                 <option value="institucional" ${data.tipo == 'institucional' ? 'selected' : ''}>Institucional</option>
                                 <option value="empresarial" ${data.tipo == 'empresarial' ? 'selected' : ''}>Empresarial</option>
                                 <option value="site" ${data.tipo == 'site' ? 'selected' : ''}>Site</option>
-                            </select>
-                        </div>
-                        <div style="margin-top:8px;">
-                            <select name="estado" style="padding:8px;border:1px solid #ccc;border-radius:6px;width:100%;">
+                            </select></label>
+                            <label class="templates-form__field"><span>Estado</span><select name="estado">
                                 <option value="">Escolha o estado</option>
                                 <option value="Ativo" ${data.estado == 'Ativo' ? 'selected' : ''}>Ativo</option>
                                 <option value="Em aviso" ${data.estado == 'Em aviso' ? 'selected' : ''}>Em aviso</option>
@@ -213,12 +214,12 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                                 <option value="Cancelado" ${data.estado == 'Cancelado' ? 'selected' : ''}>Cancelado</option>
                                 <option value="Site" ${data.estado == 'Site' ? 'selected' : ''}>Site</option>
                                 <option value="Agente Autorizado" ${data.estado == 'Agente Autorizado' ? 'selected' : ''}>Agente Autorizado</option>
-                            </select>
+                            </select></label>
+                            <label class="templates-form__field templates-form__field--wide"><span>Descrição</span><textarea name="description" rows="3">${escapeHtml(data.description||'')}</textarea></label>
                         </div>
-                        <div style="margin-top:8px;"><textarea name="description" placeholder="Descrição" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;">${escapeAttr(data.description||'')}</textarea></div>
-                        <div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;">
-                            <button type="button" id="cancelTemplateForm" class="small-btn btn btn-secondary">Cancelar</button>
-                            <button type="submit" class="small-btn btn btn-primary">Salvar</button>
+                        <div class="templates-form__actions">
+                            <button type="button" id="cancelTemplateForm" class="templates-dialog__button">Cancelar</button>
+                            <button type="submit" class="templates-dialog__button templates-dialog__button--primary">Guardar modelo</button>
                         </div>
                     </form>`;
             }
@@ -243,61 +244,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
 
             function bindForm(id){
                 const form = document.getElementById('templateAjaxForm');
-                document.getElementById('cancelTemplateForm').addEventListener('click', ()=>{ formContainer.style.display='none'; });
-                form.addEventListener('submit', function(e){
-                    e.preventDefault();
-                    const fd = new FormData(form);
-                    const url = id?`${planTemplatesBase}/${id}`:`${planTemplatesBase}`;
-                    const method = id?'PUT':'POST';
-                    fetch(url, { method: 'POST', headers: {'X-CSRF-TOKEN': csrf, 'X-HTTP-Method-Override': method }, body: fd })
-                        .then(r => r.text().then(txt => ({ ok: r.ok, status: r.status, text: txt, ct: (r.headers.get ? r.headers.get('content-type') : '') })))
-                        .then(res => {
-                            if (res.ok) {
-                                const ct = (res.ct || '').toLowerCase();
-                                const obj = (ct.indexOf('application/json') !== -1) ? _parseJsonSafe(res.text) : null;
-                                _showApiFeedback(obj, 'Modelo salvo com sucesso.');
-                                loadList(); if(typeof window.loadTemplates === 'function') try{ window.loadTemplates(); }catch(_){}; formContainer.style.display='none';
-                                return;
-                            }
-                            const ct = (res.ct || '').toLowerCase();
-                            if (ct.indexOf('application/json') !== -1) {
-                                const obj = _parseJsonSafe(res.text);
-                                if(obj) _showApiFeedback(obj, 'Erro ao salvar. Contacte o administrador.');
-                                else showNoPermModal('Erro ao salvar. Contacte o administrador.');
-                            } else {
-                                showNoPermModal('Erro ao salvar. Contacte o administrador.');
-                            }
-                        })
-                        .catch((err)=> {
-                            try{ console.error(err); }catch(_){ }
-                        });
-                });
-            }
-
-            function deleteTemplate(id){
-                if(!confirm('Confirma apagar este modelo?')) return;
-                fetch(`${planTemplatesBase}/${id}`, { method:'POST', headers:{ 'X-CSRF-TOKEN': csrf, 'X-HTTP-Method-Override':'DELETE' } })
-                    .then(res => r.text().then(txt => ({ ok: r.ok, text: txt, ct: (r.headers.get ? r.headers.get('content-type') : '') })))
-                    .then(res => {
-                        if (res.ok) {
-                            const obj = (res.ct || '').toLowerCase().indexOf('application/json') !== -1 ? _parseJsonSafe(res.text) : null;
-                            _showApiFeedback(obj, 'Modelo apagado com sucesso.');
-                            loadList(); if(typeof window.loadTemplates === 'function') try{ window.loadTemplates(); }catch(_){}; 
-                            return;
-                        }
-                        const ct = (res.ct || '').toLowerCase();
-                        if (ct.indexOf('application/json') !== -1) {
-                            const obj = _parseJsonSafe(res.text);
-                            if(obj) _showApiFeedback(obj, 'Erro ao apagar. Contacte o administrador.');
-                            else showNoPermModal('Erro ao apagar. Contacte o administrador.');
-                        } else { showNoPermModal('Erro ao apagar. Contacte o administrador.'); }
-                    })
-                    .catch((err)=> { try{ console.error(err); }catch(_){} });
-            }
-
-            function bindForm(id){
-                const form = document.getElementById('templateAjaxForm');
-                document.getElementById('cancelTemplateForm').addEventListener('click', ()=>{ formContainer.style.display='none'; });
+                document.getElementById('cancelTemplateForm').addEventListener('click', ()=>{ formContainer.hidden = true; });
                 form.addEventListener('submit', function(e){
                     e.preventDefault();
                     const fd = new FormData(form);
@@ -311,7 +258,7 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                         .then((txt) =>{
                             const obj = _parseJsonSafe(txt);
                             _showApiFeedback(obj, 'Modelo salvo com sucesso.');
-                            loadList(); if(typeof window.loadTemplates === 'function') try{ window.loadTemplates(); }catch(_){}; formContainer.style.display='none';
+                            loadList(); if(typeof window.loadTemplates === 'function') try{ window.loadTemplates(); }catch(_){}; formContainer.hidden = true;
                         })
                         .catch((err)=> {
                             try{
@@ -344,29 +291,17 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                     .catch((err)=> { try{ console.error(err); const msg = (err && err.message) ? String(err.message) : ''; if(msg.trim().startsWith('<') || msg.trim().toLowerCase().indexOf('<!doctype') === 0){ showNoPermModal('Erro ao apagar. Contacte o administrador.'); } else { const parsed = _parseJsonSafe(msg); if(parsed) _showApiFeedback(parsed, 'Erro ao apagar.'); else alert('Erro ao apagar: ' + (msg || 'Erro desconhecido')); } }catch(_){} });
             }
 
-            function escapeHtml(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-            function escapeAttr(s){ if(!s) return ''; return String(s).replace(/"/g,'&quot;'); }
+            function escapeHtml(s){ if(s === null || s === undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+            function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
             const manageBtn = document.getElementById('manageTemplatesBtn');
-            if(manageBtn){ manageBtn.addEventListener('click', function(e){ e.preventDefault(); if(modal) modal.style.display = 'flex'; loadList(); }); }
-            const refreshBtnEl = document.getElementById('refreshTemplatesBtn');
-            if(refreshBtnEl) refreshBtnEl.addEventListener('click', loadTemplates);
-                if(modal){
-                const reloadBtn = modal.querySelector('#reloadTemplatesBtn'); if(reloadBtn) reloadBtn.addEventListener('click', loadList);
-                const newBtn = modal.querySelector('#newTemplateBtn'); if(newBtn) newBtn.addEventListener('click', showCreateForm);
-                const closeBottom = modal.querySelector('#closeTemplatesModalBottom'); if(closeBottom) closeBottom.addEventListener('click', function(){ modal.style.display = 'none'; });
-            }
-
-            // backdrop / close handlers
-            if(modal){
-                modal.addEventListener('click', function(e){
-                        if(e.target && e.target.id === 'templatesModal') return (modal.style.display = 'none');
-                        if(e.target && (e.target.id === 'closeTemplatesModal' || e.target.id === 'closeTemplatesModalBottom')) return (modal.style.display = 'none');
-                    const newBtn = e.target.closest && e.target.closest('#newTemplateBtn'); if(newBtn) return showCreateForm();
-                    const reloadBtn = e.target.closest && e.target.closest('#reloadTemplatesBtn'); if(reloadBtn) return loadList();
-                });
-                document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal && modal.style.display === 'flex') modal.style.display = 'none'; });
-            }
+            function closeModal(){ modal.style.display = 'none'; formContainer.hidden = true; manageBtn?.focus(); }
+            if(manageBtn){ manageBtn.addEventListener('click', function(e){ e.preventDefault(); modal.style.display = 'flex'; modal.querySelector('.templates-dialog')?.focus(); loadList(); }); }
+            modal.querySelector('#reloadTemplatesBtn')?.addEventListener('click', loadList);
+            modal.querySelector('#newTemplateBtn')?.addEventListener('click', showCreateForm);
+            modal.querySelector('#closeTemplatesModal')?.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.style.display === 'flex') closeModal(); });
         })();
     })();
 

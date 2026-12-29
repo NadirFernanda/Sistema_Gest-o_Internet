@@ -159,17 +159,17 @@
                         };
                     @endphp
                     <tr id="row-{{ $item->plano_id ?? 'c'.$item->cliente_id }}">
-                        <td class="col-n">{{ $clientes->firstItem() + $i }}</td>
-                        <td class="col-nm">{{ $item->cliente_nome }}</td>
-                        <td class="col-si">{{ $item->site_nome ?? '—' }}</td>
-                        <td class="col-pl">
+                        <td class="col-n" data-label="#">{{ $clientes->firstItem() + $i }}</td>
+                        <td class="col-nm" data-label="Cliente">{{ $item->cliente_nome }}</td>
+                        <td class="col-si" data-label="Site">{{ $item->site_nome ?? '—' }}</td>
+                        <td class="col-pl" data-label="Plano">
                             @if($item->plano_nome)
                                 {{ $item->plano_nome }}
                             @else
                                 <span style="color:#bbb; font-style:italic;">Sem plano</span>
                             @endif
                         </td>
-                        <td class="col-user">
+                        <td class="col-user" data-label="Username MikroTik">
                             @if($item->mikrotik_username)
                                 <code title="Sync: {{ $item->mikrotik_synced_at ? \Carbon\Carbon::parse($item->mikrotik_synced_at)->format('d/m/Y H:i') : '—' }}">{{ $item->mikrotik_username }}</code>
                             @elseif($item->plano_id)
@@ -178,7 +178,7 @@
                                 <span style="color:#bbb; font-size:0.8rem;">—</span>
                             @endif
                         </td>
-                        <td class="col-online">
+                        <td class="col-online" data-label="Online">
                             @if($item->plano_id && $item->mikrotik_username)
                                 @php
                                     $onlineStatus = $item->mikrotik_online_status ?? null;
@@ -216,29 +216,29 @@
                                 <span style="color:#bbb; font-size:0.8rem;">—</span>
                             @endif
                         </td>
-                        <td class="col-est">
+                        <td class="col-est" data-label="Estado">
                             @if($estado)
                                 <span class="ebadge {{ $ec }}">{{ $estado }}</span>
                             @else
                                 <span style="color:#bbb;">—</span>
                             @endif
                         </td>
-                        <td class="col-ren">
+                        <td class="col-ren" data-label="Renovação">
                             {{ $item->proxima_renovacao ? \Carbon\Carbon::parse($item->proxima_renovacao)->format('d/m/Y') : '—' }}
                         </td>
-                        <td class="col-acts">
+                        <td class="col-acts" data-label="Acções">
                             @if($item->plano_id)
-                            <div class="abtn-group">
-                                <a href="{{ route('mikrotik.planos.detalhes', $item->plano_id) }}" class="abtn" title="Ver detalhes"><i class="bi bi-bar-chart" aria-hidden="true"></i></a>
-                                <button onclick="syncPlano({{ $item->plano_id }}, this)" class="abtn abtn-sync" title="Sincronizar" aria-label="Sincronizar"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
-                                <button onclick="suspendPlano({{ $item->plano_id }}, this)" class="abtn abtn-suspend" title="Suspender" aria-label="Suspender"><i class="bi bi-pause" aria-hidden="true"></i></button>
-                                <button onclick="removePlano({{ $item->plano_id }}, this)" class="abtn abtn-remove" title="Remover do MikroTik"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                            <div class="abtn-group" role="group" aria-label="Acções de {{ $item->cliente_nome }}">
+                                <a href="{{ route('mikrotik.planos.detalhes', $item->plano_id) }}" class="btn-icon btn-ghost" title="Ver detalhes" aria-label="Ver detalhes"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                <button type="button" onclick="syncPlano({{ $item->plano_id }}, this)" class="btn-icon btn-warning" title="Sincronizar" aria-label="Sincronizar"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
+                                <button type="button" onclick="suspendPlano({{ $item->plano_id }}, this)" class="btn-icon btn-secondary" title="Suspender" aria-label="Suspender"><i class="bi bi-pause" aria-hidden="true"></i></button>
+                                <button type="button" onclick="removePlano({{ $item->plano_id }}, this)" class="btn-icon btn-danger" title="Remover do MikroTik" aria-label="Remover do MikroTik"><i class="bi bi-trash" aria-hidden="true"></i></button>
                             </div>
                             @endif
                         </td>
                     </tr>
                     @empty
-                    <tr class="empty-row"><td colspan="8">Nenhum cliente MikroTik encontrado.</td></tr>
+                    <tr class="empty-row"><td colspan="9">Nenhum cliente MikroTik encontrado.</td></tr>
                     @endforelse
                 </tbody>
             </table>
