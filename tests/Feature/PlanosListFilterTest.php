@@ -110,7 +110,10 @@ class PlanosListFilterTest extends TestCase
                 ->assertOk()
                 ->assertJsonPath('0.id', $ids[$state]);
         }
-        $this->getJson('/planos-json?estado=Ativo')->assertOk()->assertJsonPath('0.diasRestantes', -10);
+        $this->getJson('/planos-json?estado=Ativo')
+            ->assertOk()
+            ->assertJsonPath('0.diasRestantes', -10)
+            ->assertJsonPath('0.dataRenovacao', today()->subDays(10)->toDateString());
 
         Plano::create([
             'cliente_id' => $cliente->id, 'nome' => 'Plano sem data de renovação',
@@ -120,6 +123,7 @@ class PlanosListFilterTest extends TestCase
         ]);
         $this->getJson('/planos-json?busca=Plano sem data de renovação')
             ->assertOk()
-            ->assertJsonPath('0.diasRestantes', 30);
+            ->assertJsonPath('0.diasRestantes', 30)
+            ->assertJsonPath('0.dataRenovacao', today()->addDays(30)->toDateString());
     }
 }

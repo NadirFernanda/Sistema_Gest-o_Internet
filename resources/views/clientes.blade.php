@@ -26,33 +26,31 @@
                         <h1 id="clients-page-title">Clientes</h1>
                         <p>Consulte os clientes do site em gestão e aceda às suas fichas.</p>
                     </div>
-                    @can('clientes.create')
-                        @if(!auth()->user()->hasRole('colaborador'))
-                            <a href="{{ route('clientes.create') }}" class="clients-page__primary">+ Cadastrar cliente</a>
-                        @endif
-                    @endcan
                 </header>
 
                 <div class="clients-page__panel">
-                    <div class="clients-page__toolbar">
-                        <form method="GET" action="{{ route('clientes') }}" id="formBuscaCliente" class="clients-page__search" role="search">
-                            <label for="buscaClientes" class="clients-page__label">Pesquisar cliente</label>
-                            <div class="clients-page__search-controls">
+                    <div class="clients-page__toolbar clients-page__toolbar--filters">
+                        <form method="GET" action="{{ route('clientes') }}" id="formBuscaCliente" class="clients-page__search clients-page__filter-form" role="search">
+                            <div class="clients-page__filter-actions">
+                                <button type="submit" class="btn btn-primary">Filtrar</button>
+                                <a href="{{ route('clientes') }}" class="btn btn-secondary">Limpar</a>
+                                @can('clientes.create')
+                                    @if(!auth()->user()->hasRole('colaborador'))
+                                        <a href="{{ route('clientes.create') }}" class="btn btn-cta">Cadastrar cliente</a>
+                                    @endif
+                                @endcan
+                                <a href="{{ route('clientes.export.excel', request()->only('busca')) }}" class="btn btn-cta" title="Exportar lista em Excel">Excel</a>
+                                <a href="{{ route('clientes.export.pdf', request()->only('busca')) }}" class="btn btn-cta" title="Exportar lista em PDF" target="_blank" rel="noopener">PDF</a>
+                            </div>
+                            <div class="clients-page__filter-field">
+                                <label for="buscaClientes" class="clients-page__label">Pesquisar cliente</label>
                                 <input type="search" name="busca" id="buscaClientes" placeholder="Nome, BI, email ou contacto" value="{{ request('busca') }}">
-                                <button type="submit">Pesquisar</button>
                             </div>
                         </form>
-                        <div class="clients-page__exports" aria-label="Exportar clientes">
-                            <a href="{{ route('clientes.export.excel', request()->only('busca')) }}" title="Exportar lista em Excel">Excel</a>
-                            <a href="{{ route('clientes.export.pdf', request()->only('busca')) }}" title="Exportar lista em PDF" target="_blank" rel="noopener">PDF</a>
-                        </div>
                     </div>
 
                     <div class="clients-page__summary">
                         <span>{{ $clientes->total() }} {{ $clientes->total() === 1 ? 'cliente encontrado' : 'clientes encontrados' }}</span>
-                        @if(request()->filled('busca'))
-                            <a href="{{ route('clientes') }}">Limpar pesquisa</a>
-                        @endif
                     </div>
 
                     <div class="clients-page__list" id="clientesLista">

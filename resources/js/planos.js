@@ -449,6 +449,10 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
                 return;
             }
             function esc(s){ if(s === null || s === undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+            function formatDatePt(value){
+                const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+                return match ? `${match[3]}/${match[2]}/${match[1]}` : '';
+            }
             let html = '<div class="plan-grid">';
             plans.forEach(p => {
                 const cliente = p.cliente && (p.cliente.nome || p.cliente.name) ? (p.cliente.nome || p.cliente.name) : '-';
@@ -458,15 +462,15 @@ const csrfToken = __csrfMeta ? __csrfMeta.getAttribute('content') : (function(){
 
                 // A data de renovação é informação separada do estado do plano.
                 const dias = (p.diasRestantes !== undefined && p.diasRestantes !== null) ? Number(p.diasRestantes) : null;
+                const dataRenovacao = formatDatePt(p.dataRenovacao);
                 let vencHtml = '';
-                try {
-                    if (dias !== null && estado !== 'cancelado') {
-                        if (dias > 1) vencHtml = `<div class="plan-renewal">Data de renovação registada: daqui a ${esc(dias)} dias</div>`;
-                        else if (dias === 1) vencHtml = '<div class="plan-renewal">Data de renovação registada: amanhã</div>';
-                        else if (dias === 0) vencHtml = '<div class="plan-renewal">Data de renovação registada: hoje</div>';
-                        else vencHtml = `<div class="plan-renewal">Data de renovação registada: há ${esc(Math.abs(dias))} dia(s)</div>`;
-                    }
-                } catch (_){ vencHtml = ''; }
+                if (estado === 'ativo') {
+                    if (!dataRenovacao) vencHtml = '<div class="plan-renewal">Próxima renovação: por definir</div>';
+                    else if (dias !== null && dias >= 0) vencHtml = `<div class="plan-renewal">Próxima renovação: ${esc(dataRenovacao)}</div>`;
+                    else vencHtml = `<div class="plan-renewal">Próxima renovação: por confirmar · última data registada: ${esc(dataRenovacao)}</div>`;
+                } else if (estado !== 'cancelado' && dataRenovacao) {
+                    vencHtml = `<div class="plan-renewal">Data de renovação registada: ${esc(dataRenovacao)}</div>`;
+                }
 
                 // A cor do cartão representa o estado registado. O vencimento tem aviso próprio.
                 const statusClass = {

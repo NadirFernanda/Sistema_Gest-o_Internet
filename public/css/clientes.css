@@ -166,7 +166,11 @@ h1{ font-size:1.6rem; margin:0 0 6px 0; color:var(--gray-700); }
 .clients-page__toolbar {
   display: flex; align-items: end; justify-content: flex-start; flex-wrap: wrap; gap: 9px;
 }
+.clients-page__toolbar--filters { display: block; }
 .clients-page__search { flex: 1 1 350px; min-width: 0; }
+.clients-page__filter-form { display: grid; gap: 16px; width: 100%; }
+.clients-page__filter-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.clients-page__filter-field { min-width: 0; }
 .clients-page__label {
   display: block; margin-bottom: 8px; color: #6b7280; font-size: .75rem;
   font-weight: 750; text-transform: uppercase; letter-spacing: .05em;
@@ -178,8 +182,6 @@ h1{ font-size:1.6rem; margin:0 0 6px 0; color:var(--gray-700); }
   background: #fff; color: #1a1a2e; font-size: .92rem;
 }
 .clients-page__search input:focus { outline: none; border-color: #f5a623; box-shadow: 0 0 0 3px rgba(245,166,35,.13); }
-.clients-page__exports { display: flex; gap: 8px; }
-.clients-page__exports a,
 .clients-page__actions a,
 .clients-page__actions button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -188,7 +190,6 @@ h1{ font-size:1.6rem; margin:0 0 6px 0; color:var(--gray-700); }
   font: inherit; font-size: .83rem; font-weight: 650; text-decoration: none;
   white-space: nowrap; cursor: pointer;
 }
-.clients-page__exports a:hover,
 .clients-page__actions a:hover { background: #fff8e9; border-color: #f5a623; color: #8b5600; }
 .clients-page__summary {
   display: flex; align-items: center; justify-content: space-between;
@@ -234,7 +235,7 @@ h1{ font-size:1.6rem; margin:0 0 6px 0; color:var(--gray-700); }
   .clients-page__header, .clients-page__panel { padding: 20px; border-radius: 15px; }
   .clients-page__primary { align-self: flex-start; }
   .clients-page__search { flex-basis: 100%; max-width: none; }
-  .clients-page__exports { width: 100%; }
+  .clients-page__filter-actions { gap: 8px; }
   .clients-page__row { grid-template-columns: 1fr; gap: 10px; }
   .clients-page__actions { justify-content: flex-start; padding-left: 53px; }
 }
