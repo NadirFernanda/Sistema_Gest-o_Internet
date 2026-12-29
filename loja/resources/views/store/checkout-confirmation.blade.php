@@ -309,7 +309,7 @@
 <div class="cc-wrap">
 
   {{-- Success header ─────────────────────────────────────── --}}
-  <div class="cc-header">
+  <div class="cc-header store-confirmation-hero">
     <div class="cc-check-icon">
       <i class="bi bi-check-lg" aria-hidden="true" style="font-size:30px"></i>
     </div>
@@ -321,8 +321,8 @@
   <div class="cc-grid">
 
     {{-- LEFT — plano + detalhes ───────────────────────── --}}
-    <div class="cc-card">
-      <div class="cc-plan-badge">
+    <div class="cc-card store-plan-card">
+      <div class="cc-plan-badge store-plan-summary">
         <p class="cc-plan-label">Plano adquirido</p>
         <p class="cc-plan-name">{{ $plan?->name ?? ($order->plan_name ?? 'Plano WiFi') }}</p>
         @if($plan)

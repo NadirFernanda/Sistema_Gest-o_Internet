@@ -5,10 +5,6 @@
 
 @push('styles')
 <style>
-.tp-hero{background:var(--color-dark,#1a202c);color:#fff;padding:3.5rem 1.5rem 2.5rem;text-align:center;}
-.tp-hero-eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f7b500;margin-bottom:.75rem;}
-.tp-hero-title{font-size:2rem;font-weight:900;margin:0 0 .6rem;line-height:1.15;}
-.tp-hero-sub{font-size:.95rem;color:#9ca3af;margin:0;}
 .tp-body{max-width:780px;margin:0 auto;padding:3rem 1.5rem 5rem;}
 .tp-toc{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f7b500;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:2.5rem;}
 .tp-toc-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#78350f;margin:0 0 .75rem;}
@@ -40,10 +36,10 @@
 
 @section('content')
 
-<div class="tp-hero">
-  <span class="tp-hero-eyebrow">Documento Legal</span>
-  <h1 class="tp-hero-title">Política de Privacidade</h1>
-  <p class="tp-hero-sub">Última actualização: Junho de 2026 &nbsp;·&nbsp; Versão 1.0</p>
+<div class="page-hero page-hero--compact">
+  <span class="page-hero__eyebrow">Documento Legal</span>
+  <h1 class="page-hero__title">Política de Privacidade</h1>
+  <p class="page-hero__desc">Última actualização: Junho de 2026 &nbsp;·&nbsp; Versão 1.0</p>
 </div>
 
 <div class="tp-body">

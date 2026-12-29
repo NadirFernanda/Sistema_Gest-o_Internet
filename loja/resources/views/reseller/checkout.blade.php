@@ -257,7 +257,7 @@
     </form>
 
     {{-- Header --}}
-    <div class="rv-pay-header">
+    <div class="rv-pay-header store-workspace-hero">
       <h1>Pagamento</h1>
       <p>Reveja os detalhes da encomenda e escolha o meio de pagamento para desbloquear os seus vouchers.</p>
     </div>

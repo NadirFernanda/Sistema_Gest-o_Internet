@@ -415,10 +415,10 @@
     Voltar à loja
   </a>
 
-  <div class="co-card">
+  <div class="co-card store-plan-card">
 
     {{-- Plan header ── ── ── ── ── ── ── ── ── ── --}}
-    <div class="co-plan-header">
+    <div class="co-plan-header store-plan-summary">
       <p class="co-plan-label">Plano selecionado</p>
       <h1 class="co-plan-name">{{ $plan['name'] }}</h1>
 

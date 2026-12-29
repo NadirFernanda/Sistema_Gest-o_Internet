@@ -50,7 +50,7 @@
 
   <a href="{{ route('reseller.panel') }}" class="rv-back-link">← Voltar ao painel</a>
 
-  <div class="rv-pay-header">
+  <div class="rv-pay-header store-workspace-hero">
     <h1>Taxa de Manutenção Mensal</h1>
     <p>Regularize a sua taxa de manutenção para continuar a utilizar o painel de revendedor sem restrições.</p>
   </div>

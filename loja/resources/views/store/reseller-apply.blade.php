@@ -7,7 +7,7 @@
 <style>
   .reseller-apply-page{background:linear-gradient(180deg,#eef4fb 0%,#f8fafc 48%,#fff 100%);padding:clamp(1rem,3vw,2.5rem) 0 clamp(3rem,6vw,6rem)}
   .reseller-apply-page .reseller-page{max-width:1180px;padding:0 var(--page-gutter)}
-  .reseller-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);overflow:hidden;min-height:440px;padding:clamp(2rem,5vw,4.5rem);border-radius:28px;background:radial-gradient(circle at 87% 16%,rgba(247,181,0,.17),transparent 29%),linear-gradient(135deg,#071124,#102b58 68%,#0a4581);color:#fff;box-shadow:0 24px 60px rgba(6,25,61,.18)}
+  .reseller-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);overflow:hidden;min-height:440px;padding:clamp(2rem,5vw,4.5rem);border-radius:28px;background:var(--store-inner-hero);color:#fff;box-shadow:var(--store-inner-hero-shadow)}
   .reseller-hero::after{content:"";position:absolute;right:-100px;bottom:-175px;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 65px rgba(255,255,255,.035),0 0 0 130px rgba(255,255,255,.025);pointer-events:none}
   .reseller-hero__copy,.reseller-hero__visual{position:relative;z-index:1;min-width:0}
   .reseller-apply-page .reseller-badge{display:inline-flex;gap:.5rem;align-items:center;margin:0 0 1.15rem;padding:.4rem .75rem;border:1px solid rgba(247,181,0,.35);border-radius:999px;background:rgba(247,181,0,.12);color:#ffd663;font-size:.72rem;letter-spacing:.08em}

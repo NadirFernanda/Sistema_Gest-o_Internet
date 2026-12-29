@@ -55,7 +55,7 @@
 <div class="sl-wrap">
 
   {{-- Topbar --}}
-  <div class="sl-topbar">
+  <div class="sl-topbar store-workspace-hero">
     <div>
       <h1>Histórico de Vendas</h1>
       <div class="sl-sub">Todos os vouchers que entregou a clientes — clique numa linha para ver os códigos</div>

@@ -401,9 +401,9 @@
   <div class="gpo-layout">
 
     {{-- ── Resumo ───────────────────────────────────────────────────── --}}
-    <div class="gpo-card">
+    <div class="gpo-card store-plan-card">
 
-      <div class="gpo-plan-badge">
+      <div class="gpo-plan-badge store-plan-summary">
         <p class="gpo-plan-label">Resumo do pedido</p>
         <h1 class="gpo-plan-name">{{ $order->plan_name }}</h1>
         <div class="gpo-plan-price">

@@ -7,6 +7,7 @@
 <style>
 .ai-page{background:#f4f6f9;min-height:70vh;padding:3rem 0 5rem;font-family:Inter,system-ui,sans-serif;}
 .ai-wrap{max-width:580px;margin:0 auto;padding:0 1.25rem;}
+.ai-page .ai-hero{width:100%;margin:0 0 1.25rem;min-height:0;}
 .ai-back{display:inline-block;margin-bottom:1.25rem;font-size:.83rem;font-weight:600;color:#64748b;text-decoration:none;}
 .ai-back:hover{color:#1a202c;}
 
@@ -49,6 +50,12 @@
   <div class="ai-wrap">
 
     <a href="/" class="ai-back">&larr; Voltar à loja</a>
+
+    <div class="page-hero page-hero--compact ai-hero">
+      <span class="page-hero__eyebrow">Instalação AngolaWiFi</span>
+      <h1 class="page-hero__title">Agendar instalação</h1>
+      <p class="page-hero__desc">Escolha o tipo de ligação e indique quando pretende receber a nossa equipa.</p>
+    </div>
 
     @if(session('success'))
       <div class="ai-ok">{{ session('success') }}</div>

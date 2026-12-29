@@ -12,6 +12,7 @@
 <div class="container--720 checkout-page">
   <div class="solicitar-confirmacao">
 
+    <div class="store-status-hero">
     @if($sgActivated)
       <div class="solicitar-confirmacao-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Plano Activado!</h1>
@@ -27,6 +28,7 @@
         A nossa equipa irá contactá-lo(a) em breve para activar o acesso.
       </p>
     @endif
+    </div>
 
     <div class="solicitar-confirmacao-card">
       <div class="solicitar-confirmacao-row">

@@ -201,7 +201,7 @@ html { scroll-behavior: smooth; }
   @endif
 
   {{-- Header --}}
-  <div class="sl-topbar">
+  <div class="sl-topbar store-workspace-hero">
     <div>
       <h1>Vender ao Cliente Final</h1>
       <p class="sl-sub">

@@ -383,9 +383,9 @@
     <div class="ck-layout">
 
       {{-- ── Resumo ────────────────────────────────────────────────────── --}}
-      <div class="ck-card">
+      <div class="ck-card store-plan-card">
 
-        <div class="ck-plan-badge">
+        <div class="ck-plan-badge store-plan-summary">
           <p class="ck-plan-label">Plano selecionado</p>
           <h1 class="ck-plan-name">{{ $plan->name }}</h1>
           <div class="ck-plan-price">

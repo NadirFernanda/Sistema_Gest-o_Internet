@@ -26,12 +26,14 @@
 
     {{-- ── ESTADO: ACTIVADO ──────────────────────────────────────────────── --}}
     @if($isActivated)
+      <div class="store-status-hero">
       <div class="solicitar-confirmacao-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Plano Activado!</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu plano <strong>{{ $familyRequest->plan_name }}</strong> foi activado com sucesso.
         Enviámos uma confirmação para <strong>{{ $familyRequest->customer_email }}</strong>.
       </p>
+      </div>
       <div class="pagar-plano-detalhe">
         <p><span class="label">Referência:</span> <strong>{{ $familyRequest->payment_reference }}</strong></p>
         <p><span class="label">Cliente:</span> {{ $familyRequest->customer_name }}</p>
@@ -45,35 +47,41 @@
 
     {{-- ── ESTADO: PENDING (pagamento confirmado, SG falhou) ────────────── --}}
     @elseif($isPending)
+      <div class="store-status-hero">
       <div class="solicitar-confirmacao-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">A Processar…</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu pagamento foi recebido. Estamos a activar o acesso no sistema.
         Se não receber confirmação por e-mail em breve, contacte o suporte.
       </p>
+      </div>
       <div class="pagar-plano-detalhe">
         <p><span class="label">Referência:</span> <strong>{{ $familyRequest->payment_reference }}</strong></p>
       </div>
 
     {{-- ── ESTADO: CANCELADO ─────────────────────────────────────────────── --}}
     @elseif($isCancelled)
+      <div class="store-status-hero">
       <div class="solicitar-confirmacao-icon"><i class="bi bi-x-circle-fill" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Pedido Cancelado</h1>
       <p class="solicitar-confirmacao-subtitulo">
         Este pedido foi cancelado. Se tiver alguma dúvida, contacte o suporte.
       </p>
+      </div>
       <a href="{{ url('/') }}" class="checkout-btn" style="display:inline-block;margin-top:1.5rem;text-decoration:none;">
         Voltar ao Início
       </a>
 
     {{-- ── ESTADO: AWAITING PAYMENT (estado normal — cliente acabou de submeter) ── --}}
     @else
+      <div class="store-status-hero">
       <div class="solicitar-confirmacao-icon"><i class="bi bi-credit-card" aria-hidden="true"></i></div>
       <h1 class="solicitar-confirmacao-titulo">Como Pagar</h1>
       <p class="solicitar-confirmacao-subtitulo">
         O seu pedido foi registado. Complete o pagamento para activar o plano.
         <strong>A activação é automática após a confirmação do pagamento.</strong>
       </p>
+      </div>
 
       {{-- Detalhes do pedido --}}
       <div class="pagar-plano-detalhe">

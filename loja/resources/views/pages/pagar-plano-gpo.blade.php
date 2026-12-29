@@ -342,9 +342,9 @@
   <div class="fgpo-layout">
 
     {{-- ── Resumo ───────────────────────────────────────────────────── --}}
-    <div class="fgpo-card">
+    <div class="fgpo-card store-plan-card">
 
-      <div class="fgpo-plan-badge">
+      <div class="fgpo-plan-badge store-plan-summary">
         <p class="fgpo-plan-label">Resumo do pedido</p>
         <h1 class="fgpo-plan-name">{{ $familyRequest->plan_name }}</h1>
         <div class="fgpo-plan-price">
