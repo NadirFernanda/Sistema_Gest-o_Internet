@@ -223,11 +223,11 @@ a { text-decoration: none; }
 
 /* One navigation adapts to the available width. */
 .store-right { margin-left:auto; display:flex; align-items:center; gap:12px; order:2; }
-@media (min-width:1351px){
+@media (min-width:1100px){
   .store-nav { display:flex; }
   .mobile-menu-toggle { display:none; }
 }
-@media (max-width:1350px) {
+@media (max-width:1099px) {
   .store-nav {
     position:absolute; top:100%; left:0; right:0;
     flex-direction:column; align-items:stretch; gap:0;

@@ -73,7 +73,7 @@
     document.addEventListener('click', function(ev) {
       if (!ev.target.closest('#store-nav, #mobile-menu-toggle')) closeMobileMenu();
     });
-    window.matchMedia('(min-width: 1351px)').addEventListener('change', function(ev) {
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', function(ev) {
       if (ev.matches) closeMobileMenu();
     });
   }
