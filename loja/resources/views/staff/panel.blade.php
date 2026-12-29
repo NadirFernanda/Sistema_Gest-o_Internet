@@ -296,7 +296,7 @@
       <div class="st-code-reveal">
         <p><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Voucher distribuído com sucesso! Entregue este código ao cliente:</p>
         <div class="st-code-big" id="sold-code-text">{{ session('sold_code') }}</div>
-        <button class="st-code-copy-btn" onclick="navigator.clipboard.writeText('{{ session('sold_code') }}');this.textContent='<i class="bi bi-check-lg" aria-hidden="true"></i> Copiado!'">
+        <button type="button" class="st-code-copy-btn" id="staffCopySoldCode" data-code="{{ session('sold_code') }}">
           <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar código
         </button>
       </div>
@@ -404,3 +404,16 @@
 </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+document.getElementById('staffCopySoldCode')?.addEventListener('click', async function () {
+  try {
+    await navigator.clipboard.writeText(this.dataset.code || '');
+    this.innerHTML = '<i class="bi bi-check-lg" aria-hidden="true"></i> Copiado!';
+  } catch (_) {
+    this.textContent = 'Não foi possível copiar';
+  }
+});
+</script>
+@endpush

@@ -216,10 +216,12 @@ a { text-decoration: none; }
 .store-right .store-actions { order:2; }
 
 @media (min-width:768px){
+  .store-cta { display:inline-flex; }
+}
+@media (min-width:1351px){
   .store-nav { display:flex; }
   .mobile-menu-toggle { display:none; }
   .store-mobile-menu { display:none !important; }
-  .store-cta { display:inline-flex; }
 }
 
 /* previous margin-left offsets removed; nav now follows search */
@@ -643,18 +645,20 @@ main .container {
   position: relative;
 }
 .hero__mobile-image { display: none; }
-/* Dark overlay for text legibility */
+/* Keep the text readable where the photo begins. */
 .hero__slide::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, rgba(2,6,23,.82) 0%, rgba(2,6,23,.5) 45%, rgba(2,6,23,.12) 100%);
+  background: linear-gradient(90deg, rgba(2,6,23,.9) 0%, rgba(2,6,23,.82) 38%, rgba(2,6,23,.32) 62%, rgba(2,6,23,.08) 100%);
   z-index: 1;
   pointer-events: none;
 }
 .hero__card {
   position: relative;
   z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 700px;
   padding: 3rem 2rem 3rem calc(var(--page-gutter) + 2rem);
   color: #fff;
@@ -677,6 +681,7 @@ main .container {
   box-sizing: border-box;
 }
 .hero__title {
+  max-width: 100%;
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 900;
   line-height: 1.05;
@@ -686,11 +691,11 @@ main .container {
 }
 .hero__title strong { color: var(--brand); }
 .hero__desc {
+  max-width: 100%;
   font-size: 1.05rem;
   color: rgba(255,255,255,.78);
   margin: 0 0 2rem;
   line-height: 1.75;
-  max-width: 520px;
 }
 .hero__actions { display: flex; gap: .65rem; flex-wrap: wrap; }
 
@@ -746,12 +751,21 @@ main .container {
 
 @media (min-width: 768px) {
   #hero { height: 620px; }
-  .hero__card { padding-left: calc(var(--page-gutter) + 3rem); }
+  .hero__card {
+    width: 70%;
+    max-width: none;
+    padding-left: calc(var(--page-gutter) + 3rem);
+    padding-right: 3rem;
+    background: linear-gradient(90deg, rgba(2,6,23,.9), rgba(2,6,23,.68) 85%, transparent);
+  }
 }
 @media (min-width: 1024px) {
   #hero { height: 660px; }
   .hero__card {
-    padding-left: calc((100vw - var(--page-max-width)) / 2 + var(--page-gutter) + 2rem);
+    width: 42%;
+    padding-left: max(calc(var(--page-gutter) + 3rem), calc((100vw - var(--page-max-width)) / 2 + var(--page-gutter) + 2rem));
+    padding-right: 1rem;
+    background: none;
   }
 }
 
@@ -1870,11 +1884,7 @@ main .container {
    RESPONSIVE REFINEMENTS
    ===================================================================== */
 @media (min-width: 768px) {
-  .hero__card { padding-left: calc(var(--page-gutter) + 3rem); }
   .equipment-card__body { padding: 1.25rem 1.35rem 1.35rem; }
-}
-@media (min-width: 1024px) {
-  .hero__card { padding-left: calc((100vw - var(--page-max-width)) / 2 + var(--page-gutter) + 2rem); }
 }
 
 /* =====================================================================
