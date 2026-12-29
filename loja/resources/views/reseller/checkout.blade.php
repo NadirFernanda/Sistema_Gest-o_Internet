@@ -258,7 +258,7 @@
 
     {{-- Header --}}
     <div class="rv-pay-header">
-      <h1><i class="bi bi-credit-card" aria-hidden="true"></i> Pagamento</h1>
+      <h1>Pagamento</h1>
       <p>Reveja os detalhes da encomenda e escolha o meio de pagamento para desbloquear os seus vouchers.</p>
     </div>
 

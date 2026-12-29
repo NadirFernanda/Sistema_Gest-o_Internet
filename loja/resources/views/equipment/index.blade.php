@@ -25,10 +25,10 @@
     {{-- Filtro por categoria --}}
     @if ($categories->isNotEmpty())
       <div class="category-filter" role="group" aria-label="Filtrar por categoria">
-        <a href="{{ route('equipment.index') }}" class="{{ !request('categoria') ? 'is-active' : '' }}">Todos</a>
+        <a href="{{ route('equipment.index') }}" class="{{ $selectedCategory === '' ? 'is-active' : '' }}" @if($selectedCategory === '') aria-current="page" @endif>Todos</a>
         @foreach ($categories as $cat)
           <a href="{{ route('equipment.index', ['categoria' => $cat]) }}"
-             class="{{ request('categoria') === $cat ? 'is-active' : '' }}">{{ $cat }}</a>
+             class="{{ mb_strtolower($selectedCategory) === mb_strtolower($cat) ? 'is-active' : '' }}" @if(mb_strtolower($selectedCategory) === mb_strtolower($cat)) aria-current="page" @endif>{{ $cat }}</a>
         @endforeach
       </div>
     @endif
@@ -85,13 +85,10 @@
                     <span class="equipment-card__price">{{ number_format($product->price_aoa, 0, ',', '.') }}</span>
                     <span class="equipment-card__kz">Kz</span>
                   @else
-                    <span class="equipment-card__price" style="font-size:1rem;color:#64748b;">Sob consulta</span>
+                    <span class="equipment-card__price equipment-card__price--quote">Sob consulta</span>
                   @endif
                 </div>
-                <a href="{{ route('equipment.show', $product->slug) }}" class="equipment-card__cta" aria-label="Ver detalhes de {{ $product->name }}">
-                  Ver
-                  <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:13px"></i>
-                </a>
+                <a href="{{ route('equipment.show', $product->slug) }}" class="equipment-card__cta" aria-label="Ver detalhes de {{ $product->name }}">Ver detalhes</a>
               </div>
             </div>
 

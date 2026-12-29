@@ -32,7 +32,8 @@
   .reseller-benefits__intro{max-width:630px;margin:.65rem 0 1.5rem;color:#526477;line-height:1.6}
   .reseller-apply-page .reseller-points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
   .reseller-apply-page .reseller-points li{min-height:165px;padding:1.25rem;border:1px solid #dfe7ef;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(16,37,71,.06);font-size:.89rem;line-height:1.55}
-  .reseller-apply-page .reseller-points li::before{position:static;display:grid;place-items:center;width:32px;height:32px;margin-bottom:.9rem;border-radius:9px;background:#fff3cf;color:#8b6100;font-size:1.2rem;font-family:'bootstrap-icons';content:'\f633'}
+  .reseller-apply-page .reseller-points li::before{top:1.6rem;left:1.25rem;width:.65rem;height:2px;background:#52657e}
+  .reseller-apply-page .reseller-points li{padding-left:2.5rem}
   .reseller-form-shell{display:grid;grid-template-columns:minmax(240px,.65fr) minmax(0,1.35fr);gap:clamp(1.25rem,4vw,3rem);align-items:start;padding:clamp(1.25rem,4vw,3.25rem);border:1px solid #dfe7ef;border-radius:24px;background:#fff;box-shadow:0 18px 50px rgba(18,42,76,.08);scroll-margin-top:110px}
   .reseller-form-aside{padding:clamp(.5rem,2vw,1.5rem) 0}
   .reseller-form-aside>p:not(.reseller-section-label){color:#526477;line-height:1.65}

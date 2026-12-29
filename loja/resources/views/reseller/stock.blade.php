@@ -120,7 +120,7 @@
   {{-- Header --}}
   <div class="sp-topbar">
     <div>
-      <h1><i class="bi bi-box-seam" aria-hidden="true"></i> Meus Vouchers &mdash; Compra #{{ $purchase->id }}</h1>
+      <h1>Meus Vouchers &mdash; Compra #{{ $purchase->id }}</h1>
       <p class="sp-sub">
         Plano: <strong>{{ $purchase->plan_name ?? $purchase->plan_slug }}</strong>
         &middot; {{ optional($purchase->created_at)->format('d/m/Y H:i') }}

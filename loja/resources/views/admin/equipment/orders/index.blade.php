@@ -121,7 +121,7 @@
           <th>#</th>
           <th>Cliente</th>
           <th>Telefone</th>
-          <th class="r">Total (Kz)</th>
+           <th class="r">Valor</th>
           <th>Estado</th>
           <th>Data</th>
           <th></th>
@@ -129,11 +129,12 @@
       </thead>
       <tbody>
         @forelse($orders as $order)
+          @php $hasQuote = collect($order->items)->contains(fn ($item) => $item['unit_price_aoa'] <= 0); @endphp
           <tr>
             <td class="dim">#{{ $order->id }}</td>
             <td style="font-weight:600;">{{ $order->customer_name }}</td>
             <td>{{ $order->customer_phone }}</td>
-            <td class="r" style="font-weight:700;">{{ number_format($order->total_aoa, 0, ',', '.') }}</td>
+            <td class="r" style="font-weight:700;">{{ $hasQuote && $order->total_aoa === 0 ? 'A confirmar' : number_format($order->total_aoa, 0, ',', '.') . ' Kz' }}{{ $hasQuote && $order->total_aoa > 0 ? ' + orçamento' : '' }}</td>
             <td>
               <span class="badge {{ $statusColors[$order->status] ?? 'bg-gray' }}">{{ $order->statusLabel() }}</span>
             </td>

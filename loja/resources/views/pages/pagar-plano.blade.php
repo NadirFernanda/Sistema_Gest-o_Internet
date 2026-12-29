@@ -85,7 +85,7 @@
       </div>
 
       <div class="pagar-plano-instrucoes">
-        <h2><i class="bi bi-credit-card" aria-hidden="true"></i> Pagar via EMIS GPO</h2>
+        <h2>Pagar via EMIS GPO</h2>
         <p>O pagamento é processado pela gateway segura EMIS (Multicaixa Express e cartão bancário).</p>
         <div class="pagar-plano-aviso">
           <strong>Activação automática:</strong> assim que o pagamento for confirmado, o seu

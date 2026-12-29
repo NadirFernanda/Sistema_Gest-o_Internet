@@ -350,7 +350,8 @@
   font-size: .88rem;
   color: #374151;
 }
-.rv-plan-features li::before { content: "\f633"; font-family: "bootstrap-icons"; color: #16a34a; font-weight: 700; margin-right: .35em; }
+.rv-plan-features li { position: relative; padding-left: 1.25rem; }
+.rv-plan-features li::before { content: ''; position: absolute; left: 0; top: .7em; width: .65rem; height: 2px; background: #52657e; }
 .rv-plan-desc {
   font-size: .83rem;
   color: #64748b;

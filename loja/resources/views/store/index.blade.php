@@ -91,7 +91,6 @@
         <div class="hero__card">
           @if($slide->eyebrow)
           <span class="hero__eyebrow">
-            <i class="bi bi-circle-fill" aria-hidden="true" style="font-size:10px"></i>
             {{ $slide->eyebrow }}
           </span>
           @endif
@@ -261,7 +260,6 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <i class="bi bi-lightning" aria-hidden="true" style="font-size:12px"></i>
         Rápido e fácil
       </div>
       <h2>Como Funciona</h2>
@@ -298,7 +296,6 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <i class="bi bi-briefcase" aria-hidden="true" style="font-size:12px"></i>
         Parceiro de negócios
       </div>
       <h2>Agente Revendedor AngolaWiFi</h2>
@@ -331,12 +328,10 @@
     {{-- Destaque e CTA --}}
     <div class="reseller-cta-block">
       <div class="reseller-cta-text">
-        <i class="bi bi-graph-up" aria-hidden="true" style="font-size:22px"></i>
         <p>Transforme um ponto de internet numa fonte de rendimento e gere receitas todos os dias, com uma plataforma que faz a gestão automática das vendas e dos seus ganhos.</p>
       </div>
       <a href="{{ route('reseller.apply') }}" class="reseller-cta-btn">
         Torne-se Revendedor
-        <i class="bi bi-arrow-right" aria-hidden="true" style="font-size:16px"></i>
       </a>
     </div>
   </div>
@@ -347,7 +342,6 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <i class="bi bi-people" aria-hidden="true" style="font-size:12px"></i>
         Para toda a família
       </div>
       <h2>Planos Familiares</h2>
@@ -369,7 +363,6 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <i class="bi bi-building" aria-hidden="true" style="font-size:12px"></i>
         SLA dedicado
       </div>
       <h2>Planos Empresariais</h2>
@@ -391,7 +384,6 @@
   <div class="container">
     <div class="section-header">
       <div class="section-header__tag">
-        <i class="bi bi-bank" aria-hidden="true" style="font-size:12px"></i>
         Sector público e privado
       </div>
       <h2>Planos Institucionais</h2>

@@ -3,6 +3,7 @@
 @section('title', 'Encomenda #{{ $order->id }} &mdash; Admin')
 
 @section('content')
+@php $hasQuote = collect($order->items)->contains(fn ($item) => $item['unit_price_aoa'] <= 0); @endphp
 <style>
 :root{--a-bg:#f4f6f9;--a-surf:#fff;--a-border:#dde2ea;--a-text:#1a202c;--a-muted:#64748b;--a-faint:#9aa5b4;--a-brand:#f7b500;--a-green:#16a34a;--a-amber:#d97706;--a-red:#dc2626;}
 .ap{font-family:Inter,system-ui,sans-serif;background:var(--a-bg);min-height:60vh;padding:2rem 0 4rem;color:var(--a-text);}
@@ -87,12 +88,12 @@
         <div>
           <dt>Pagamento</dt>
           <dd>
-            @if($order->payment_method === 'cash') Pagamento na entrega
+             @if($order->payment_method === 'cash') {{ $hasQuote ? 'Após confirmar o orçamento' : 'Pagamento na entrega' }}
             @else {{ $order->payment_method ?? '&mdash;' }}
             @endif
           </dd>
         </div>
-        <div><dt>Total</dt><dd style="font-size:1rem;font-weight:800;">{{ number_format($order->total_aoa, 0, ',', '.') }} Kz</dd></div>
+         <div><dt>{{ $hasQuote && $order->total_aoa > 0 ? 'Produtos com preço' : 'Total' }}</dt><dd style="font-size:1rem;font-weight:800;">{{ $hasQuote && $order->total_aoa === 0 ? 'A confirmar' : number_format($order->total_aoa, 0, ',', '.') . ' Kz' }}</dd></div>
         <div><dt>Data</dt><dd>{{ $order->created_at->format('d/m/Y H:i') }}</dd></div>
       </dl>
     </div>
@@ -104,12 +105,12 @@
     @foreach($order->items as $item)
       <div class="ap-item">
         <span>{{ $item['product_name'] }} &times; {{ $item['quantity'] }}</span>
-        <strong>{{ number_format($item['unit_price_aoa'] * $item['quantity'], 0, ',', '.') }} Kz</strong>
+         <strong>{{ $item['unit_price_aoa'] > 0 ? number_format($item['unit_price_aoa'] * $item['quantity'], 0, ',', '.') . ' Kz' : 'Sob consulta' }}</strong>
       </div>
     @endforeach
     <div class="ap-item-total">
-      <span>Total</span>
-      <span>{{ number_format($order->total_aoa, 0, ',', '.') }} Kz</span>
+       <span>{{ $hasQuote && $order->total_aoa > 0 ? 'Produtos com preço' : 'Total' }}</span>
+       <span>{{ $hasQuote && $order->total_aoa === 0 ? 'A confirmar' : number_format($order->total_aoa, 0, ',', '.') . ' Kz' }}</span>
     </div>
   </div>
 

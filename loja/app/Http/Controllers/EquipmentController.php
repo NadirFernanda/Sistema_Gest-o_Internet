@@ -71,15 +71,22 @@ class EquipmentController extends Controller
 
         $query = Product::active()->orderBy('name');
 
-        if ($request->filled('categoria')) {
-            $query->where('category', $request->input('categoria'));
+        $requestedCategory = $request->query('categoria', '');
+        $selectedCategory = is_string($requestedCategory) ? trim($requestedCategory) : '';
+        if ($selectedCategory !== '') {
+            $query->whereRaw('LOWER(TRIM(category)) = ?', [mb_strtolower($selectedCategory)]);
         }
 
         $products   = $query->get();
         $categories = Product::active()->whereNotNull('category')
-                         ->distinct()->pluck('category')->sort()->values();
+                         ->pluck('category')
+                         ->map(fn ($category) => trim($category))
+                         ->filter()
+                         ->sort(fn ($a, $b) => strnatcasecmp($a, $b) ?: strnatcmp($a, $b))
+                         ->unique(fn ($category) => mb_strtolower($category))
+                         ->values();
 
-        return view('equipment.index', compact('products', 'categories'));
+        return view('equipment.index', compact('products', 'categories', 'selectedCategory'));
     }
 
     public function show(string $slug)

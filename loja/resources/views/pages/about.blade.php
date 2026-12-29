@@ -16,26 +16,14 @@
     <div class="container">
       <div class="info-grid">
         <div class="info-card">
-          <div class="info-card__icon">
-            <!-- Alvo SVG -->
-            <i class="bi bi-bullseye" aria-hidden="true" style="font-size:32px"></i>
-          </div>
           <h3>Missão</h3>
           <p>Conectar pessoas, famílias e empresas à internet de forma simples, segura e confiável, oferecendo acesso fácil a hotspots, fibra e links via micro-ondas, com suporte local eficiente e soluções digitais inovadoras.</p>
         </div>
         <div class="info-card">
-          <div class="info-card__icon">
-            <!-- Globo SVG -->
-            <i class="bi bi-globe" aria-hidden="true" style="font-size:32px"></i>
-          </div>
           <h3>Visão</h3>
           <p>Ser a maior e mais confiável plataforma de internet de Angola, reconhecida pela excelência na distribuição, inovação tecnológica e impacto positivo na vida dos usuários, transformando a conectividade em uma experiência acessível e de qualidade para todos.</p>
         </div>
         <div class="info-card">
-          <div class="info-card__icon">
-            <!-- Estrela SVG -->
-            <i class="bi bi-star" aria-hidden="true" style="font-size:32px"></i>
-          </div>
           <h3>Valores</h3>
           <ul>
             <li><strong>Conectividade de qualidade</strong> – Garantimos acesso estável e velocidades reais para todos os clientes.</li>

@@ -203,7 +203,7 @@ html { scroll-behavior: smooth; }
   {{-- Header --}}
   <div class="sl-topbar">
     <div>
-      <h1><i class="bi bi-tag" aria-hidden="true"></i> Vender ao Cliente Final</h1>
+      <h1>Vender ao Cliente Final</h1>
       <p class="sl-sub">
         Escolha os planos e quantidades que o cliente pediu.<br>
         Após confirmar, o sistema entrega os vouchers automaticamente e gera o PDF para o cliente.

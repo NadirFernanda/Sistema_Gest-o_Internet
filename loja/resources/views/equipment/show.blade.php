@@ -41,12 +41,16 @@
             <span class="product-detail__price">{{ number_format($product->price_aoa, 0, ',', '.') }}</span>
             <span class="product-detail__currency">Kz</span>
           @else
-            <span class="product-detail__price" style="font-size:1.6rem;color:#64748b;font-weight:700;">Preço sob consulta</span>
+            <span class="product-detail__price product-detail__price--quote">Preço sob consulta</span>
           @endif
         </div>
 
         @if ($product->description)
           <p class="product-detail__desc">{{ $product->description }}</p>
+        @endif
+
+        @if ($product->price_aoa <= 0)
+          <p class="product-detail__quote-note">A equipa confirma o preço antes de concluir a encomenda. Nenhum pagamento é cobrado agora.</p>
         @endif
 
         {{-- Stock status --}}
@@ -74,13 +78,7 @@
           </div>
 
           <button type="submit" class="{{ $product->isInStock() ? 'btn-buy-now' : 'btn-order' }} product-detail__cta">
-            @if ($product->isInStock())
-              <i class="bi bi-cart" aria-hidden="true" style="font-size:20px"></i>
-              Comprar Agora
-            @else
-              <i class="bi bi-truck" aria-hidden="true" style="font-size:20px"></i>
-              Encomendar
-            @endif
+            {{ $product->price_aoa <= 0 ? 'Pedir orçamento' : ($product->isInStock() ? 'Adicionar ao carrinho' : 'Encomendar') }}
           </button>
         </form>
 

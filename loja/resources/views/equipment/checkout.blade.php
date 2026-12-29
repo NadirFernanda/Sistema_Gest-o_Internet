@@ -21,6 +21,7 @@
       </div>
     @endif
 
+    @php $hasQuote = collect($cart)->contains(fn ($item) => $item['unit_price_aoa'] <= 0); @endphp
     {{-- Resumo do carrinho --}}
     <div class="card" style="margin-bottom:2rem;">
       <div class="card-body">
@@ -30,13 +31,16 @@
           @php $line = $item['unit_price_aoa'] * $item['quantity']; $subtotalCheck += $line; @endphp
           <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--muted-border);font-size:0.97rem;">
             <span>{{ $item['product_name'] }} × {{ $item['quantity'] }}</span>
-            <strong>{{ number_format($line, 0, ',', '.') }} Kz</strong>
+            <strong>{{ $item['unit_price_aoa'] > 0 ? number_format($line, 0, ',', '.') . ' Kz' : 'A confirmar' }}</strong>
           </div>
         @endforeach
         <div class="total" style="display:flex;justify-content:space-between;padding:0.75rem 0 0;">
-          <span>Total</span>
-          <span>{{ number_format($total, 0, ',', '.') }} Kz</span>
+          <span>{{ $hasQuote && $total > 0 ? 'Total dos produtos com preço' : 'Total' }}</span>
+          <span>{{ $hasQuote && $total === 0 ? 'A confirmar' : number_format($total, 0, ',', '.') . ' Kz' }}</span>
         </div>
+        @if ($hasQuote)
+          <p class="cart-quote-note">O preço dos produtos sob consulta será confirmado antes de qualquer pagamento.</p>
+        @endif
       </div>
     </div>
 
@@ -46,7 +50,7 @@
       <div class="card-body">
         <h3 style="margin:0 0 1.25rem;font-size:1.05rem;font-weight:700;">Dados para entrega</h3>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="equipment-checkout-fields">
           <div class="field" style="grid-column:1/-1;">
             <label for="customer_name">Nome Completo *</label>
             <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name') }}" required>
@@ -73,7 +77,7 @@
           <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
             <input type="radio" name="payment_method" value="cash"
                    {{ old('payment_method', 'cash') === 'cash' ? 'checked' : '' }} required>
-            Pagamento na entrega
+            {{ $hasQuote ? 'Pagamento após confirmar o orçamento' : 'Pagamento na entrega' }}
           </label>
         </div>
 
@@ -83,9 +87,9 @@
         </div>
 
         <div style="display:flex;gap:0.75rem;justify-content:space-between;margin-top:1.5rem;flex-wrap:wrap;">
-          <a href="{{ route('equipment.cart') }}" class="btn-ghost">← Voltar ao carrinho</a>
+          <a href="{{ route('equipment.cart') }}" class="btn-ghost--light">Voltar ao carrinho</a>
           <button type="submit" class="btn-primary" style="font-size:1.05rem;padding:0.75rem 2rem;">
-            Confirmar Encomenda — {{ number_format($total, 0, ',', '.') }} Kz
+            {{ $hasQuote ? 'Enviar pedido de orçamento' : 'Confirmar encomenda' }}
           </button>
         </div>
       </div>
